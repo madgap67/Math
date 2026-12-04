@@ -98,6 +98,14 @@
       "icon": "🌀",
       "url": "https://nite.games/embed/tomb-of-the-mask",
       "art": "https://images.stopgame.ru/games/logos/27625/tomb_of_the_mask-square.jpg"
+    },
+    {
+      "id": "basket-bros",
+      "title": "Basket Bros",
+      "description": "A fast-paced basketball game.",
+      "category": "Sports",
+      "icon": "🏀",
+      "url": "https://nite.games/embed/basket-bros"
     }
   ]
 }
