@@ -55,6 +55,14 @@
       "category": "Action",
       "icon": "☕",
       "url": "https://nite.games/embed/cuphead"
+    },
+    {
+      "id": "skate-3",
+      "title": "Skate 3",
+      "description": "A skateboarding sports game.",
+      "category": "Sports",
+      "icon": "🛹",
+      "url": "https://nite.games/embed/skate-3"
     }
   ]
 }
