@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d14">
+  <title>Arcade — Play Games</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">A</span> ARCADE</a>
+    <span class="topbar-note">YOUR GAME HUB</span>
+  </header>
+  <main class="page">
+    <section class="hero">
+      <p class="eyebrow">THE GAME LIBRARY</p>
+      <h1>Pick a game.<br><span>Press play.</span></h1>
+      <p class="intro">A simple place for your favorite browser games.</p>
+      <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search games..." autocomplete="off"></label>
+    </section>
+    <section class="library" aria-labelledby="library-title">
+      <div class="section-heading"><div><p class="eyebrow">BROWSE</p><h2 id="library-title">Game library</h2></div><div id="game-count" class="game-count">Loading games…</div></div>
+      <nav id="category-filters" class="filters" aria-label="Filter by category"></nav>
+      <div id="game-grid" class="game-grid" aria-live="polite"></div>
+      <p id="empty-state" class="empty-state" hidden>No games match that search.</p>
+      <p id="load-error" class="error" hidden>Couldn't load games.json. Run this site through a local web server or publish it online.</p>
+    </section>
+  </main>
+  <section id="player" class="player" hidden aria-label="Game player">
+    <div class="player-header"><div><p class="eyebrow">NOW PLAYING</p><h2 id="player-title">Game</h2></div>
+      <div class="player-actions"><a id="open-game" class="small-button" href="#" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a><button id="close-player" class="small-button" type="button">Close ✕</button></div>
+    </div>
+    <div class="frame-wrap"><iframe id="game-frame" title="Selected game" src="about:blank" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-presentation" allow="fullscreen; autoplay; gamepad" allowfullscreen loading="lazy"></iframe></div>
+    <p class="player-tip">If a game does not load, its host may block iframe embedding. Try “Open in new tab.”</p>
+  </section>
+  <footer class="footer">ARCADE <span>•</span> Built for your game collection</footer>
+</body>
+</html>
