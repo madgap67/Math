@@ -130,6 +130,14 @@
       "category": "Sports",
       "icon": "🛹",
       "url": "https://nite.games/embed/tony-hawks-pro-skater-4"
+    },
+    {
+      "id": "flappy-bird",
+      "title": "Flappy Bird",
+      "description": "Guide the bird through the pipes and see how far you can fly.",
+      "category": "Arcade",
+      "icon": "🐤",
+      "url": "https://nite.games/embed/flappy-bird"
     }
   ]
 }
