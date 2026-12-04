@@ -1,3 +1,12 @@
 {
-  "games": []
+  "games": [
+    {
+      "id": "retro-bowl",
+      "title": "Retro Bowl",
+      "description": "A retro-style football game.",
+      "category": "Sports",
+      "icon": "🏈",
+      "url": "https://retrobowlfree.io/retro-bowl.embed"
+    }
+  ]
 }
