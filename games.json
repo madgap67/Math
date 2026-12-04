@@ -6,7 +6,8 @@
       "description": "A retro-style football game.",
       "category": "Sports",
       "icon": "🏈",
-      "url": "https://retrobowlfree.io/retro-bowl.embed"
+      "url": "https://retrobowlfree.io/retro-bowl.embed",
+      "art": "https://trendgames.io/data/image/RetroBowl.png"
     },
     {
       "id": "dadish",
@@ -14,7 +15,8 @@
       "description": "A platform game starring a radish dad.",
       "category": "Platformer",
       "icon": "🥕",
-      "url": "https://jamestore214.github.io/g7/class-86"
+      "url": "https://jamestore214.github.io/g7/class-86",
+      "art": "https://gamefaqs.gamespot.com/a/box/1/0/5/819105_front.jpg"
     },
     {
       "id": "dadish-2",
@@ -22,7 +24,8 @@
       "description": "A platform game starring Dadish.",
       "category": "Platformer",
       "icon": "🥕",
-      "url": "https://sciencemathlearning.github.io/dadish-2/"
+      "url": "https://sciencemathlearning.github.io/dadish-2/",
+      "art": "https://vulcan.dl.playstation.net/ap/rnd/202108/2810/PLRQExMiUVjrJMV3EKfS4nc7.png"
     },
     {
       "id": "dadish-3",
@@ -30,7 +33,8 @@
       "description": "A platform game starring Dadish.",
       "category": "Platformer",
       "icon": "🥕",
-      "url": "https://freeonlinewebtools.github.io/gamelist7.github.io/Dadish-3/"
+      "url": "https://freeonlinewebtools.github.io/gamelist7.github.io/Dadish-3/",
+      "art": "https://cdn.thegamesdb.net/images/original/boxart/front/102390-1.jpg"
     },
     {
       "id": "dadish-4",
@@ -38,7 +42,8 @@
       "description": "A platform game starring Dadish.",
       "category": "Platformer",
       "icon": "🥕",
-      "url": "https://p-cdn.kickoutgames.com/g/d5b78e98-5fb9-4d0c-b902-14240524a4f0/eebc4d8f-f16c-43cd-98b2-e3de20fe8999?https://monkeygg2.github.io/games/dadish"
+      "url": "https://p-cdn.kickoutgames.com/g/d5b78e98-5fb9-4d0c-b902-14240524a4f0/eebc4d8f-f16c-43cd-98b2-e3de20fe8999?https://monkeygg2.github.io/games/dadish",
+      "art": "https://vgmtreasurechest.com/soundtracks/dadish-4-android-ios-switch-windows-gamerip-2025/Dadish_4_Cover_Photojpg.jpg"
     },
     {
       "id": "minecraft",
@@ -46,7 +51,8 @@
       "description": "A browser-based Minecraft game.",
       "category": "Adventure",
       "icon": "⛏️",
-      "url": "https://nite.games/embed/minecraft"
+      "url": "https://nite.games/embed/minecraft",
+      "art": "https://i5.walmartimages.com/asr/cadf0037-11aa-4631-a0ec-6604ee5eeb78.292b0abe137f449fa560891d17e7460c.jpeg"
     },
     {
       "id": "cuphead",
@@ -54,7 +60,8 @@
       "description": "A challenging run-and-gun adventure.",
       "category": "Action",
       "icon": "☕",
-      "url": "https://nite.games/embed/cuphead"
+      "url": "https://nite.games/embed/cuphead",
+      "art": "https://www.gdgames.com.au/cdn/shop/files/cuphead-xbox-one-gd-games-78429.jpg?v=1768310146"
     },
     {
       "id": "skate-3",
@@ -62,7 +69,8 @@
       "description": "A skateboarding sports game.",
       "category": "Sports",
       "icon": "🛹",
-      "url": "https://nite.games/embed/skate-3"
+      "url": "https://nite.games/embed/skate-3",
+      "art": "https://cdn11.bigcommerce.com/s-ymgqt/images/stencil/1000w/products/46981/42838/skate3-----ps3__78727.1709224888.jpg?c=2"
     },
     {
       "id": "bitlife",
@@ -70,7 +78,8 @@
       "description": "A life simulation game.",
       "category": "Simulation",
       "icon": "📱",
-      "url": "https://nite.games/embed/bitlife"
+      "url": "https://nite.games/embed/bitlife",
+      "art": "https://cdn.mobygames.com/covers/9611274-bitlife-iphone-front-cover.jpg"
     },
     {
       "id": "soccer-skills-world-cup",
@@ -78,7 +87,8 @@
       "description": "A fast-paced soccer skills game.",
       "category": "Sports",
       "icon": "⚽",
-      "url": "https://nite.games/embed/soccer-skills-world-cup"
+      "url": "https://nite.games/embed/soccer-skills-world-cup",
+      "art": "https://space-waves.co/data/image/game/soccer-skills-world-cup/soccer-skills-world-cup.jpg"
     },
     {
       "id": "tomb-of-the-mask",
@@ -86,7 +96,8 @@
       "description": "A fast-paced maze adventure.",
       "category": "Arcade",
       "icon": "🌀",
-      "url": "https://nite.games/embed/tomb-of-the-mask"
+      "url": "https://nite.games/embed/tomb-of-the-mask",
+      "art": "https://images.stopgame.ru/games/logos/27625/tomb_of_the_mask-square.jpg"
     }
   ]
 }
