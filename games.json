@@ -122,6 +122,14 @@
       "category": "Racing",
       "icon": "🏍️",
       "url": "https://nite.games/embed/moto-x3m"
+    },
+    {
+      "id": "tony-hawks-pro-skater-4",
+      "title": "Tony Hawk's Pro Skater 4",
+      "description": "Pull off tricks and skate through classic skateboarding challenges.",
+      "category": "Sports",
+      "icon": "🛹",
+      "url": "https://nite.games/embed/tony-hawks-pro-skater-4"
     }
   ]
 }
