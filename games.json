@@ -1,0 +1,12 @@
+{
+  "games": [
+    {
+      "id": "example-game",
+      "title": "Example Game",
+      "description": "Replace this sample with a game you want to add.",
+      "category": "Featured",
+      "icon": "🕹️",
+      "url": "https://example.com/game"
+    }
+  ]
+}
