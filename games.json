@@ -23,6 +23,14 @@
       "category": "Platformer",
       "icon": "🥕",
       "url": "https://sciencemathlearning.github.io/dadish-2/"
+    },
+    {
+      "id": "dadish-3",
+      "title": "Dadish 3",
+      "description": "A platform game starring Dadish.",
+      "category": "Platformer",
+      "icon": "🥕",
+      "url": "https://freeonlinewebtools.github.io/gamelist7.github.io/Dadish-3/"
     }
   ]
 }
