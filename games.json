@@ -39,6 +39,14 @@
       "category": "Platformer",
       "icon": "🥕",
       "url": "https://p-cdn.kickoutgames.com/g/d5b78e98-5fb9-4d0c-b902-14240524a4f0/eebc4d8f-f16c-43cd-98b2-e3de20fe8999?https://monkeygg2.github.io/games/dadish"
+    },
+    {
+      "id": "minecraft",
+      "title": "Minecraft",
+      "description": "A browser-based Minecraft game.",
+      "category": "Adventure",
+      "icon": "⛏️",
+      "url": "https://nite.games/embed/minecraft"
     }
   ]
 }
