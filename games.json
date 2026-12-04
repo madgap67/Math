@@ -47,6 +47,14 @@
       "category": "Adventure",
       "icon": "⛏️",
       "url": "https://nite.games/embed/minecraft"
+    },
+    {
+      "id": "cuphead",
+      "title": "Cuphead",
+      "description": "A challenging run-and-gun adventure.",
+      "category": "Action",
+      "icon": "☕",
+      "url": "https://nite.games/embed/cuphead"
     }
   ]
 }
