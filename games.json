@@ -1,12 +1,12 @@
 {
   "games": [
     {
-      "id": "example-game",
-      "title": "Example Game",
-      "description": "Replace this sample with a game you want to add.",
-      "category": "Featured",
+      "id": "atari-game",
+      "title": "Atari Game",
+      "description": "Play this browser game.",
+      "category": "Arcade",
       "icon": "🕹️",
-      "url": "https://example.com/game"
+      "url": "https://622855713-atari-embeds.googleusercontent.com/embeds/554f96c82c1e6a3f22ba78ca88b7dd4e/inner-frame-minified.html?jsh=m%3B%2F_%2Fscs%2Fabc-static%2F_%2Fjs%2Fk%3Dgapi.lb.en.smUXTMp7CeY.O%2Fd%3D1%2Frs%3DAHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A%2Fm%3D__features__"
     }
   ]
 }
