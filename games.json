@@ -7,6 +7,14 @@
       "category": "Sports",
       "icon": "🏈",
       "url": "https://retrobowlfree.io/retro-bowl.embed"
+    },
+    {
+      "id": "dadish",
+      "title": "Dadish",
+      "description": "A platform game starring a radish dad.",
+      "category": "Platformer",
+      "icon": "🥕",
+      "url": "https://dadish.org/wp-content/uploads/2026/06/dadish.html"
     }
   ]
 }
