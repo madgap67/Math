@@ -71,6 +71,14 @@
       "category": "Simulation",
       "icon": "📱",
       "url": "https://nite.games/embed/bitlife"
+    },
+    {
+      "id": "soccer-skills-world-cup",
+      "title": "Soccer Skills World Cup",
+      "description": "A fast-paced soccer skills game.",
+      "category": "Sports",
+      "icon": "⚽",
+      "url": "https://nite.games/embed/soccer-skills-world-cup"
     }
   ]
 }
