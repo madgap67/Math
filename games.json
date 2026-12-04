@@ -114,6 +114,14 @@
       "category": "Arcade",
       "icon": "🚆",
       "url": "https://nite.games/embed/subway-surfers"
+    },
+    {
+      "id": "moto-x3m",
+      "title": "Moto X3M",
+      "description": "Race through obstacle-filled motorcycle levels.",
+      "category": "Racing",
+      "icon": "🏍️",
+      "url": "https://nite.games/embed/moto-x3m"
     }
   ]
 }
