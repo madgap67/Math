@@ -63,6 +63,14 @@
       "category": "Sports",
       "icon": "🛹",
       "url": "https://nite.games/embed/skate-3"
+    },
+    {
+      "id": "bitlife",
+      "title": "BitLife",
+      "description": "A life simulation game.",
+      "category": "Simulation",
+      "icon": "📱",
+      "url": "https://nite.games/embed/bitlife"
     }
   ]
 }
