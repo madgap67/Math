@@ -79,6 +79,14 @@
       "category": "Sports",
       "icon": "⚽",
       "url": "https://nite.games/embed/soccer-skills-world-cup"
+    },
+    {
+      "id": "tomb-of-the-mask",
+      "title": "Tomb of the Mask",
+      "description": "A fast-paced maze adventure.",
+      "category": "Arcade",
+      "icon": "🌀",
+      "url": "https://nite.games/embed/tomb-of-the-mask"
     }
   ]
 }
