@@ -7,10 +7,26 @@
   <title>Video Chat — Social</title>
   <link rel="stylesheet" href="styles.css">
   <script src="https://sdk.appwrite.io/web/29.5.0/sdk.min.js"></script>
+  <script src="video-chat.js" defer></script>
   <style>
-    .call-panel{max-width:760px;margin:28px auto;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
-    .call-status{padding:14px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:13px;line-height:1.6}
-    .call-steps{display:grid;gap:12px;margin:20px 0 0;padding-left:20px;color:var(--muted);font-size:13px;line-height:1.6}
+    .call-wrap{max-width:1040px;margin:28px auto 46px}
+    .call-panel{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 12px 32px #0002}
+    .call-friends{display:grid;gap:9px;margin-top:15px}
+    .call-friend{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--bg)}
+    .call-friend-info{display:grid;gap:4px;min-width:0}
+    .call-friend-info strong{font-size:13px}
+    .call-friend-info small{color:var(--muted);font-size:10px}
+    .call-status{min-height:20px;margin:12px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+    .call-status.is-error{color:#e58b8b}
+    .incoming-call{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:14px;border:1px solid var(--accent);border-radius:12px;background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+    .call-actions,.call-controls{display:flex;flex-wrap:wrap;gap:8px}
+    .video-stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+    .video-tile{position:relative;overflow:hidden;min-height:180px;aspect-ratio:16/10;border:1px solid var(--line);border-radius:13px;background:#05070b}
+    .video-tile video{width:100%;height:100%;object-fit:cover}
+    .video-label{position:absolute;left:10px;bottom:10px;padding:6px 9px;border-radius:7px;background:#0009;color:white;font-size:10px}
+    .call-controls{margin-top:13px}
+    .call-safety{margin:14px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
+    @media(max-width:600px){.video-stage{grid-template-columns:1fr}.video-tile{min-height:210px}.call-friend{align-items:flex-start}.incoming-call{align-items:flex-start;flex-direction:column}}
   </style>
 </head>
 <body>
@@ -21,21 +37,40 @@
     </nav>
   </header>
   <main class="page">
-    <section class="content-section" style="padding-top:36px">
-      <p class="eyebrow">FACE-TO-FACE WITH FRIENDS</p>
+    <section class="content-section call-wrap">
+      <p class="eyebrow">PRIVATE ONE-TO-ONE CALLS</p>
       <h1 style="font-size:32px;margin:7px 0">Video Chat</h1>
-      <p class="intro">Private calls connected to your Social friends list.</p>
-      <section class="call-panel">
-        <h2 style="margin-top:0">Calling is not connected yet</h2>
-        <p class="panel-intro">Your existing Appwrite login and friends system are still in place. A video call also needs a signaling service so both people can safely find and connect to each other.</p>
-        <div class="call-status" role="status">Status: waiting for call-service setup. No camera or microphone is being accessed on this page.</div>
-        <ol class="call-steps">
-          <li>Connect a call-signaling service with access controls for signed-in friends.</li>
-          <li>Add one-to-one call invitations and accept/decline controls.</li>
-          <li>Add camera and microphone controls, then group calling.</li>
-        </ol>
-        <p class="panel-intro">When calling is enabled, your browser will ask for camera and microphone permission. Only allow it when you intend to join a call with someone you know.</p>
+      <p class="intro">Call people who are already on your accepted friends list.</p>
+      <div id="call-login" class="call-panel" hidden>
+        <h2>Log in first</h2>
+        <p class="panel-intro">Sign in to your Social account before making or receiving calls.</p>
+        <a class="primary-button" href="account.html">Go to Account</a>
+      </div>
+      <section id="call-friends-panel" class="call-panel" hidden>
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR PEOPLE</p><h2>Call a friend</h2></div>
+          <button id="refresh-call-friends" class="small-button" type="button">Refresh</button>
+        </div>
+        <div id="call-friends" class="call-friends"><p class="muted-small">Loading friends…</p></div>
       </section>
+      <div id="incoming-call" class="incoming-call" hidden>
+        <strong id="incoming-name">Incoming call</strong>
+        <div id="call-actions" class="call-actions" hidden>
+          <button id="accept-call" class="primary-button" type="button">Accept</button>
+          <button id="decline-call" class="small-button" type="button">Decline</button>
+        </div>
+      </div>
+      <div id="call-status" class="call-status" role="status" aria-live="polite">Checking your account…</div>
+      <section id="video-stage" class="video-stage" hidden aria-label="Video call">
+        <div class="video-tile"><video id="local-video" autoplay playsinline muted></video><span class="video-label">You</span></div>
+        <div class="video-tile"><video id="remote-video" autoplay playsinline></video><span class="video-label">Friend</span></div>
+      </section>
+      <div id="call-controls" class="call-controls" hidden>
+        <button id="mic-toggle" class="small-button" type="button">Mute microphone</button>
+        <button id="camera-toggle" class="small-button" type="button">Turn camera off</button>
+        <button id="end-call" class="primary-button" type="button">End call</button>
+      </div>
+      <p class="call-safety">Calls are not recorded by this page. Only accept calls from people you know. Your browser will ask before using your camera and microphone. This first version uses peer-to-peer connections and may not connect on every network; reliable connections on restrictive networks need a TURN relay service.</p>
     </section>
   </main>
   <footer class="footer">SOCIAL <span>•</span> Video Chat</footer>
