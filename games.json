@@ -218,6 +218,14 @@
       "category": "Arcade",
       "icon": "🏃",
       "url": "https://nite.games/embed/temple-run-2-spooky-summit"
+    },
+    {
+      "id": "temple-run-2-holi-festival",
+      "title": "Temple Run 2: Holi Festival",
+      "description": "Dash through a colorful Holi Festival world in this Temple Run 2 adventure.",
+      "category": "Arcade",
+      "icon": "🏃",
+      "url": "https://nite.games/embed/temple-run-2-holi-festival"
     }
   ]
 }
