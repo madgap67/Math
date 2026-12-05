@@ -40,6 +40,25 @@
       <p id="empty-state" class="empty-state" hidden>No games match that search. Try another name or category.</p>
       <p id="load-error" class="error" hidden>Couldn't load games.json. Please refresh the page or check the site deployment.</p>
     </section>
+    <section id="browser" class="content-section browser-section">
+      <div class="section-heading"><div><p class="eyebrow">EXPLORE THE WEB</p><h2>Browser</h2></div><span class="section-note">Browse sites inside your game hub</span></div>
+      <div class="browser-panel">
+        <form id="browser-form" class="browser-toolbar">
+          <button id="browser-back" class="small-button" type="button" aria-label="Back" disabled>←</button>
+          <button id="browser-forward" class="small-button" type="button" aria-label="Forward" disabled>→</button>
+          <button id="browser-reload" class="small-button" type="button" aria-label="Reload">↻</button>
+          <input id="browser-address" type="text" inputmode="url" autocomplete="url" placeholder="Search or enter a website address…" aria-label="Search or enter a website address">
+          <button class="primary-button" type="submit">Go</button>
+        </form>
+        <div class="browser-shortcuts">
+          <button class="browser-shortcut" type="button" data-url="https://www.google.com">Google</button>
+          <button class="browser-shortcut" type="button" data-url="https://www.wikipedia.org">Wikipedia</button>
+          <button class="browser-shortcut" type="button" data-url="https://www.youtube.com">YouTube</button>
+        </div>
+        <div class="browser-view"><iframe id="browser-frame" title="Built-in web browser" src="about:blank" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" loading="lazy"></iframe></div>
+        <p class="browser-note">Some websites block being opened inside another site. If a page stays blank or shows an error, that site doesn't allow embedded browsing.</p>
+      </div>
+    </section>
     <section id="youtube" class="content-section youtube-section">
       <div class="section-heading"><div><p class="eyebrow">WATCH SOMETHING</p><h2>YouTube</h2></div><span class="section-note">Search and watch without leaving</span></div>
       <div class="youtube-panel">
