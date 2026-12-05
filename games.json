@@ -140,12 +140,12 @@
       "url": "https://nite.games/embed/flappy-bird"
     },
     {
-      "id": "polytrack",
-      "title": "PolyTrack",
-      "description": "A fast-paced low-poly racing game.",
+      "id": "car-game",
+      "title": "Car Game",
+      "description": "A browser-based car game.",
       "category": "Racing",
       "icon": "🏎️",
-      "url": "https://app-polytrack.kodub.com/0.6.3/?"
+      "url": "https://smapskajendfjshwbekf-prog.github.io/newcargame/"
     }
   ]
 }
