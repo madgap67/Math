@@ -258,6 +258,14 @@
       "category": "Sports",
       "icon": "🏀",
       "url": "https://nite.games/embed/basketball-frvr"
+    },
+    {
+      "id": "car-rush",
+      "title": "Car Rush",
+      "description": "Race through traffic and reach the finish line in this fast-paced driving game.",
+      "category": "Racing",
+      "icon": "🚗",
+      "url": "https://nite.games/embed/car-rush"
     }
   ]
 }
