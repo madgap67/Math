@@ -138,6 +138,14 @@
       "category": "Arcade",
       "icon": "🐤",
       "url": "https://nite.games/embed/flappy-bird"
+    },
+    {
+      "id": "polytrack",
+      "title": "PolyTrack",
+      "description": "A fast-paced low-poly racing game.",
+      "category": "Racing",
+      "icon": "🏎️",
+      "url": "https://app-polytrack.kodub.com/0.6.3/?"
     }
   ]
 }
