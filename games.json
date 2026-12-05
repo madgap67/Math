@@ -378,6 +378,14 @@
       "category": "Arcade",
       "icon": "🔵",
       "url": "https://nite.games/embed/roller"
+    },
+    {
+      "id": "monster-tracks",
+      "title": "Monster Tracks",
+      "description": "Drive monster trucks across bumpy tracks, ramps, and obstacles.",
+      "category": "Racing",
+      "icon": "🚙",
+      "url": "https://nite.games/embed/monster-tracks"
     }
   ]
 }
