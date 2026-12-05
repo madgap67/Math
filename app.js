@@ -35,30 +35,45 @@ function showYoutubeVideo(id,title){
   $("#youtube-player-wrap").hidden=false;
   $("#youtube-player-wrap").scrollIntoView({behavior:"smooth",block:"start"});
 }
+const youtubeSearchInstances=[
+  "https://inv.nadeko.net",
+  "https://invidious.nerdvpn.de",
+  "https://yt.chocolatemoo53.com",
+  "https://invidious.tiekoetter.com"
+];
 $("#youtube-search-form").addEventListener("submit",async event=>{
   event.preventDefault();
   const query=$("#youtube-search").value.trim(),status=$("#youtube-status"),results=$("#youtube-results"),button=$("#youtube-search-form button");
   if(!query)return;
-  results.replaceChildren();status.textContent="Searching…";button.disabled=true;
+  results.replaceChildren();status.textContent="Searching YouTube…";button.disabled=true;
+  let videos=null,lastError=null,usedInstance="";
+  for(const instance of youtubeSearchInstances){
+    try{
+      const endpoint=instance+"/api/v1/search?"+new URLSearchParams({q:query,type:"video"});
+      const response=await fetch(endpoint,{headers:{Accept:"application/json"}});
+      if(!response.ok)throw new Error("Search server returned "+response.status);
+      const data=await response.json();
+      if(!Array.isArray(data))throw new Error("Unexpected search response");
+      videos=data.filter(item=>item&&item.type==="video"&&item.videoId&&item.title).slice(0,18);
+      usedInstance=instance;
+      break;
+    }catch(error){lastError=error;console.warn("YouTube search instance unavailable:",instance,error)}
+  }
   try{
-    const response=await fetch("https://pipedapi.adminforge.de/search?"+new URLSearchParams({q:query,filter:"videos"}));
-    if(!response.ok)throw new Error("Search service unavailable");
-    const data=await response.json();
-    const videos=(Array.isArray(data)?data:[]).filter(item=>item&&item.type==="stream"&&item.url&&item.title).slice(0,18);
-    if(!videos.length){status.textContent="No videos found. Try another search, or paste a YouTube link below.";return}
+    if(!videos){
+      status.textContent="YouTube search services are temporarily unavailable. Try again later, or paste a YouTube link below.";
+      return;
+    }
     videos.forEach(video=>{
-      const match=String(video.url).match(/(?:v=|\/)([a-zA-Z0-9_-]{11})(?:[?&/]|$)/);
-      if(!match)return;
       const card=document.createElement("button");card.type="button";card.className="youtube-result";
-      const image=document.createElement("img");image.loading="lazy";image.alt="";image.src=video.thumbnail||"";
+      const image=document.createElement("img");image.loading="lazy";image.alt="";
+      const thumbnails=Array.isArray(video.videoThumbnails)?video.videoThumbnails:[];
+      image.src=(thumbnails.find(item=>item.quality==="medium")||thumbnails.find(item=>item.quality==="high")||thumbnails[0]||{}).url||"https://i.ytimg.com/vi/"+video.videoId+"/hqdefault.jpg";
       const title=document.createElement("strong");title.textContent=video.title;
-      const channel=document.createElement("small");channel.textContent=video.uploaderName||"YouTube";
-      card.append(image,title,channel);card.addEventListener("click",()=>showYoutubeVideo(match[1],video.title));results.append(card);
+      const channel=document.createElement("small");channel.textContent=video.author||"YouTube";
+      card.append(image,title,channel);card.addEventListener("click",()=>showYoutubeVideo(video.videoId,video.title));results.append(card);
     });
-    status.textContent=results.children.length?results.children.length+" results. Select a video to watch here.":"No playable results returned. Try pasting a video link below.";
-  }catch(error){
-    console.warn("YouTube search failed",error);
-    status.textContent="Video search is temporarily unavailable. You can still paste a YouTube link below.";
+    status.textContent=results.children.length?results.children.length+" results. Select a video to watch here.":"No videos found. Try another search or paste a video link below.";
   }finally{button.disabled=false}
 });
 $("#youtube-play-form").addEventListener("submit",event=>{event.preventDefault();const raw=$("#youtube-url").value.trim(),id=youtubeVideoId(raw),status=$("#youtube-status");if(!id||! /^[a-zA-Z0-9_-]{11}$/.test(id)){status.textContent="Please paste a valid YouTube video, Shorts, or youtu.be link.";return}showYoutubeVideo(id,"YouTube video");status.textContent="If the video owner has disabled embedding, it may not play here."});
