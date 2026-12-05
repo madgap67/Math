@@ -282,6 +282,14 @@
       "category": "Racing",
       "icon": "🚔",
       "url": "https://nite.games/embed/escape-road"
+    },
+    {
+      "id": "fruit-ninja",
+      "title": "Fruit Ninja",
+      "description": "Slice flying fruit, build combos, and avoid the bombs in this arcade classic.",
+      "category": "Arcade",
+      "icon": "🍉",
+      "url": "https://nite.games/embed/fruit-ninja"
     }
   ]
 }
