@@ -77,3 +77,5 @@
 .music-empty{margin:0;padding:16px;color:var(--muted);font-size:11px;text-align:center}
 .music-footnote{margin:12px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
 @media(max-width:520px){.music-panel{padding:13px}.music-actions{gap:6px}.music-actions .small-button{padding:8px 9px;font-size:10px}}
+
+.music-search-row{display:flex;gap:8px;margin:12px 0}.music-search-row input{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}.music-search-row button:disabled{opacity:.5;cursor:wait}@media(max-width:520px){.music-search-row{flex-direction:column}.music-search-row button{width:100%}}
