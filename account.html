@@ -4,23 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d0f14">
-  <title>Account — Arcade</title>
+  <title>Account — Social</title>
   <link rel="stylesheet" href="styles.css">
   <script src="https://sdk.appwrite.io/web/29.5.0/sdk.min.js"></script>
   <script src="account.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="index.html"><span class="brand-mark">A</span> ARCADE</a>
+    <a class="brand" href="index.html"><span class="brand-mark">S</span> SOCIAL</a>
     <nav class="top-nav" aria-label="Main navigation">
       <a href="index.html">Home</a><a href="youtube.html">YouTube</a><a href="messages.html">Messages</a><a href="video-chat.html">Video Chat</a><a href="account.html" aria-current="page">Account</a>
     </nav>
-    <div class="topbar-right"><span class="topbar-note">YOUR GAME HUB</span></div>
+    <div class="topbar-right"><span class="topbar-note">YOUR PROFILE</span></div>
   </header>
   <main class="page account-page">
     <section class="content-section" style="padding-top:42px">
-      <div class="section-heading"><div><p class="eyebrow">YOUR ARCADE PROFILE</p><h1 style="margin:5px 0 0;font-size:30px">Account</h1></div><span class="section-note">Sign in to keep your profile</span></div>
-      <div class="account-layout">
+      <div class="section-heading"><div><p class="eyebrow">YOUR SOCIAL PROFILE</p><h1 style="margin:5px 0 0;font-size:30px">Account</h1></div><span class="section-note">Sign in to keep your profile</span></div>
+      <div class="account-layout" style="grid-template-columns:minmax(0,1fr);max-width:620px">
         <section class="panel account-panel">
           <div id="account-signed-out">
             <div class="account-tabs" role="tablist" aria-label="Account action">
@@ -40,14 +40,14 @@
           </div>
           <div id="account-signed-in" hidden>
             <p class="eyebrow">SIGNED IN</p>
-            <div id="profile-avatar-main" aria-label="Profile picture" style="font-size:54px;margin:8px 0">🎮</div><h2 id="profile-name" class="profile-name">Player</h2>
+            <div id="profile-avatar-main" aria-label="Profile picture" style="font-size:54px;margin:8px 0">🙂</div><h2 id="profile-name" class="profile-name">Social member</h2>
             <p id="profile-email" class="profile-email"></p>
             <section class="profile-editor">
               <p class="eyebrow">CUSTOMIZE YOUR PROFILE</p>
-              <div id="profile-banner" class="profile-banner"><span id="profile-avatar-banner" class="profile-avatar" aria-label="Profile picture">🎮</span></div>
+              <div id="profile-banner" class="profile-banner"><span id="profile-avatar-banner" class="profile-avatar" aria-label="Profile picture">🙂</span></div>
               <label for="profile-display-name">Display name</label>
               <input id="profile-display-name" maxlength="24" minlength="3" autocomplete="nickname" placeholder="Your display name">
-              <label for="profile-avatar-choice">Profile picture (unlocked shop items)</label>
+              <label for="profile-avatar-choice">Profile picture</label>
               <select id="profile-avatar-choice"></select>
               <label for="profile-banner-choice">Profile banner</label>
               <select id="profile-banner-choice">
@@ -56,20 +56,12 @@
               <button id="save-profile" class="primary-button" type="button">Save profile</button>
               <p id="profile-save-status" class="account-status" role="status" aria-live="polite">Choose your look and save it.</p>
             </section>
-            <section class="level-card" aria-label="Your Arcade level" style="width:100%;margin:16px 0"><div class="level-top"><div><p class="eyebrow">PLAYER PROGRESSION</p><h2>Level <span id="account-player-level">1</span></h2></div><strong id="account-player-xp">0 XP</strong></div><div class="level-track"><span id="account-level-progress"></span></div><p id="account-next-level-xp" class="level-caption">100 XP to Level 2</p></section>
             <button id="account-logout" class="small-button" type="button">Log out</button>
           </div>
         </section>
-        <aside class="panel save-panel">
-          <p class="eyebrow">YOUR PROGRESS</p>
-          <h2>Cloud save states</h2>
-          <p class="panel-intro">Your account is connected to a private save table. Test that Arcade can save and load a small sample before we add support for individual games.</p>
-          <div class="save-status"><span class="save-status-dot"></span><span id="save-status-text">Checking cloud save connection…</span></div><button id="test-cloud-save" class="small-button" type="button" style="margin-top:12px">Test cloud saves</button>
-          <p class="save-footnote">Not every embedded game allows its progress to be read by Arcade. Cloud saves will work for games that provide a supported save/export feature or that we build into the game.</p>
-        </aside>
       </div>
     </section>
   </main>
-  <footer class="footer">ARCADE <span>•</span> Your games, your progress</footer>
+  <footer class="footer">SOCIAL <span>•</span> Your account and profile</footer>
 </body>
 </html>
