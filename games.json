@@ -394,6 +394,14 @@
       "category": "Arcade",
       "icon": "⚽",
       "url": "https://nite.games/embed/going-balls"
+    },
+    {
+      "id": "ragdoll-hit",
+      "title": "Ragdoll Hit",
+      "description": "A physics-based action game with ragdoll characters and chaotic arena challenges.",
+      "category": "Action",
+      "icon": "🥊",
+      "url": "https://nite.games/embed/ragdoll-hit"
     }
   ]
 }
