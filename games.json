@@ -162,6 +162,14 @@
       "category": "Puzzle",
       "icon": "🌍",
       "url": "https://nite.games/embed/geoguessr"
+    },
+    {
+      "id": "chicken-cs",
+      "title": "Chicken CS",
+      "description": "A first-person multiplayer-style shooter game featuring chicken characters.",
+      "category": "Action",
+      "icon": "🐔",
+      "url": "https://chicken-cs.game-files.crazygames.com/unity/unity2020/chicken-cs.html?czyexpaaexp2026121010=disabled&czyexpaaexp2026121010Mobile=ineligible&isNewUser=false&__nextLocale=en-US&v=2.15"
     }
   ]
 }
