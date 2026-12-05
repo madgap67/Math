@@ -322,6 +322,14 @@
       "category": "Horror",
       "icon": "🐻",
       "url": "https://nite.games/embed/fnaf"
+    },
+    {
+      "id": "geometry-dash",
+      "title": "Geometry Dash",
+      "description": "Jump, fly, and time your moves to the beat in this rhythm-based platform game.",
+      "category": "Platformer",
+      "icon": "🔺",
+      "url": "https://nite.games/embed/geometry-dash"
     }
   ]
 }
