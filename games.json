@@ -266,6 +266,14 @@
       "category": "Racing",
       "icon": "🚗",
       "url": "https://nite.games/embed/car-rush"
+    },
+    {
+      "id": "tiny-fishing",
+      "title": "Tiny Fishing",
+      "description": "Cast your line, catch fish, and upgrade your fishing gear.",
+      "category": "Casual",
+      "icon": "🎣",
+      "url": "https://nite.games/embed/tiny-fishing"
     }
   ]
 }
