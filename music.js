@@ -142,11 +142,11 @@
     try {
       const params = new URLSearchParams();
       let query = "mediatype:audio";
-      if (term) query += ' AND title:("' + term + '")';
+      if (term) query += ' AND (title:(' + term + ') OR creator:(' + term + ') OR subject:(' + term + '))';
       params.set("q", query);
       ["identifier", "title", "licenseurl", "downloads"].forEach(field => params.append("fl[]", field));
       params.set("sort[]", "downloads desc");
-      params.set("rows", "150");
+      params.set("rows", "500");
       params.set("page", "1");
       params.set("output", "json");
 
@@ -156,13 +156,13 @@
       const docs = (data.response?.docs || []).filter(item => allowedLicense(item.licenseurl));
       const results = [];
       // Keep requests in small batches so mobile connections are less likely to time out.
-      for (let start = 0; start < Math.min(docs.length, 150); start += 8) {
-        const batch = await Promise.all(docs.slice(start, start + 8).map(item =>
+      for (let start = 0; start < Math.min(docs.length, 500); start += 10) {
+        const batch = await Promise.all(docs.slice(start, start + 10).map(item =>
           fetchItem(item).catch(() => null)
         ));
         results.push(...batch.filter(Boolean));
         if (run !== searchNumber) return;
-        if (results.length >= 60) break;
+        if (results.length >= 120) break;
       }
 
       if (run !== searchNumber) return;
