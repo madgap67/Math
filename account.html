@@ -42,6 +42,20 @@
             <p class="eyebrow">SIGNED IN</p>
             <div id="profile-avatar" aria-label="Profile picture" style="font-size:54px;margin:8px 0">🎮</div><h2 id="profile-name" class="profile-name">Player</h2>
             <p id="profile-email" class="profile-email"></p>
+            <section class="profile-editor">
+              <p class="eyebrow">CUSTOMIZE YOUR PROFILE</p>
+              <div id="profile-banner" class="profile-banner"><span id="profile-avatar" class="profile-avatar" aria-label="Profile picture">🎮</span></div>
+              <label for="profile-display-name">Display name</label>
+              <input id="profile-display-name" maxlength="24" minlength="3" autocomplete="nickname" placeholder="Your display name">
+              <label for="profile-avatar-choice">Profile picture (unlocked shop items)</label>
+              <select id="profile-avatar-choice"></select>
+              <label for="profile-banner-choice">Profile banner</label>
+              <select id="profile-banner-choice">
+                <option value="violet">Neon violet</option><option value="blue">Electric blue</option><option value="green">Cyber green</option><option value="pink">Hot pink</option><option value="orange">Sunset orange</option><option value="dark">Midnight</option>
+              </select>
+              <button id="save-profile" class="primary-button" type="button">Save profile</button>
+              <p id="profile-save-status" class="account-status" role="status" aria-live="polite">Choose your look and save it.</p>
+            </section>
             <section class="level-card" aria-label="Your Arcade level" style="width:100%;margin:16px 0"><div class="level-top"><div><p class="eyebrow">PLAYER PROGRESSION</p><h2>Level <span id="account-player-level">1</span></h2></div><strong id="account-player-xp">0 XP</strong></div><div class="level-track"><span id="account-level-progress"></span></div><p id="account-next-level-xp" class="level-caption">100 XP to Level 2</p></section>
             <button id="account-logout" class="small-button" type="button">Log out</button>
           </div>
