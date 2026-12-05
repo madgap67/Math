@@ -338,6 +338,14 @@
       "category": "Action",
       "icon": "🏗️",
       "url": "https://nite.games/embed/1v1-lol"
+    },
+    {
+      "id": "recoil",
+      "title": "Recoil",
+      "description": "Take on fast-paced action challenges in this arcade shooter.",
+      "category": "Action",
+      "icon": "🎯",
+      "url": "https://nite.games/embed/recoil"
     }
   ]
 }
