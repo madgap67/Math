@@ -7,6 +7,7 @@
   <title>Arcade — Games</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
+  <script src="music.js" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -33,6 +34,24 @@
     <section id="recent-section" class="content-section">
       <div class="section-heading"><div><p class="eyebrow">JUMP BACK IN</p><h2>Recently played</h2></div><span id="recent-count" class="section-note">No games yet</span></div>
       <div id="recent-grid" class="game-grid compact-grid"></div><p id="recent-empty" class="section-empty">Games you play will show up here.</p>
+    </section>
+    <section id="music-player" class="content-section">
+      <div class="section-heading"><div><p class="eyebrow">YOUR SOUNDTRACK</p><h2>Arcade Music</h2></div><span class="section-note">Your own music, right here</span></div>
+      <div class="music-panel">
+        <div class="music-topline"><div class="music-disc" aria-hidden="true">♫</div><div class="music-now"><p class="eyebrow">NOW PLAYING</p><strong id="music-current">Nothing playing</strong><p id="music-status" class="music-status">Choose audio files from your device to build a playlist.</p></div></div>
+        <audio id="music-audio" controls preload="metadata"></audio>
+        <div class="music-actions">
+          <button id="music-previous" class="small-button" type="button" disabled>Previous</button>
+          <button id="music-next" class="small-button" type="button" disabled>Next</button>
+          <button id="music-shuffle" class="small-button" type="button" aria-pressed="false">Shuffle</button>
+          <button id="music-repeat" class="small-button" type="button" aria-pressed="false">Repeat</button>
+          <label class="music-add primary-button" for="music-files">＋ Add music</label>
+          <input id="music-files" type="file" accept="audio/*" multiple hidden>
+          <button id="music-clear" class="small-button" type="button" disabled>Clear playlist</button>
+        </div>
+        <div id="music-playlist" class="music-playlist" aria-label="Music playlist"></div>
+        <p class="music-footnote">Music plays from files you select on this device. Files are not uploaded or saved to the Arcade website. Only use music you have permission to play.</p>
+      </div>
     </section>
     <section id="library" class="library">
       <div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>All games</h2></div><div id="game-count" class="game-count">Loading games…</div></div>
