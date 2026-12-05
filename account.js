@@ -43,6 +43,7 @@ function showSignedIn(user) {
   $("#account-signed-out").hidden = true;
   $("#account-signed-in").hidden = false;
   $("#profile-name").textContent = user.name || "Arcade player";
+  $("#profile-avatar").textContent = (()=>{try{return localStorage.getItem("arcade-avatar-v1")||"🎮"}catch{return "🎮"}})();
   $("#profile-email").textContent = user.email || "";
   saveStatus("Signed in — private cloud saves are ready to test.");
 }
