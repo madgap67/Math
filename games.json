@@ -410,6 +410,14 @@
       "category": "Arcade",
       "icon": "🎯",
       "url": "https://nite.games/embed/core-ball"
+    },
+    {
+      "id": "perfect-slices",
+      "title": "Perfect Slices",
+      "description": "Slice ingredients and prepare satisfying food-cutting challenges.",
+      "category": "Casual",
+      "icon": "🔪",
+      "url": "https://nite.games/embed/perfect-slices"
     }
   ]
 }
