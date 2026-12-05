@@ -290,6 +290,14 @@
       "category": "Arcade",
       "icon": "🍉",
       "url": "https://nite.games/embed/fruit-ninja"
+    },
+    {
+      "id": "crossy-road",
+      "title": "Crossy Road",
+      "description": "Hop across roads, rivers, and train tracks while avoiding obstacles.",
+      "category": "Arcade",
+      "icon": "🐔",
+      "url": "https://nite.games/embed/crossy-road"
     }
   ]
 }
