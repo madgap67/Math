@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d0f14">
-  <title>Arcade — Play Games</title>
+  <title>Arcade — Games</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#"><span class="brand-mark">A</span> ARCADE</a>
-    <nav class="top-nav" aria-label="Quick links"><a href="#youtube">YouTube</a><a href="#browser">Browser</a><a href="#achievements">Achievements</a><a href="#game-survey">Game Survey</a></nav>
+    <nav class="top-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="youtube.html">YouTube</a><a href="browser.html">Browser</a><a href="achievements.html">Achievements</a><a href="survey.html">Game Survey</a></nav>
     <div class="topbar-right"><label class="theme-control">Theme <select id="theme-select" aria-label="Choose theme"><option value="minimal">Minimal</option><option value="midnight">Midnight blue</option><option value="forest">Forest</option><option value="light">Light</option></select></label><span class="topbar-note">YOUR GAME HUB</span></div>
   </header>
   <main class="page">
@@ -41,56 +41,7 @@
       <p id="empty-state" class="empty-state" hidden>No games match that search. Try another name or category.</p>
       <p id="load-error" class="error" hidden>Couldn't load games.json. Please refresh the page or check the site deployment.</p>
     </section>
-    <section id="browser" class="content-section browser-section">
-      <div class="section-heading"><div><p class="eyebrow">EXPLORE THE WEB</p><h2>Browser</h2></div><span class="section-note">Browse sites inside your game hub</span></div>
-      <div class="browser-panel">
-        <form id="browser-form" class="browser-toolbar">
-          <button id="browser-back" class="small-button" type="button" aria-label="Back" disabled>←</button>
-          <button id="browser-forward" class="small-button" type="button" aria-label="Forward" disabled>→</button>
-          <button id="browser-reload" class="small-button" type="button" aria-label="Reload">↻</button>
-          <input id="browser-address" type="text" inputmode="url" autocomplete="url" placeholder="Search or enter a website address…" aria-label="Search or enter a website address">
-          <button class="primary-button" type="submit">Go</button>
-        </form>
-        <div class="browser-shortcuts">
-          <button class="browser-shortcut" type="button" data-url="https://www.google.com">Google</button>
-          <button class="browser-shortcut" type="button" data-url="https://www.wikipedia.org">Wikipedia</button>
-          <button class="browser-shortcut" type="button" data-url="https://www.youtube.com">YouTube</button>
-        </div>
-        <div class="browser-view"><iframe id="browser-frame" title="Built-in web browser" src="about:blank" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" loading="lazy"></iframe></div>
-        <p class="browser-note">Some websites block being opened inside another site. If a page stays blank or shows an error, that site doesn't allow embedded browsing.</p>
-      </div>
-    </section>
-    <section id="youtube" class="content-section youtube-section">
-      <div class="section-heading"><div><p class="eyebrow">WATCH SOMETHING</p><h2>YouTube</h2></div><span class="section-note">Search and watch without leaving</span></div>
-      <div class="youtube-panel">
-        <form id="youtube-search-form" class="youtube-search-form">
-          <label for="youtube-search">Search YouTube videos</label>
-          <div class="youtube-search-row"><input id="youtube-search" type="search" placeholder="What do you want to watch?" autocomplete="off" required><button class="primary-button" type="submit">Search</button></div>
-        </form>
-        <p id="youtube-status" class="youtube-status" aria-live="polite">Search for a video to see results here. Choose one to play it below.</p>
-        <div id="youtube-results" class="youtube-results" aria-live="polite"></div>
-        <form id="youtube-play-form" class="youtube-play-form">
-          <label for="youtube-url">Or paste a YouTube link</label>
-          <div class="youtube-search-row"><input id="youtube-url" type="url" placeholder="https://www.youtube.com/watch?v=…"><button class="primary-button" type="submit">Play link</button></div>
-        </form>
-        <div id="youtube-player-wrap" class="youtube-player-wrap" hidden>
-          <div class="youtube-player-heading"><strong id="youtube-video-title">YouTube video</strong><button id="youtube-close" class="small-button" type="button">Close ✕</button></div>
-          <div class="youtube-frame"><iframe id="youtube-frame" title="YouTube video player" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
-        </div>
-      </div>
-    </section>
-    <section class="content-section extras-grid">
-      <div class="panel" id="achievements">
-        <p class="eyebrow">YOUR PROGRESS</p><h2>Achievements</h2><p class="panel-intro">Little milestones from your time in the arcade.</p>
-        <div id="achievements-list" class="achievements-list"></div>
-      </div>
-      <div class="panel request-panel" id="game-survey">
-        <p class="eyebrow">GOT A GAME IN MIND?</p><h2>Request a game</h2><p class="panel-intro">Suggest a game to add to the collection.</p>
-        <form id="request-form"><label for="request-name">Game name</label><input id="request-name" name="game" maxlength="70" required placeholder="e.g. Geometry Dash"><label for="request-note">Link or details (optional)</label><textarea id="request-note" name="details" maxlength="250" rows="3" placeholder="Paste a game link or add a note"></textarea><button class="primary-button" type="submit">Save request</button></form>
-        <p id="request-status" class="request-status" aria-live="polite"></p>
-        <div id="saved-requests" class="saved-requests"></div>
-      </div>
-    </section>
+
   </main>
   <section id="player" class="player" hidden aria-label="Game player">
     <div class="player-header"><div><p class="eyebrow">NOW PLAYING</p><h2 id="player-title">Game</h2></div><button id="close-player" class="small-button" type="button">Close ✕</button></div>
