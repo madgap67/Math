@@ -1,4 +1,5 @@
 // Friends-only direct messages and group chats for Arcade.
+const ADMIN_TEAM_ID = "6b1375e600294489f68d";
 const CONFIG = {
   endpoint: "https://nyc.cloud.appwrite.io/v1",
   project: "6b1361750013d48b2ff9",
@@ -26,12 +27,13 @@ function setStatus(message, error) {
 }
 function showError(el, message) { el.textContent = message; el.classList.add("is-error"); }
 function safeName(profile) { return profile ? (profile.displayName || profile.username || "Arcade player") : "Arcade player"; }
-function rowPermissions(userIds, ownerId) {
+function rowPermissions(userIds, ownerId, includeAdmin = false) {
   const unique = [...new Set(userIds)];
   const perms = unique.map(id => Permission.read(Role.user(id)));
   if (ownerId) {
     perms.push(Permission.update(Role.user(ownerId)), Permission.delete(Role.user(ownerId)));
   }
+  if (includeAdmin) perms.push(Permission.read(Role.team(ADMIN_TEAM_ID)));
   return perms;
 }
 async function list(table, queries, limit) {
@@ -143,13 +145,13 @@ async function createConversation(type,name,userIds) {
   const created=await db.createRow({
     databaseId:CONFIG.database,tableId:CONFIG.tables.conversations,rowId:ID.unique(),
     data:{type,name:name||"",createdBy:me.$id},
-    permissions:rowPermissions(members,me.$id)
+    permissions:rowPermissions(members,me.$id,type==="group")
   });
   for(const userId of members){
     await db.createRow({
       databaseId:CONFIG.database,tableId:CONFIG.tables.members,rowId:ID.unique(),
       data:{conversationId:created.$id,userId,role:userId===me.$id?"owner":"member"},
-      permissions:[...members.map(id=>Permission.read(Role.user(id))),Permission.delete(Role.user(userId)),Permission.update(Role.user(me.$id))]
+      permissions:[...members.map(id=>Permission.read(Role.user(id))),...(type==="group"?[Permission.read(Role.team(ADMIN_TEAM_ID))]:[]),Permission.delete(Role.user(userId)),Permission.update(Role.user(me.$id))]
     });
   }
   return created;
@@ -227,7 +229,7 @@ $("#send-message-form").addEventListener("submit",async event=>{
     await db.createRow({
       databaseId:CONFIG.database,tableId:CONFIG.tables.messages,rowId:ID.unique(),
       data:{senderId:me.$id,receiverId:activeChat.conversation.type==="group"?"group":(activeChat.memberIds.find(id=>id!==me.$id)||""),message,conversationId:activeChat.conversation.$id},
-      permissions:activeChat.memberIds.map(id=>Permission.read(Role.user(id)))
+      permissions:[...activeChat.memberIds.map(id=>Permission.read(Role.user(id))),...(activeChat.conversation.type==="group"?[Permission.read(Role.team(ADMIN_TEAM_ID))]:[])]
     });
     input.value="";await renderMessages();
   }catch(e){setStatus(e.message||"Message could not be sent.",true)}
