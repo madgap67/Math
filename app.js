@@ -20,87 +20,11 @@ function renderRecent(){const items=recentIds().map(getGame).filter(Boolean).sli
 function renderFeatured(){if(!games.length)return;const today=new Date(),dayNumber=Math.floor(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000);featuredGame=games[((dayNumber%games.length)+games.length)%games.length];$("#featured-title").textContent=featuredGame.title;$("#featured-description").textContent=featuredGame.description||"Today's pick from your game collection.";const art=$("#featured-art");art.replaceChildren();if(featuredGame.art){const image=document.createElement("img");image.src=featuredGame.art;image.alt=featuredGame.title+" artwork";image.addEventListener("error",()=>{art.textContent=featuredGame.icon||"🎮"});art.append(image)}else art.textContent=featuredGame.icon||"🎮";$("#featured-play").onclick=()=>playGame(featuredGame)}
 function renderAchievements(){const played=Object.keys(playCounts()).filter(id=>playCounts()[id]>0).length,total=games.length,favs=favoriteIds().length,launches=Object.values(playCounts()).reduce((sum,n)=>sum+n,0);const achievements=[["🎮","First steps","Play your first game",launches>=1],["🧭","Explorer","Try 5 different games",played>=5],["🏆","Arcade regular","Launch games 10 times",launches>=10],["⭐","Collector","Save 3 games to favorites",favs>=3],["🔥","Game enthusiast","Try 10 different games",played>=10]];const list=$("#achievements-list");list.replaceChildren();achievements.forEach(([icon,title,detail,unlocked])=>{const item=document.createElement("div");item.className="achievement"+(unlocked?"":" locked");const symbol=document.createElement("span");symbol.className="achievement-icon";symbol.textContent=icon;const text=document.createElement("div");const strong=document.createElement("strong");strong.textContent=(unlocked?"✓ ":"")+title;const small=document.createElement("small");small.textContent=detail;text.append(strong,small);item.append(symbol,text);list.append(item)})}
 function renderRequests(){const target=$("#saved-requests"),items=readStore(STORE.requests,[]);target.replaceChildren();items.slice(-3).reverse().forEach(item=>{const row=document.createElement("div");row.className="saved-request";row.textContent="Saved: "+item.name;target.append(row)})}
-function renderEverything(){renderGames();renderFavorites();renderRecent();renderFeatured();renderAchievements();renderRequests()}
-function toggleFavorite(id){const ids=favoriteIds(),next=ids.includes(id)?ids.filter(value=>value!==id):[...ids,id];writeStore(STORE.favorites,next);renderFavorites();renderGames();renderAchievements()}
-function playGame(game){if(!game)return;const recent=[game.id,...recentIds().filter(id=>id!==game.id)].slice(0,12);writeStore(STORE.recent,recent);const counts=playCounts();counts[game.id]=(counts[game.id]||0)+1;writeStore(STORE.plays,counts);renderRecent();renderAchievements();playerTitle.textContent=game.title;frame.src=game.url;player.hidden=false;document.body.style.overflow="hidden"}
+function renderEverything(){renderGames();renderFavorites();renderRecent();renderFeatured()}
+function toggleFavorite(id){const ids=favoriteIds(),next=ids.includes(id)?ids.filter(value=>value!==id):[...ids,id];writeStore(STORE.favorites,next);renderFavorites();renderGames()}
+function playGame(game){if(!game)return;const recent=[game.id,...recentIds().filter(id=>id!==game.id)].slice(0,12);writeStore(STORE.recent,recent);const counts=playCounts();counts[game.id]=(counts[game.id]||0)+1;writeStore(STORE.plays,counts);renderRecent();playerTitle.textContent=game.title;frame.src=game.url;player.hidden=false;document.body.style.overflow="hidden"}
 function stopGame(){frame.src="about:blank";player.hidden=true;document.body.style.overflow=""}
 function pickRandom(){if(!games.length)return;const choices=games.filter(game=>!featuredGame||game.id!==featuredGame.id);const pool=choices.length?choices:games;playGame(pool[Math.floor(Math.random()*pool.length)])}
 function applyTheme(theme){const allowed=["minimal","midnight","forest","light"];const selected=allowed.includes(theme)?theme:"minimal";document.documentElement.dataset.theme=selected;$("#theme-select").value=selected;try{localStorage.setItem(STORE.theme,selected)}catch{}}
 searchInput.addEventListener("input",renderGames);$("#close-player").addEventListener("click",stopGame);$("#random-game").addEventListener("click",pickRandom);$("#theme-select").addEventListener("change",event=>applyTheme(event.target.value));
-$("#request-form").addEventListener("submit",event=>{event.preventDefault();const name=$("#request-name").value.trim(),details=$("#request-note").value.trim();if(!name)return;const requests=readStore(STORE.requests,[]);requests.push({name,details,date:new Date().toISOString()});writeStore(STORE.requests,requests);$("#request-name").value="";$("#request-note").value="";$("#request-status").textContent="Request saved on this device. It hasn't been sent to the site owner.";renderRequests()});
-
-function youtubeVideoId(raw){try{const url=new URL(raw);const host=url.hostname.replace(/^www\\./,"").toLowerCase();if(host==="youtu.be")return url.pathname.split("/").filter(Boolean)[0]||null;if(!["youtube.com","m.youtube.com","music.youtube.com","youtube-nocookie.com"].includes(host))return null;if(url.pathname==="/watch")return url.searchParams.get("v");const parts=url.pathname.split("/").filter(Boolean);if(["embed","shorts","live"].includes(parts[0]))return parts[1]||null;return null}catch{return null}}
-function showYoutubeVideo(id,title){
-  $("#youtube-video-title").textContent=title||"YouTube video";
-  $("#youtube-frame").src="https://www.youtube-nocookie.com/embed/"+id;
-  $("#youtube-player-wrap").hidden=false;
-  $("#youtube-player-wrap").scrollIntoView({behavior:"smooth",block:"start"});
-}
-const youtubeSearchInstances=[
-  "https://inv.nadeko.net",
-  "https://invidious.nerdvpn.de",
-  "https://yt.chocolatemoo53.com",
-  "https://invidious.tiekoetter.com"
-];
-$("#youtube-search-form").addEventListener("submit",async event=>{
-  event.preventDefault();
-  const query=$("#youtube-search").value.trim(),status=$("#youtube-status"),results=$("#youtube-results"),button=$("#youtube-search-form button");
-  if(!query)return;
-  results.replaceChildren();status.textContent="Searching YouTube…";button.disabled=true;
-  let videos=null,lastError=null,usedInstance="";
-  for(const instance of youtubeSearchInstances){
-    try{
-      const endpoint=instance+"/api/v1/search?"+new URLSearchParams({q:query,type:"video"});
-      const response=await fetch(endpoint,{headers:{Accept:"application/json"}});
-      if(!response.ok)throw new Error("Search server returned "+response.status);
-      const data=await response.json();
-      if(!Array.isArray(data))throw new Error("Unexpected search response");
-      videos=data.filter(item=>item&&item.type==="video"&&item.videoId&&item.title).slice(0,18);
-      usedInstance=instance;
-      break;
-    }catch(error){lastError=error;console.warn("YouTube search instance unavailable:",instance,error)}
-  }
-  try{
-    if(!videos){
-      status.textContent="YouTube search services are temporarily unavailable. Try again later, or paste a YouTube link below.";
-      return;
-    }
-    videos.forEach(video=>{
-      const card=document.createElement("button");card.type="button";card.className="youtube-result";
-      const image=document.createElement("img");image.loading="lazy";image.alt="";
-      const thumbnails=Array.isArray(video.videoThumbnails)?video.videoThumbnails:[];
-      image.src=(thumbnails.find(item=>item.quality==="medium")||thumbnails.find(item=>item.quality==="high")||thumbnails[0]||{}).url||"https://i.ytimg.com/vi/"+video.videoId+"/hqdefault.jpg";
-      const title=document.createElement("strong");title.textContent=video.title;
-      const channel=document.createElement("small");channel.textContent=video.author||"YouTube";
-      card.append(image,title,channel);card.addEventListener("click",()=>showYoutubeVideo(video.videoId,video.title));results.append(card);
-    });
-    status.textContent=results.children.length?results.children.length+" results. Select a video to watch here.":"No videos found. Try another search or paste a video link below.";
-  }finally{button.disabled=false}
-});
-$("#youtube-play-form").addEventListener("submit",event=>{event.preventDefault();const raw=$("#youtube-url").value.trim(),id=youtubeVideoId(raw),status=$("#youtube-status");if(!id||! /^[a-zA-Z0-9_-]{11}$/.test(id)){status.textContent="Please paste a valid YouTube video, Shorts, or youtu.be link.";return}showYoutubeVideo(id,"YouTube video");status.textContent="If the video owner has disabled embedding, it may not play here."});
-$("#youtube-close").addEventListener("click",()=>{$("#youtube-frame").src="about:blank";$("#youtube-player-wrap").hidden=true});
-
-
-const browserFrame=$("#browser-frame"),browserAddress=$("#browser-address"),browserBack=$("#browser-back"),browserForward=$("#browser-forward");
-let browserHistory=[],browserIndex=-1;
-function updateBrowserButtons(){browserBack.disabled=browserIndex<=0;browserForward.disabled=browserIndex<0||browserIndex>=browserHistory.length-1}
-function navigateBrowser(raw,addHistory=true){
-  const value=String(raw||"").trim();if(!value)return;
-  let destination;
-  try{
-    if(/^https?:\/\//i.test(value))destination=new URL(value);
-    else if(/^(localhost|[\w-]+\.[a-z]{2,})(:\d+)?(\/.*)?$/i.test(value))destination=new URL("https://"+value);
-    else destination=new URL("https://www.google.com/search?q="+encodeURIComponent(value));
-  }catch{destination=new URL("https://www.google.com/search?q="+encodeURIComponent(value))}
-  if(!["http:","https:"].includes(destination.protocol))return;
-  const url=destination.href;
-  if(addHistory){browserHistory=browserHistory.slice(0,browserIndex+1);browserHistory.push(url);browserIndex=browserHistory.length-1}
-  browserAddress.value=url;browserFrame.src=url;updateBrowserButtons();
-}
-$("#browser-form").addEventListener("submit",event=>{event.preventDefault();navigateBrowser(browserAddress.value)});
-browserBack.addEventListener("click",()=>{if(browserIndex>0){browserIndex--;navigateBrowser(browserHistory[browserIndex],false)}});
-browserForward.addEventListener("click",()=>{if(browserIndex<browserHistory.length-1){browserIndex++;navigateBrowser(browserHistory[browserIndex],false)}});
-$("#browser-reload").addEventListener("click",()=>{try{browserFrame.contentWindow.location.reload()}catch{browserFrame.src=browserHistory[browserIndex]||"about:blank"}});
-document.querySelectorAll(".browser-shortcut").forEach(button=>button.addEventListener("click",()=>navigateBrowser(button.dataset.url)));
-
 applyTheme((()=>{try{return localStorage.getItem(STORE.theme)||"minimal"}catch{return"minimal"}})());loadGames();
