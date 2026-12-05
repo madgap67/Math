@@ -354,6 +354,14 @@
       "category": "Puzzle",
       "icon": "🧩",
       "url": "https://nite.games/embed/block-blast"
+    },
+    {
+      "id": "monkey-mart",
+      "title": "Monkey Mart",
+      "description": "Run a busy little supermarket, stock shelves, and serve customers.",
+      "category": "Simulation",
+      "icon": "🐵",
+      "url": "https://nite.games/embed/monkey-mart"
     }
   ]
 }
