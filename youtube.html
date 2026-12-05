@@ -94,7 +94,7 @@
       const directory = await fetchJson("https://api.invidious.io/instances.json?sort_by=health", 5000);
       const discovered = Array.isArray(directory)
         ? directory.filter(item => Array.isArray(item) && item[0] && item[1] && item[1].api && item[1].type === "https")
-            .map(item => "https://" + String(item[0]).replace(/^https?:\\/\\//, "").replace(/\\/$/, ""))
+            .map(item => "https://" + String(item[0]).replace("https://", "").replace("http://", "").replaceAll("/", ""))
         : [];
       return [...new Set([...discovered, ...fallbackInstances])].slice(0, 12);
     } catch (error) {
