@@ -210,6 +210,14 @@
       "category": "Racing",
       "icon": "🏍️",
       "url": "https://nite.games/embed/moto-x3m-pool-party"
+    },
+    {
+      "id": "temple-run-2-spooky-summit",
+      "title": "Temple Run 2: Spooky Summit",
+      "description": "Run, dodge obstacles, and escape through a spooky mountain adventure.",
+      "category": "Arcade",
+      "icon": "🏃",
+      "url": "https://nite.games/embed/temple-run-2-spooky-summit"
     }
   ]
 }
