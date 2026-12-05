@@ -70,7 +70,8 @@ function renderProfileEditor(user) {
   let unlocked = [];
   try { unlocked = JSON.parse(localStorage.getItem("arcade-shop-avatars-owned-v1")) || []; } catch {}
   const currentEmoji = (()=>{try{return localStorage.getItem("arcade-avatar-v1")||"🎮"}catch{return "🎮"}})();
-  const available = [{id:"default",emoji:"🎮",name:"Default Controller"},...PROFILE_AVATARS.filter(item=>unlocked.includes(item.id))];
+  const seasonalAvatars = [{id:"winter-santa",emoji:"🎅",name:"Santa Gamer"},{id:"winter-snowman",emoji:"☃️",name:"Snowman"},{id:"winter-tree",emoji:"🎄",name:"Holiday Tree"},{id:"spring-bunny",emoji:"🐰",name:"Spring Bunny"},{id:"spring-flower",emoji:"🌷",name:"Bloom Badge"},{id:"summer-sun",emoji:"🌞",name:"Sunburst"},{id:"summer-shark",emoji:"🦈",name:"Beach Shark"},{id:"halloween-pumpkin",emoji:"🎃",name:"Pumpkin Head"},{id:"halloween-bat",emoji:"🦇",name:"Midnight Bat"},{id:"halloween-ghost",emoji:"👻",name:"Friendly Phantom"},{id:"fall-fox",emoji:"🦊",name:"Autumn Fox"},{id:"newyear-fireworks",emoji:"🎆",name:"Fireworks"}];
+  const available = [{id:"default",emoji:"🎮",name:"Default Controller"},...PROFILE_AVATARS.filter(item=>unlocked.includes(item.id)),...seasonalAvatars.filter(item=>unlocked.includes(item.id))];
   choice.replaceChildren();
   available.forEach(item => {
     const option = document.createElement("option");
