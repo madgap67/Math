@@ -1,23 +1,30 @@
-// Arcade account connection
-// These are public project settings, not secret keys. Fill them in after adding your Web platform in Appwrite.
+// Arcade account connection and private cloud saves
 const APPWRITE_ENDPOINT = "https://nyc.cloud.appwrite.io/v1";
 const APPWRITE_PROJECT_ID = "6b1361750013d48b2ff9";
+const DATABASE_ID = "6b1368a9003d55423434";
+const TABLE_ID = "6b136972003e1cb5e364";
 
-const { Client, Account, ID } = window.Appwrite;
+const { Client, Account, ID, TablesDB, Permission, Role, Query } = window.Appwrite;
 const client = new Client();
-const configured = !APPWRITE_ENDPOINT.includes("YOUR-REGION") && !APPWRITE_PROJECT_ID.includes("YOUR_APPWRITE");
-if (configured) {
-  client.setEndpoint(APPWRITE_ENDPOINT).setProject(APPWRITE_PROJECT_ID);
-}
-const account = configured ? new Account(client) : null;
+client.setEndpoint(APPWRITE_ENDPOINT).setProject(APPWRITE_PROJECT_ID);
+const account = new Account(client);
+const tablesDB = new TablesDB(client);
 
 const $ = (selector) => document.querySelector(selector);
 let mode = "login";
+let currentUser = null;
 
 function status(message, isError = false) {
   const target = $("#account-status");
+  if (!target) return;
   target.textContent = message;
   target.classList.toggle("is-error", isError);
+}
+function saveStatus(message, isError = false) {
+  const target = $("#save-status-text");
+  if (!target) return;
+  target.textContent = message;
+  target.style.color = isError ? "#e58b8b" : "";
 }
 function setMode(nextMode) {
   mode = nextMode;
@@ -29,33 +36,87 @@ function setMode(nextMode) {
   $("#account-username").required = signup;
   $("#account-password").autocomplete = signup ? "new-password" : "current-password";
   $("#account-submit").textContent = signup ? "Create account" : "Log in";
-  status(configured ? (signup ? "Create your Arcade player account." : "Welcome back.") : "Appwrite project details still need to be added.");
+  status(signup ? "Create your Arcade player account." : "Welcome back.");
 }
 function showSignedIn(user) {
+  currentUser = user;
   $("#account-signed-out").hidden = true;
   $("#account-signed-in").hidden = false;
   $("#profile-name").textContent = user.name || "Arcade player";
   $("#profile-email").textContent = user.email || "";
+  saveStatus("Signed in — private cloud saves are ready to test.");
+}
+function showSignedOut() {
+  currentUser = null;
+  $("#account-signed-out").hidden = false;
+  $("#account-signed-in").hidden = true;
+  saveStatus("Log in to use cloud saves.");
 }
 async function checkSession() {
-  if (!configured) return;
   try {
-    const user = await account.get();
-    showSignedIn(user);
+    showSignedIn(await account.get());
   } catch {
-    $("#account-signed-out").hidden = false;
-    $("#account-signed-in").hidden = true;
+    showSignedOut();
   }
 }
+
+// Save JSON data for one game. Row permissions ensure only this account can access it.
+async function saveGameData(gameId, saveData) {
+  if (!currentUser) throw new Error("Please log in first.");
+  if (typeof gameId !== "string" || !gameId.trim() || gameId.length > 100) {
+    throw new Error("Game ID must be between 1 and 100 characters.");
+  }
+  const serialized = JSON.stringify(saveData);
+  if (serialized.length > 100000) throw new Error("This save is too large (maximum 100,000 characters).");
+  const matches = await tablesDB.listRows({
+    databaseId: DATABASE_ID,
+    tableId: TABLE_ID,
+    queries: [
+      Query.equal("userId", currentUser.$id),
+      Query.equal("gameId", gameId)
+    ],
+    limit: 1
+  });
+  if (matches.rows.length) {
+    return tablesDB.updateRow({
+      databaseId: DATABASE_ID,
+      tableId: TABLE_ID,
+      rowId: matches.rows[0].$id,
+      data: { userId: currentUser.$id, gameId, saveData: serialized }
+    });
+  }
+  return tablesDB.createRow({
+    databaseId: DATABASE_ID,
+    tableId: TABLE_ID,
+    rowId: ID.unique(),
+    data: { userId: currentUser.$id, gameId, saveData: serialized },
+    permissions: [
+      Permission.read(Role.user(currentUser.$id)),
+      Permission.update(Role.user(currentUser.$id)),
+      Permission.delete(Role.user(currentUser.$id))
+    ]
+  });
+}
+async function loadGameData(gameId) {
+  if (!currentUser) throw new Error("Please log in first.");
+  const matches = await tablesDB.listRows({
+    databaseId: DATABASE_ID,
+    tableId: TABLE_ID,
+    queries: [
+      Query.equal("userId", currentUser.$id),
+      Query.equal("gameId", gameId)
+    ],
+    limit: 1
+  });
+  if (!matches.rows.length) return null;
+  return JSON.parse(matches.rows[0].saveData);
+}
+window.ArcadeSaves = { saveGameData, loadGameData };
 
 $("#show-login").addEventListener("click", () => setMode("login"));
 $("#show-signup").addEventListener("click", () => setMode("signup"));
 $("#account-form").addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (!configured) {
-    status("Appwrite isn't connected yet. We'll add your project endpoint and project ID next.", true);
-    return;
-  }
   const email = $("#account-email").value.trim();
   const password = $("#account-password").value;
   const username = $("#account-username").value.trim();
@@ -67,11 +128,11 @@ $("#account-form").addEventListener("submit", async (event) => {
       if (username.length < 3) throw new Error("Username must be at least 3 characters.");
       await account.create({ userId: ID.unique(), email, password, name: username });
       await account.createEmailPasswordSession({ email, password });
-      showSignedIn(await account.get());
     } else {
       await account.createEmailPasswordSession({ email, password });
-      showSignedIn(await account.get());
     }
+    showSignedIn(await account.get());
+    status("You're signed in.");
   } catch (error) {
     status(error.message || "Something went wrong. Please try again.", true);
   } finally {
@@ -82,13 +143,32 @@ $("#account-form").addEventListener("submit", async (event) => {
 $("#account-logout").addEventListener("click", async () => {
   try {
     await account.deleteSession({ sessionId: "current" });
-    $("#account-signed-in").hidden = true;
-    $("#account-signed-out").hidden = false;
+    showSignedOut();
     $("#account-form").reset();
     setMode("login");
   } catch (error) {
     $("#profile-email").textContent = error.message || "Couldn't log out.";
   }
 });
+
+const testButton = $("#test-cloud-save");
+if (testButton) {
+  testButton.addEventListener("click", async () => {
+    testButton.disabled = true;
+    testButton.textContent = "Testing…";
+    try {
+      const sample = { test: true, message: "Arcade cloud saves are connected.", checkedAt: new Date().toISOString() };
+      await saveGameData("__arcade_connection_test__", sample);
+      const loaded = await loadGameData("__arcade_connection_test__");
+      if (!loaded || loaded.message !== sample.message) throw new Error("The save was written but could not be verified.");
+      saveStatus("Connected! Test save created and loaded successfully.");
+    } catch (error) {
+      saveStatus(error.message || "Cloud save test failed.", true);
+    } finally {
+      testButton.disabled = false;
+      testButton.textContent = "Test cloud saves";
+    }
+  });
+}
 setMode("login");
 checkSession();
