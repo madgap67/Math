@@ -306,6 +306,22 @@
       "category": "Arcade",
       "icon": "🪝",
       "url": "https://nite.games/embed/stickman-hook"
+    },
+    {
+      "id": "hollow-knight",
+      "title": "Hollow Knight",
+      "description": "Explore a mysterious underground kingdom in this atmospheric action-adventure.",
+      "category": "Adventure",
+      "icon": "🪲",
+      "url": "https://nite.games/embed/hollow-knight"
+    },
+    {
+      "id": "fnaf",
+      "title": "Five Nights at Freddy's",
+      "description": "A spooky survival game where you monitor the cameras and make it through the night.",
+      "category": "Horror",
+      "icon": "🐻",
+      "url": "https://nite.games/embed/fnaf"
     }
   ]
 }
