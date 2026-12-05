@@ -59,6 +59,14 @@
       "category": "Arcade",
       "icon": "❄️",
       "url": "https://html5.gamedistribution.com/f00d6b4eee9a497394bd856b17f47022/?gdpr-targeting=1&gd_sdk_referrer_url=https%3A%2F%2Fgameforge.com%2Fen-US%2Flittlegames%2Fsnowball-io%2F"
+    },
+    {
+      "id": "drift-boss",
+      "title": "Drift Boss",
+      "description": "A one-button drifting and timing game.",
+      "category": "Racing",
+      "icon": "🏁",
+      "url": "https://html5.gamedistribution.com/0a8b51e5eaee42e7b4db83ca00afc92e/?gdpr-targeting=1&gd_sdk_referrer_url=https%3A%2F%2Fgameforge.com%2Fen-US%2Flittlegames%2Fdrift-boss%2F"
     }
   ]
 }
