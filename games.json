@@ -146,6 +146,14 @@
       "category": "Racing",
       "icon": "🏎️",
       "url": "https://smapskajendfjshwbekf-prog.github.io/newcargame/"
+    },
+    {
+      "id": "field-goal-frvr",
+      "title": "Field Goal FRVR",
+      "description": "Line up your kick and score field goals in this football challenge.",
+      "category": "Sports",
+      "icon": "🏈",
+      "url": "https://nite.games/embed/field-goal-frvr"
     }
   ]
 }
