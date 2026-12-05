@@ -194,6 +194,14 @@
       "category": "Arcade",
       "icon": "🏜️",
       "url": "https://nite.games/embed/dune-surfer"
+    },
+    {
+      "id": "gobble",
+      "title": "Gobble",
+      "description": "Gobble up items and clear the maze in this arcade game.",
+      "category": "Arcade",
+      "icon": "👾",
+      "url": "https://nite.games/embed/gobble"
     }
   ]
 }
