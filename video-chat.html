@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f14">
+  <title>Video Chat — Social</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://sdk.appwrite.io/web/29.5.0/sdk.min.js"></script>
+  <style>
+    .call-panel{max-width:760px;margin:28px auto;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+    .call-status{padding:14px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:13px;line-height:1.6}
+    .call-steps{display:grid;gap:12px;margin:20px 0 0;padding-left:20px;color:var(--muted);font-size:13px;line-height:1.6}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">A</span> SOCIAL</a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="youtube.html">YouTube</a><a href="messages.html">Messages</a><a href="video-chat.html" aria-current="page">Video Chat</a><a href="account.html">Account</a>
+    </nav>
+  </header>
+  <main class="page">
+    <section class="content-section" style="padding-top:36px">
+      <p class="eyebrow">FACE-TO-FACE WITH FRIENDS</p>
+      <h1 style="font-size:32px;margin:7px 0">Video Chat</h1>
+      <p class="intro">Private calls connected to your Social friends list.</p>
+      <section class="call-panel">
+        <h2 style="margin-top:0">Calling is not connected yet</h2>
+        <p class="panel-intro">Your existing Appwrite login and friends system are still in place. A video call also needs a signaling service so both people can safely find and connect to each other.</p>
+        <div class="call-status" role="status">Status: waiting for call-service setup. No camera or microphone is being accessed on this page.</div>
+        <ol class="call-steps">
+          <li>Connect a call-signaling service with access controls for signed-in friends.</li>
+          <li>Add one-to-one call invitations and accept/decline controls.</li>
+          <li>Add camera and microphone controls, then group calling.</li>
+        </ol>
+        <p class="panel-intro">When calling is enabled, your browser will ask for camera and microphone permission. Only allow it when you intend to join a call with someone you know.</p>
+      </section>
+    </section>
+  </main>
+  <footer class="footer">SOCIAL <span>•</span> Video Chat</footer>
+</body>
+</html>
