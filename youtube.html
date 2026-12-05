@@ -75,11 +75,13 @@
 
   function playVideo(video) {
     const frame = document.createElement("iframe");
-    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(video.videoId) + "?autoplay=1&rel=0";
+    frame.src = "https://www.youtube.com/embed/" + encodeURIComponent(video.videoId) + "?autoplay=1&playsinline=1&rel=0&origin=" + encodeURIComponent(location.origin);
     frame.title = video.title || "YouTube video";
     frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     frame.allowFullscreen = true;
+    frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation");
     frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.loading = "eager";
     playerWrap.replaceChildren(frame);
     nowPlaying.textContent = video.title || "Now playing";
   }
