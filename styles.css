@@ -253,3 +253,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
  .quick-actions{align-items:stretch;flex-direction:column}
  .quick-actions .text-link{text-align:center}
 }
+
+/* Flat navigation: all destinations visible, no More dropdown */
+.top-nav{display:flex;flex:1;min-width:0;justify-content:center;align-items:center;gap:3px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none}
+.top-nav::-webkit-scrollbar{display:none}
+.top-nav>a{flex:0 0 auto;padding:8px 10px;border:1px solid transparent;border-radius:8px;color:var(--muted);font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap}
+.top-nav>a:hover,.top-nav>a[aria-current="page"]{border-color:color-mix(in srgb,var(--accent) 35%,var(--line));background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--text)}
+.nav-more,.nav-more-menu{display:none!important}
+@media(max-width:900px){.top-nav{order:3;flex:0 0 100%;width:100%;justify-content:flex-start;margin:0;padding:3px 0 7px}}
+@media(max-width:650px){.top-nav>a{padding:8px 10px;font-size:11px}}
