@@ -1,24 +1,63 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0d0f14"><title>YouTube — Arcade</title><link rel="stylesheet" href="styles.css">
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0d0f14">
+<title>YouTube Player — Arcade</title><link rel="stylesheet" href="styles.css">
 <style>
-.yt-tools{display:grid;gap:14px}.yt-row{display:flex;gap:8px;flex-wrap:wrap}.yt-row input{flex:1;min-width:180px}.yt-status{color:var(--muted,#9aa);font-size:13px}.yt-player{width:100%;max-width:900px;margin:18px auto}.yt-frame{position:relative;width:100%;aspect-ratio:16/9;background:#050608;border-radius:14px;overflow:hidden}.yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.yt-shorts{display:flex;gap:14px;overflow-x:auto;padding:8px 2px 18px;scroll-snap-type:x mandatory}.yt-short{flex:0 0 min(76vw,260px);scroll-snap-align:start}.yt-short .yt-frame{aspect-ratio:9/16}.yt-short h3{font-size:14px}.yt-library-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid var(--border,#333);border-radius:12px;margin-top:8px}.yt-library-item button{flex-shrink:0}.yt-hidden{display:none!important}
-</style></head><body>
+.media-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:20px;align-items:start}
+.media-card{background:rgba(15,18,28,.88);border:1px solid var(--border,#303545);border-radius:18px;padding:16px;min-width:0}
+.player-screen{position:relative;width:100%;aspect-ratio:16/9;background:#050608;border-radius:13px;overflow:hidden}
+.player-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player-title{font-size:19px;font-weight:750;margin:14px 0 5px;overflow-wrap:anywhere}
+.player-subtitle,.media-muted{font-size:13px;color:var(--muted,#9aa3b5)}
+.player-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.media-input-row{display:flex;gap:8px;flex-wrap:wrap}
+.media-input-row input{flex:1;min-width:150px}
+.media-list{display:grid;gap:10px;margin-top:12px;max-height:650px;overflow:auto}
+.media-item{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:center;padding:8px;border:1px solid var(--border,#303545);border-radius:12px;background:rgba(255,255,255,.025)}
+.media-item.active{border-color:var(--accent,#8b5cf6);background:rgba(139,92,246,.09)}
+.media-thumb{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#090b10}
+.media-item-title{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.media-item-actions{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.media-item-actions button{font-size:12px;padding:6px 9px}
+.media-empty{padding:22px 10px;text-align:center;color:var(--muted,#9aa3b5);border:1px dashed var(--border,#303545);border-radius:12px}
+.media-status{font-size:13px;color:var(--muted,#9aa3b5);min-height:20px;margin:9px 0 0}
+@media(max-width:760px){.media-layout{grid-template-columns:1fr}.media-list{max-height:none}.media-card{padding:12px}}
+</style>
+</head>
+<body>
 <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">A</span> ARCADE</a><nav class="top-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="favorites.html">Favorites</a><a href="youtube.html" aria-current="page">YouTube</a><a href="cheats.html">Cheats</a><a href="shop.html">Shop</a><a href="achievements.html">Achievements</a><a href="survey.html">Game Survey</a><a href="messages.html">Messages</a><a href="admin.html">Admin</a><a href="account.html">Account</a></nav></header>
-<main class="page"><section class="content-section" style="padding-top:42px"><div class="section-heading"><div><p class="eyebrow">WATCH INSIDE ARCADE</p><h1 style="margin:5px 0 0;font-size:30px">YouTube</h1></div></div>
-<div class="youtube-panel yt-tools"><div><label for="yt-title">Video name</label><div class="yt-row"><input id="yt-title" type="text" placeholder="Example: Favorite video"><input id="yt-url" type="url" placeholder="Paste YouTube video or Shorts link"><button id="yt-add" class="primary-button" type="button">Add video</button></div><p class="yt-status" id="yt-status">Add video links to build a personal library. Videos play in the player below; no separate tab is opened.</p></div>
-<div><label for="yt-search">Search your saved videos</label><input id="yt-search" type="search" placeholder="Filter your saved videos…"><div id="yt-library"></div></div>
-<div id="yt-player" class="yt-player yt-hidden"><div class="section-heading"><strong id="yt-now">Now playing</strong><button id="yt-close" class="small-button" type="button">Close ✕</button></div><div class="yt-frame"><iframe id="yt-main-frame" title="YouTube video player" src="about:blank" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div></div>
-</div></section>
-</main>
-
+<main class="page"><section class="content-section" style="padding-top:34px">
+<div class="section-heading"><div><p class="eyebrow">ARCADE MEDIA</p><h1 style="margin:5px 0 0;font-size:30px">YouTube Player</h1><p class="media-muted">Play videos and keep your own playlist in Arcade.</p></div></div>
+<div class="media-layout">
+<section class="media-card" aria-label="Video player">
+<div class="player-screen"><iframe id="yt-frame" title="YouTube media player" src="about:blank" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+<h2 class="player-title" id="yt-now">Choose a video to start</h2><p class="player-subtitle" id="yt-detail">Your selected video will play here.</p>
+<div class="player-actions"><button class="small-button" id="yt-prev" type="button">← Previous</button><button class="primary-button" id="yt-next" type="button">Next →</button><button class="small-button" id="yt-stop" type="button">Stop player</button></div>
+<div style="height:1px;background:var(--border,#303545);margin:18px 0"></div>
+<h3 style="margin:0 0 10px">Add a video</h3>
+<div class="media-input-row"><input id="yt-title" type="text" maxlength="90" placeholder="Video title (optional)" aria-label="Video title"><input id="yt-url" type="url" placeholder="Paste a YouTube video link" aria-label="YouTube video URL"><button id="yt-add" class="primary-button" type="button">Add to playlist</button></div>
+<p class="media-status" id="yt-status" role="status">Videos play in this page when YouTube allows embedding.</p>
+</section>
+<aside class="media-card" aria-label="Playlist"><div class="section-heading"><div><h2 style="margin:0;font-size:20px">Your playlist</h2><p class="media-muted" id="yt-count">0 videos saved on this device</p></div></div>
+<input id="yt-search" type="search" placeholder="Search your playlist…" aria-label="Search playlist" style="width:100%;margin-top:10px">
+<div class="media-list" id="yt-list"><div class="media-empty">Your playlist is empty. Add a YouTube link to get started.</div></div>
+</aside>
+</div>
+</section></main>
 <script>
-(()=>{const KEY="arcade-youtube-library-v1",byId=id=>document.getElementById(id);let items=[];try{items=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(items))items=[]}catch{items=[]}
-function parse(raw){try{const u=new URL(raw.trim()),host=u.hostname.replace(/^www\\./,"").toLowerCase();if(host==="youtu.be")return {id:u.pathname.split("/").filter(Boolean)[0],short:false};if(!["youtube.com","m.youtube.com","music.youtube.com","youtube-nocookie.com"].includes(host))return null;const p=u.pathname.split("/").filter(Boolean);if(u.pathname==="/watch")return {id:u.searchParams.get("v"),short:false};if(["embed","shorts","live"].includes(p[0]))return {id:p[1],short:p[0]==="shorts"};return null}catch{return null}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch{}}
-function play(item){byId("yt-now").textContent=item.title||"YouTube video";byId("yt-main-frame").src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(item.id);byId("yt-player").classList.remove("yt-hidden");byId("yt-player").scrollIntoView({behavior:"smooth",block:"center"})}
-function render(){const q=byId("yt-search").value.trim().toLowerCase(),lib=byId("yt-library");lib.replaceChildren();items.forEach((v,i)=>{if((v.title+" "+v.id).toLowerCase().includes(q)){const row=document.createElement("div");row.className="yt-library-item";const name=document.createElement("span");name.textContent=v.title;const actions=document.createElement("div");actions.className="yt-row";const open=document.createElement("button");open.className="small-button";open.textContent="Play";open.onclick=()=>play(v);const del=document.createElement("button");del.className="small-button";del.textContent="Remove";del.onclick=()=>{items.splice(i,1);save();render()};actions.append(open,del);row.append(name,actions);lib.append(row)}})}
-byId("yt-add").addEventListener("click",()=>{const title=byId("yt-title").value.trim()||"YouTube video",parsed=parse(byId("yt-url").value.trim());if(!parsed||!parsed.id||!/^[a-zA-Z0-9_-]{11}$/.test(parsed.id)){byId("yt-status").textContent="That link doesn't look like a YouTube video or Shorts URL.";return}if(items.some(x=>x.id===parsed.id)){byId("yt-status").textContent="That video is already in your library.";return}const item={id:parsed.id,title,short:parsed.short};items.unshift(item);save();byId("yt-title").value="";byId("yt-url").value="";byId("yt-status").textContent="Added to your Arcade library.";render();if(!item.short)play(item)});
-byId("yt-search").addEventListener("input",render);byId("yt-close").addEventListener("click",()=>{byId("yt-main-frame").src="about:blank";byId("yt-player").classList.add("yt-hidden")});
-render();
+(()=> {
+const KEY="arcade-youtube-library-v1", $=id=>document.getElementById(id);
+let items=[],currentId=null;
+try{const saved=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(saved))items=saved.filter(v=>v&&typeof v.id==="string"&&/^[A-Za-z0-9_-]{11}$/.test(v.id)).map(v=>({id:v.id,title:String(v.title||"YouTube video").slice(0,90)}));}catch{}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items));}catch{$("yt-status").textContent="Could not save playlist storage in this browser.";}}
+function parse(raw){try{const u=new URL(raw.trim()),host=u.hostname.replace(/^www\./,"").toLowerCase();if(host==="youtu.be")return u.pathname.split("/").filter(Boolean)[0]||null;if(!["youtube.com","m.youtube.com","music.youtube.com","youtube-nocookie.com"].includes(host))return null;const p=u.pathname.split("/").filter(Boolean);if(u.pathname==="/watch")return u.searchParams.get("v");if(["embed","shorts","live"].includes(p[0]))return p[1]||null;return null;}catch{return null;}}
+function play(id){const item=items.find(v=>v.id===id);if(!item)return;currentId=id;$("yt-frame").src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1&rel=0";$("yt-now").textContent=item.title;$("yt-detail").textContent="Now playing from your Arcade playlist";$("yt-status").textContent="Playing: "+item.title;render();if(window.matchMedia("(max-width: 760px)").matches)$("yt-frame").scrollIntoView({behavior:"smooth",block:"center"});}
+function move(step){if(!items.length)return;let i=items.findIndex(v=>v.id===currentId);if(i<0)i=step>0?-1:0;play(items[(i+step+items.length)%items.length].id);}
+function render(){const q=$("yt-search").value.trim().toLowerCase(),list=$("yt-list");list.replaceChildren();$("yt-count").textContent=items.length+" video"+(items.length===1?"":"s")+" saved on this device";const filtered=items.filter(v=>v.title.toLowerCase().includes(q));if(!filtered.length){const empty=document.createElement("div");empty.className="media-empty";empty.textContent=items.length?"No matching videos.":"Your playlist is empty. Add a YouTube link to get started.";list.append(empty);return;}filtered.forEach(v=>{const row=document.createElement("article");row.className="media-item"+(v.id===currentId?" active":"");const img=document.createElement("img");img.className="media-thumb";img.loading="lazy";img.alt="Video thumbnail";img.src="https://img.youtube.com/vi/"+v.id+"/mqdefault.jpg";const info=document.createElement("div"),title=document.createElement("div");title.className="media-item-title";title.textContent=v.title;const actions=document.createElement("div");actions.className="media-item-actions";const playBtn=document.createElement("button");playBtn.className="primary-button";playBtn.type="button";playBtn.textContent="Play";playBtn.addEventListener("click",()=>play(v.id));const remove=document.createElement("button");remove.className="small-button";remove.type="button";remove.textContent="Remove";remove.addEventListener("click",()=>{items=items.filter(x=>x.id!==v.id);if(currentId===v.id){currentId=null;$("yt-frame").src="about:blank";$("yt-now").textContent="Choose a video to start";$("yt-detail").textContent="Your selected video will play here.";}save();render();});actions.append(playBtn,remove);info.append(title,actions);row.append(img,info);list.append(row);});}
+$("yt-add").addEventListener("click",()=>{const id=parse($("yt-url").value),title=$("yt-title").value.trim()||"YouTube video";if(!id||!/^[A-Za-z0-9_-]{11}$/.test(id)){$("yt-status").textContent="That doesn't look like a valid YouTube video link.";return;}if(items.some(v=>v.id===id)){$("yt-status").textContent="That video is already in your playlist.";return;}items.unshift({id,title});save();$("yt-title").value="";$("yt-url").value="";$("yt-status").textContent="Added to your playlist.";render();play(id);});
+$("yt-search").addEventListener("input",render);$("yt-prev").addEventListener("click",()=>move(-1));$("yt-next").addEventListener("click",()=>move(1));$("yt-stop").addEventListener("click",()=>{$("yt-frame").src="about:blank";currentId=null;$("yt-now").textContent="Choose a video to start";$("yt-detail").textContent="Player stopped.";render();});
+$("yt-url").addEventListener("keydown",e=>{if(e.key==="Enter")$("yt-add").click();});render();
 })();
-</script></body></html>
+</script>
+</body></html>
