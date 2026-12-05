@@ -29,7 +29,38 @@ searchInput.addEventListener("input",renderGames);$("#close-player").addEventLis
 $("#request-form").addEventListener("submit",event=>{event.preventDefault();const name=$("#request-name").value.trim(),details=$("#request-note").value.trim();if(!name)return;const requests=readStore(STORE.requests,[]);requests.push({name,details,date:new Date().toISOString()});writeStore(STORE.requests,requests);$("#request-name").value="";$("#request-note").value="";$("#request-status").textContent="Request saved on this device. It hasn't been sent to the site owner.";renderRequests()});
 
 function youtubeVideoId(raw){try{const url=new URL(raw);const host=url.hostname.replace(/^www\\./,"").toLowerCase();if(host==="youtu.be")return url.pathname.split("/").filter(Boolean)[0]||null;if(!["youtube.com","m.youtube.com","music.youtube.com","youtube-nocookie.com"].includes(host))return null;if(url.pathname==="/watch")return url.searchParams.get("v");const parts=url.pathname.split("/").filter(Boolean);if(["embed","shorts","live"].includes(parts[0]))return parts[1]||null;return null}catch{return null}}
-$("#youtube-search-form").addEventListener("submit",event=>{event.preventDefault();const query=$("#youtube-search").value.trim();if(!query)return;const link=document.createElement("a");link.href="https://www.youtube.com/results?search_query="+encodeURIComponent(query);link.target="_blank";link.rel="noopener noreferrer";document.body.append(link);link.click();link.remove()});
-$("#youtube-play-form").addEventListener("submit",event=>{event.preventDefault();const raw=$("#youtube-url").value.trim(),id=youtubeVideoId(raw),status=$("#youtube-status");if(!id||! /^[a-zA-Z0-9_-]{11}$/.test(id)){status.textContent="Please paste a valid YouTube video, Shorts, or youtu.be link.";return}$("#youtube-video-title").textContent="YouTube video";$("#youtube-frame").src="https://www.youtube-nocookie.com/embed/"+id;$("#youtube-player-wrap").hidden=false;status.textContent="If the video owner has disabled embedding, it may not play here."});
+function showYoutubeVideo(id,title){
+  $("#youtube-video-title").textContent=title||"YouTube video";
+  $("#youtube-frame").src="https://www.youtube-nocookie.com/embed/"+id;
+  $("#youtube-player-wrap").hidden=false;
+  $("#youtube-player-wrap").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("#youtube-search-form").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const query=$("#youtube-search").value.trim(),status=$("#youtube-status"),results=$("#youtube-results"),button=$("#youtube-search-form button");
+  if(!query)return;
+  results.replaceChildren();status.textContent="Searching…";button.disabled=true;
+  try{
+    const response=await fetch("https://pipedapi.adminforge.de/search?"+new URLSearchParams({q:query,filter:"videos"}));
+    if(!response.ok)throw new Error("Search service unavailable");
+    const data=await response.json();
+    const videos=(Array.isArray(data)?data:[]).filter(item=>item&&item.type==="stream"&&item.url&&item.title).slice(0,18);
+    if(!videos.length){status.textContent="No videos found. Try another search, or paste a YouTube link below.";return}
+    videos.forEach(video=>{
+      const match=String(video.url).match(/(?:v=|\/)([a-zA-Z0-9_-]{11})(?:[?&/]|$)/);
+      if(!match)return;
+      const card=document.createElement("button");card.type="button";card.className="youtube-result";
+      const image=document.createElement("img");image.loading="lazy";image.alt="";image.src=video.thumbnail||"";
+      const title=document.createElement("strong");title.textContent=video.title;
+      const channel=document.createElement("small");channel.textContent=video.uploaderName||"YouTube";
+      card.append(image,title,channel);card.addEventListener("click",()=>showYoutubeVideo(match[1],video.title));results.append(card);
+    });
+    status.textContent=results.children.length?results.children.length+" results. Select a video to watch here.":"No playable results returned. Try pasting a video link below.";
+  }catch(error){
+    console.warn("YouTube search failed",error);
+    status.textContent="Video search is temporarily unavailable. You can still paste a YouTube link below.";
+  }finally{button.disabled=false}
+});
+$("#youtube-play-form").addEventListener("submit",event=>{event.preventDefault();const raw=$("#youtube-url").value.trim(),id=youtubeVideoId(raw),status=$("#youtube-status");if(!id||! /^[a-zA-Z0-9_-]{11}$/.test(id)){status.textContent="Please paste a valid YouTube video, Shorts, or youtu.be link.";return}showYoutubeVideo(id,"YouTube video");status.textContent="If the video owner has disabled embedding, it may not play here."});
 $("#youtube-close").addEventListener("click",()=>{$("#youtube-frame").src="about:blank";$("#youtube-player-wrap").hidden=true});
 \napplyTheme((()=>{try{return localStorage.getItem(STORE.theme)||"minimal"}catch{return"minimal"}})());loadGames();
