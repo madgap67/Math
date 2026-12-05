@@ -298,6 +298,14 @@
       "category": "Arcade",
       "icon": "🐔",
       "url": "https://nite.games/embed/crossy-road"
+    },
+    {
+      "id": "stickman-hook",
+      "title": "Stickman Hook",
+      "description": "Swing from hook to hook and launch your stickman toward the finish.",
+      "category": "Arcade",
+      "icon": "🪝",
+      "url": "https://nite.games/embed/stickman-hook"
     }
   ]
 }
