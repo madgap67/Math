@@ -330,6 +330,14 @@
       "category": "Platformer",
       "icon": "🔺",
       "url": "https://nite.games/embed/geometry-dash"
+    },
+    {
+      "id": "1v1-lol",
+      "title": "1v1.LOL",
+      "description": "Build, aim, and compete in fast-paced arena matches.",
+      "category": "Action",
+      "icon": "🏗️",
+      "url": "https://nite.games/embed/1v1-lol"
     }
   ]
 }
