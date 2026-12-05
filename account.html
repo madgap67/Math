@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f14">
+  <title>Account — Arcade</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/appwrite@29.5.0"></script>
+  <script src="account.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">A</span> ARCADE</a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="youtube.html">YouTube</a><a href="browser.html">Browser</a><a href="achievements.html">Achievements</a><a href="survey.html">Game Survey</a><a href="account.html">Account</a>
+    </nav>
+    <div class="topbar-right"><span class="topbar-note">YOUR GAME HUB</span></div>
+  </header>
+  <main class="page account-page">
+    <section class="content-section" style="padding-top:42px">
+      <div class="section-heading"><div><p class="eyebrow">YOUR ARCADE PROFILE</p><h1 style="margin:5px 0 0;font-size:30px">Account</h1></div><span class="section-note">Sign in to keep your profile</span></div>
+      <div class="account-layout">
+        <section class="panel account-panel">
+          <div id="account-signed-out">
+            <div class="account-tabs" role="tablist" aria-label="Account action">
+              <button id="show-login" class="account-tab active" type="button">Log in</button>
+              <button id="show-signup" class="account-tab" type="button">Create account</button>
+            </div>
+            <form id="account-form" class="account-form">
+              <label id="username-label" for="account-username" hidden>Username</label>
+              <input id="account-username" type="text" maxlength="24" minlength="3" autocomplete="nickname" placeholder="Choose a username" hidden>
+              <label for="account-email">Email</label>
+              <input id="account-email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required>
+              <label for="account-password">Password</label>
+              <input id="account-password" type="password" minlength="8" autocomplete="current-password" placeholder="At least 8 characters" required>
+              <button id="account-submit" class="primary-button" type="submit">Log in</button>
+            </form>
+            <p id="account-status" class="account-status" role="status" aria-live="polite">Connect your Appwrite project to enable accounts.</p>
+          </div>
+          <div id="account-signed-in" hidden>
+            <p class="eyebrow">SIGNED IN</p>
+            <h2 id="profile-name" class="profile-name">Player</h2>
+            <p id="profile-email" class="profile-email"></p>
+            <button id="account-logout" class="small-button" type="button">Log out</button>
+          </div>
+        </section>
+        <aside class="panel save-panel">
+          <p class="eyebrow">YOUR PROGRESS</p>
+          <h2>Cloud save states</h2>
+          <p class="panel-intro">Your account is the first step. Next we'll connect a private save database so supported games can store progress with your account.</p>
+          <div class="save-status"><span class="save-status-dot"></span><span id="save-status-text">Cloud saves are not connected yet</span></div>
+          <p class="save-footnote">Not every embedded game allows its progress to be read by Arcade. Cloud saves will work for games that provide a supported save/export feature or that we build into the game.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">ARCADE <span>•</span> Your games, your progress</footer>
+</body>
+</html>
