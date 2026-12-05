@@ -226,6 +226,14 @@
       "category": "Arcade",
       "icon": "🏃",
       "url": "https://nite.games/embed/temple-run-2-holi-festival"
+    },
+    {
+      "id": "moto-x3m-winter",
+      "title": "Moto X3M Winter",
+      "description": "Race through snowy tracks, icy ramps, and winter-themed obstacles.",
+      "category": "Racing",
+      "icon": "❄️",
+      "url": "https://nite.games/embed/moto-x3m-winter"
     }
   ]
 }
