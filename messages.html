@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f14">
+  <title>Messages — Arcade</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://sdk.appwrite.io/web/29.5.0/sdk.min.js"></script>
+  <script src="messages.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">A</span> ARCADE</a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="youtube.html">YouTube</a><a href="browser.html">Browser</a><a href="achievements.html">Achievements</a><a href="survey.html">Game Survey</a><a href="messages.html">Messages</a><a href="account.html">Account</a>
+    </nav>
+    <div class="topbar-right"><span class="topbar-note">FRIENDS & CHATS</span></div>
+  </header>
+  <main class="page messages-page">
+    <section class="content-section" style="padding-top:36px">
+      <div class="section-heading"><div><p class="eyebrow">ARCADE SOCIAL</p><h1 style="margin:5px 0 0;font-size:30px">Messages</h1></div><span class="section-note">Friends-only chats</span></div>
+      <div id="messages-login" class="panel" hidden><h2>Log in to use Messages</h2><p class="panel-intro">You need an Arcade account to add friends and chat.</p><a class="primary-button" href="account.html">Go to Account</a></div>
+      <div id="messages-app" class="messages-layout" hidden>
+        <aside class="messages-sidebar">
+          <section class="panel social-panel">
+            <p class="eyebrow">FIND PEOPLE</p><h2>Add a friend</h2>
+            <form id="friend-search-form" class="social-form"><label for="friend-search">Arcade username</label><input id="friend-search" maxlength="24" autocomplete="off" placeholder="Enter exact username" required><button class="primary-button" type="submit">Find player</button></form>
+            <p id="friend-search-status" class="social-status" role="status"></p>
+            <div id="friend-search-result"></div>
+          </section>
+          <section class="panel social-panel">
+            <p class="eyebrow">FRIEND REQUESTS</p><h2>Requests</h2><div id="friend-requests" class="social-list"><p class="muted-small">Loading…</p></div>
+          </section>
+          <section class="panel social-panel">
+            <p class="eyebrow">YOUR PEOPLE</p><h2>Friends</h2><div id="friends-list" class="social-list"><p class="muted-small">Loading…</p></div>
+          </section>
+          <section class="panel social-panel">
+            <p class="eyebrow">GROUP CHAT</p><h2>Start a group</h2>
+            <form id="group-form" class="social-form"><label for="group-name">Group name</label><input id="group-name" maxlength="60" placeholder="Game night crew" required><div id="group-friend-options" class="group-options"><p class="muted-small">Add friends first.</p></div><button class="primary-button" type="submit">Create group</button></form>
+            <p id="group-status" class="social-status" role="status"></p>
+          </section>
+        </aside>
+        <section class="panel chat-panel">
+          <div class="chat-top"><div><p class="eyebrow">YOUR CONVERSATIONS</p><h2 id="chat-heading">Choose a chat</h2></div><button id="refresh-chats" class="small-button" type="button">Refresh</button></div>
+          <div class="chat-columns">
+            <div id="conversation-list" class="conversation-list"><p class="muted-small">Loading chats…</p></div>
+            <div class="chat-main">
+              <div id="chat-empty" class="chat-empty"><span>💬</span><strong>Your chats will appear here</strong><p>Add a friend, then start a direct or group chat.</p></div>
+              <div id="chat-active" class="chat-active" hidden>
+                <div id="message-list" class="message-list" aria-live="polite"></div>
+                <form id="send-message-form" class="send-message-form"><input id="message-input" maxlength="2000" autocomplete="off" placeholder="Write a message…" required><button class="primary-button" type="submit">Send</button></form>
+                <p class="chat-footnote">Only members of this conversation can read its messages. Don't share private information.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <p id="messages-status" class="social-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer class="footer">ARCADE <span>•</span> Play together, safely</footer>
+</body>
+</html>
