@@ -234,6 +234,14 @@
       "category": "Racing",
       "icon": "❄️",
       "url": "https://nite.games/embed/moto-x3m-winter"
+    },
+    {
+      "id": "moto-x3m-spooky-land",
+      "title": "Moto X3M Spooky Land",
+      "description": "Race through haunted tracks filled with spooky obstacles and stunts.",
+      "category": "Racing",
+      "icon": "🎃",
+      "url": "https://nite.games/embed/moto-x3m-spooky-land"
     }
   ]
 }
