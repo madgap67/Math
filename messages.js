@@ -1,4 +1,4 @@
-// Friends-only direct messages and group chats for Arcade.
+// Friends-only direct messages and group chats for Social.
 const ADMIN_TEAM_ID = "6b1375e600294489f68d";
 const CONFIG = {
   endpoint: "https://nyc.cloud.appwrite.io/v1",
@@ -26,7 +26,7 @@ function setStatus(message, error) {
   el.classList.toggle("is-error", !!error);
 }
 function showError(el, message) { el.textContent = message; el.classList.add("is-error"); }
-function safeName(profile) { return profile ? (profile.displayName || profile.username || "Arcade player") : "Arcade player"; }
+function safeName(profile) { return profile ? (profile.displayName || profile.username || "Social member") : "Social member"; }
 function rowPermissions(userIds, ownerId, includeAdmin = false) {
   const unique = [...new Set(userIds)];
   const perms = unique.map(id => Permission.read(Role.user(id)));
@@ -94,7 +94,7 @@ async function renderFriends() {
     actions.append(accept,decline);item.append(label,actions);requests.append(item);
   }
   const target=$("#friends-list");target.replaceChildren();
-  if (!accepted.length) target.innerHTML='<p class="muted-small">No friends yet. Search for an Arcade username above.</p>';
+  if (!accepted.length) target.innerHTML='<p class="muted-small">No friends yet. Search for an Social username above.</p>';
   for (const row of accepted) {
     const friendId=row.userId===me.$id?row.friendId:row.userId;
     const p=await profileFor(friendId);
@@ -126,7 +126,7 @@ $("#friend-search-form").addEventListener("submit",async event=>{
   if(!/^[a-z0-9_]{3,24}$/.test(username)){status.textContent="Use a username with 3–24 letters, numbers, or underscores.";return}
   try{
     const found=await list(CONFIG.tables.profiles,[Query.equal("username",username)],2);
-    if(!found.length){status.textContent="No Arcade player found with that username.";return}
+    if(!found.length){status.textContent="No Social member found with that username.";return}
     const person=found[0];
     if(person.userId===me.$id){status.textContent="That's your own account.";return}
     const existing=(await friendRows()).find(r=>(r.userId===me.$id&&r.friendId===person.userId)||(r.userId===person.userId&&r.friendId===me.$id));
