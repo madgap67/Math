@@ -38,13 +38,27 @@ function setMode(nextMode) {
   $("#account-submit").textContent = signup ? "Create account" : "Log in";
   status(signup ? "Create your Arcade player account." : "Welcome back.");
 }
+function renderAccountLevel() {
+  const seconds = (() => { try { return Number(localStorage.getItem("arcade-playtime-seconds-v1")) || 0; } catch { return 0; } })();
+  const xp = Math.floor(seconds / 6);
+  const level = Math.floor(xp / 100) + 1;
+  const into = xp % 100;
+  const number = $("#account-player-level");
+  const points = $("#account-player-xp");
+  const bar = $("#account-level-progress");
+  const next = $("#account-next-level-xp");
+  if (number) number.textContent = String(level);
+  if (points) points.textContent = xp.toLocaleString() + " XP";
+  if (bar) bar.style.width = into + "%";
+  if (next) next.textContent = (100 - into) + " XP to Level " + (level + 1);
+}
 function showSignedIn(user) {
   currentUser = user;
   $("#account-signed-out").hidden = true;
   $("#account-signed-in").hidden = false;
   $("#profile-name").textContent = user.name || "Arcade player";
   $("#profile-avatar").textContent = (()=>{try{return localStorage.getItem("arcade-avatar-v1")||"🎮"}catch{return "🎮"}})();
-  $("#profile-email").textContent = user.email || "";
+  $("#profile-email").textContent = user.email || "";\n  renderAccountLevel();
   saveStatus("Signed in — private cloud saves are ready to test.");
 }
 function showSignedOut() {
