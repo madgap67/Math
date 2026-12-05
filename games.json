@@ -43,30 +43,6 @@
       "category": "Racing",
       "icon": "🏎️",
       "url": "https://smapskajendfjshwbekf-prog.github.io/newcargame/"
-    },
-    {
-      "id": "minecraft-classic",
-      "title": "Minecraft Classic",
-      "description": "A creative block-building game inspired by the classic Minecraft experience.",
-      "category": "Sandbox",
-      "icon": "⛏️",
-      "url": "https://gameforge.com/en-US/littlegames/minecraft-classic/"
-    },
-    {
-      "id": "snowball-io",
-      "title": "Snowball.io",
-      "description": "A multiplayer snowball arena game.",
-      "category": "Arcade",
-      "icon": "❄️",
-      "url": "https://html5.gamedistribution.com/f00d6b4eee9a497394bd856b17f47022/?gd_sdk_referrer_url=https%3A%2F%2Fmadgap67.github.io%2FMath%2F&gdpr-targeting=1"
-    },
-    {
-      "id": "drift-boss",
-      "title": "Drift Boss",
-      "description": "A one-button drifting and timing game.",
-      "category": "Racing",
-      "icon": "🏁",
-      "url": "https://html5.gamedistribution.com/0a8b51e5eaee42e7b4db83ca00afc92e/?gd_sdk_referrer_url=https%3A%2F%2Fmadgap67.github.io%2FMath%2F&gdpr-targeting=1"
     }
   ]
 }
