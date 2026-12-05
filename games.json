@@ -274,6 +274,14 @@
       "category": "Casual",
       "icon": "🎣",
       "url": "https://nite.games/embed/tiny-fishing"
+    },
+    {
+      "id": "escape-road",
+      "title": "Escape Road",
+      "description": "Drive through city streets and try to escape pursuing traffic in this arcade driving game.",
+      "category": "Racing",
+      "icon": "🚔",
+      "url": "https://nite.games/embed/escape-road"
     }
   ]
 }
