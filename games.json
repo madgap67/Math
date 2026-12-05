@@ -154,6 +154,14 @@
       "category": "Sports",
       "icon": "🏈",
       "url": "https://nite.games/embed/field-goal-frvr"
+    },
+    {
+      "id": "geoguessr",
+      "title": "GeoGuessr",
+      "description": "Explore a location and use clues to guess where in the world you are.",
+      "category": "Puzzle",
+      "icon": "🌍",
+      "url": "https://nite.games/embed/geoguessr"
     }
   ]
 }
