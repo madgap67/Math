@@ -128,7 +128,7 @@ async function saveProfileCustomization() {
     try { await syncProfileDirectory(currentUser, name); }
     catch (syncError) { console.warn("Could not sync Social friends profile:", syncError); }
     localStorage.setItem("social-avatar-v1", $("#profile-avatar-choice").value || "🙂");
-    localStorage.setItem("arcade-profile-banner-v1", $("#profile-banner-choice").value);
+    localStorage.setItem("social-profile-banner-v1", $("#profile-banner-choice").value);
     $("#profile-name").textContent = name;
     renderProfilePreview();
     message.textContent = "Profile updated! Your display name is saved to your Social account.";
