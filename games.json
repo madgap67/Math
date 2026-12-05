@@ -186,6 +186,14 @@
       "category": "Card",
       "icon": "🃏",
       "url": "https://nite.games/embed/uno"
+    },
+    {
+      "id": "dune-surfer",
+      "title": "Dune Surfer",
+      "description": "Ride across rolling dunes and time your jumps in this fast-paced arcade game.",
+      "category": "Arcade",
+      "icon": "🏜️",
+      "url": "https://nite.games/embed/dune-surfer"
     }
   ]
 }
