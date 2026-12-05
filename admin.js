@@ -5,7 +5,7 @@ const CONFIG = {
   database: "6b1368a9003d55423434",
   team: "6b1375e600294489f68d",
   conversations: "6b1371da000b055e221b",
-  members: "6b137282000b055e221b",
+  members: "6b1372820004988110ff",
   messages: "6b136ea40037e23875c2"
 };
 const {Client,Account,TablesDB,Query} = window.Appwrite;
