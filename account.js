@@ -3,6 +3,7 @@ const APPWRITE_ENDPOINT = "https://nyc.cloud.appwrite.io/v1";
 const APPWRITE_PROJECT_ID = "6b1361750013d48b2ff9";
 const DATABASE_ID = "6b1368a9003d55423434";
 const TABLE_ID = "6b136972003e1cb5e364";
+const PROFILE_TABLE_ID = "6b1370fc0024de6a9ffb";
 
 const { Client, Account, ID, TablesDB, Permission, Role, Query } = window.Appwrite;
 const client = new Client();
@@ -86,8 +87,10 @@ function renderProfileEditor(user) {
   renderProfilePreview();
 }
 function renderProfilePreview() {
-  const avatar = $("#profile-avatar"), banner = $("#profile-banner");
-  if (avatar) avatar.textContent = $("#profile-avatar-choice").value || "🎮";
+  const emoji = $("#profile-avatar-choice").value || "🎮";
+  const avatar = $("#profile-avatar-banner"), mainAvatar = $("#profile-avatar-main"), banner = $("#profile-banner");
+  if (avatar) avatar.textContent = emoji;
+  if (mainAvatar) mainAvatar.textContent = emoji;
   const colors = BANNER_COLORS[$("#profile-banner-choice").value] || BANNER_COLORS.violet;
   if (banner) banner.style.background = "linear-gradient(115deg," + colors[0] + "," + colors[1] + ")";
 }
@@ -98,11 +101,30 @@ async function saveProfileCustomization() {
   button.disabled = true; button.textContent = "Saving…";
   try {
     await account.updateName({name});
+    // Keep the friends directory display name in sync with the account name.
+    try {
+      const profileRows = await tablesDB.listRows({
+        databaseId: DATABASE_ID,
+        tableId: PROFILE_TABLE_ID,
+        queries: [Query.equal("userId", currentUser.$id)],
+        limit: 1
+      });
+      if (profileRows.rows.length) {
+        await tablesDB.updateRow({
+          databaseId: DATABASE_ID,
+          tableId: PROFILE_TABLE_ID,
+          rowId: profileRows.rows[0].$id,
+          data: { displayName: name }
+        });
+      }
+    } catch (syncError) {
+      console.warn("Could not sync Arcade friends profile name:", syncError);
+    }
     localStorage.setItem("arcade-avatar-v1", $("#profile-avatar-choice").value || "🎮");
     localStorage.setItem("arcade-profile-banner-v1", $("#profile-banner-choice").value);
     $("#profile-name").textContent = name;
     renderProfilePreview();
-    message.textContent = "Profile updated!";
+    message.textContent = "Profile updated! Your display name is saved to your Arcade account.";
   } catch (error) {
     message.textContent = error.message || "Couldn't save your profile.";
   } finally { button.disabled = false; button.textContent = "Save profile"; }
