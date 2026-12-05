@@ -213,6 +213,7 @@ function showIncoming(call) {
   $("incoming-call").hidden=false;
   $("incoming-name").textContent=call.peerName+" is calling";
   $("call-actions").hidden=false;
+  $("accept-call").disabled=true;
   $("accept-call").onclick=()=>acceptCall(call).catch(e=>status(e.message||"Couldn't accept call.",true));
   $("decline-call").onclick=()=>declineCall(call).catch(e=>status(e.message||"Couldn't decline call.",true));
 }
@@ -240,6 +241,7 @@ async function acceptCall(call) {
 }
 async function declineCall(call) {
   await sendPacket(call,"reject");
+  incomingCalls.delete(call.id);
   $("incoming-call").hidden=true;
   $("call-actions").hidden=true;
   status("Call declined.");
