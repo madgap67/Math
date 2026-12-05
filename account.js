@@ -39,6 +39,52 @@ function setMode(nextMode) {
   $("#account-submit").textContent = signup ? "Create account" : "Log in";
   status(signup ? "Create your Arcade player account." : "Welcome back.");
 }
+async function syncProfileDirectory(user, displayName) {
+  const rows = await tablesDB.listRows({
+    databaseId: DATABASE_ID,
+    tableId: PROFILE_TABLE_ID,
+    queries: [Query.equal("userId", user.$id)],
+    limit: 1
+  });
+  if (rows.rows.length) {
+    await tablesDB.updateRow({
+      databaseId: DATABASE_ID,
+      tableId: PROFILE_TABLE_ID,
+      rowId: rows.rows[0].$id,
+      data: { displayName }
+    });
+    return rows.rows[0];
+  }
+  let username = String(displayName || "player").toLowerCase().replace(/[^a-z0-9_]/g, "").slice(0, 18);
+  if (username.length < 3) username = "player";
+  const collisions = await tablesDB.listRows({
+    databaseId: DATABASE_ID,
+    tableId: PROFILE_TABLE_ID,
+    queries: [Query.equal("username", username)],
+    limit: 1
+  });
+  if (collisions.rows.length && collisions.rows[0].userId !== user.$id) {
+    username = (username.slice(0, 17) + user.$id.slice(0, 6)).slice(0, 24);
+  }
+  return tablesDB.createRow({
+    databaseId: DATABASE_ID,
+    tableId: PROFILE_TABLE_ID,
+    rowId: ID.unique(),
+    data: { userId: user.$id, username, displayName: displayName || username },
+    permissions: [
+      Permission.read(Role.user(user.$id)),
+      Permission.update(Role.user(user.$id)),
+      Permission.delete(Role.user(user.$id))
+    ]
+  });
+}
+function networkHelp(error) {
+  const message = String(error && (error.message || error));
+  if (/NetworkError|Failed to fetch|Load failed/i.test(message)) {
+    return "Arcade couldn't reach Appwrite. In Appwrite Console, add madgap67.github.io under Project → Settings → Platforms → Add platform → Web. Also add stuff.g-maddox407.workers.dev if you still use that address, then reload this page.";
+  }
+  return message || "Something went wrong. Please try again.";
+}
 function renderAccountLevel() {
   const seconds = (() => { try { return Number(localStorage.getItem("arcade-playtime-seconds-v1")) || 0; } catch { return 0; } })();
   const xp = Math.floor(seconds / 6);
@@ -101,25 +147,9 @@ async function saveProfileCustomization() {
   button.disabled = true; button.textContent = "Saving…";
   try {
     await account.updateName({name});
-    // Keep the friends directory display name in sync with the account name.
-    try {
-      const profileRows = await tablesDB.listRows({
-        databaseId: DATABASE_ID,
-        tableId: PROFILE_TABLE_ID,
-        queries: [Query.equal("userId", currentUser.$id)],
-        limit: 1
-      });
-      if (profileRows.rows.length) {
-        await tablesDB.updateRow({
-          databaseId: DATABASE_ID,
-          tableId: PROFILE_TABLE_ID,
-          rowId: profileRows.rows[0].$id,
-          data: { displayName: name }
-        });
-      }
-    } catch (syncError) {
-      console.warn("Could not sync Arcade friends profile name:", syncError);
-    }
+    // Keep the friends directory profile present and synchronized.
+    try { await syncProfileDirectory(currentUser, name); }
+    catch (syncError) { console.warn("Could not sync Arcade friends profile:", syncError); }
     localStorage.setItem("arcade-avatar-v1", $("#profile-avatar-choice").value || "🎮");
     localStorage.setItem("arcade-profile-banner-v1", $("#profile-banner-choice").value);
     $("#profile-name").textContent = name;
@@ -224,10 +254,13 @@ $("#account-form").addEventListener("submit", async (event) => {
     } else {
       await account.createEmailPasswordSession({ email, password });
     }
-    showSignedIn(await account.get());
+    const signedInUser = await account.get();
+    showSignedIn(signedInUser);
+    try { await syncProfileDirectory(signedInUser, signedInUser.name || username || "Arcade player"); }
+    catch (profileError) { console.warn("Profile directory setup will retry when the profile is saved:", profileError); }
     status("You're signed in.");
   } catch (error) {
-    status(error.message || "Something went wrong. Please try again.", true);
+    status(networkHelp(error), true);
   } finally {
     submit.disabled = false;
     submit.textContent = mode === "signup" ? "Create account" : "Log in";
