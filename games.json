@@ -242,6 +242,14 @@
       "category": "Racing",
       "icon": "🎃",
       "url": "https://nite.games/embed/moto-x3m-spooky-land"
+    },
+    {
+      "id": "moto-x3m-2",
+      "title": "Moto X3M 2",
+      "description": "Race through challenging motorcycle tracks, jumps, and obstacle courses.",
+      "category": "Racing",
+      "icon": "🏍️",
+      "url": "https://nite.games/embed/moto-x3m-2"
     }
   ]
 }
