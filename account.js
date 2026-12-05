@@ -52,12 +52,66 @@ function renderAccountLevel() {
   if (bar) bar.style.width = into + "%";
   if (next) next.textContent = (100 - into) + " XP to Level " + (level + 1);
 }
+const PROFILE_AVATARS = [
+  {id:"controller",emoji:"🎮",name:"Game Controller"},{id:"crown",emoji:"👑",name:"Champion Crown"},
+  {id:"alien",emoji:"👾",name:"Pixel Alien"},{id:"robot",emoji:"🤖",name:"Neon Robot"},
+  {id:"dragon",emoji:"🐉",name:"Dragon"},{id:"ghost",emoji:"👻",name:"Ghost"},
+  {id:"astronaut",emoji:"🧑‍🚀",name:"Astronaut"},{id:"diamond",emoji:"💎",name:"Diamond VIP"},
+  {id:"fire",emoji:"🔥",name:"Flame"},{id:"shark",emoji:"🦈",name:"Shark"},
+  {id:"wizard",emoji:"🧙",name:"Wizard"},{id:"trophy",emoji:"🏆",name:"Golden Trophy"}
+];
+const BANNER_COLORS = {violet:["#5b21b6","#c026d3"],blue:["#075985","#2563eb"],green:["#14532d","#16a34a"],pink:["#9d174d","#db2777"],orange:["#9a3412","#ea580c"],dark:["#111827","#374151"]};
+function renderProfileEditor(user) {
+  const nameInput = $("#profile-display-name");
+  const choice = $("#profile-avatar-choice");
+  const bannerChoice = $("#profile-banner-choice");
+  if (!nameInput || !choice || !bannerChoice) return;
+  nameInput.value = user.name || "Arcade player";
+  let unlocked = [];
+  try { unlocked = JSON.parse(localStorage.getItem("arcade-shop-avatars-owned-v1")) || []; } catch {}
+  const currentEmoji = (()=>{try{return localStorage.getItem("arcade-avatar-v1")||"🎮"}catch{return "🎮"}})();
+  const available = [{id:"default",emoji:"🎮",name:"Default Controller"},...PROFILE_AVATARS.filter(item=>unlocked.includes(item.id))];
+  choice.replaceChildren();
+  available.forEach(item => {
+    const option = document.createElement("option");
+    option.value = item.emoji;
+    option.textContent = item.emoji + " " + item.name;
+    choice.append(option);
+  });
+  choice.value = available.some(item=>item.emoji===currentEmoji) ? currentEmoji : "🎮";
+  let banner = "violet";
+  try { banner = localStorage.getItem("arcade-profile-banner-v1") || "violet"; } catch {}
+  bannerChoice.value = BANNER_COLORS[banner] ? banner : "violet";
+  renderProfilePreview();
+}
+function renderProfilePreview() {
+  const avatar = $("#profile-avatar"), banner = $("#profile-banner");
+  if (avatar) avatar.textContent = $("#profile-avatar-choice").value || "🎮";
+  const colors = BANNER_COLORS[$("#profile-banner-choice").value] || BANNER_COLORS.violet;
+  if (banner) banner.style.background = "linear-gradient(115deg," + colors[0] + "," + colors[1] + ")";
+}
+async function saveProfileCustomization() {
+  const button = $("#save-profile"), message = $("#profile-save-status");
+  const name = $("#profile-display-name").value.trim();
+  if (name.length < 3 || name.length > 24) { message.textContent = "Display name must be 3–24 characters."; return; }
+  button.disabled = true; button.textContent = "Saving…";
+  try {
+    await account.updateName({name});
+    localStorage.setItem("arcade-avatar-v1", $("#profile-avatar-choice").value || "🎮");
+    localStorage.setItem("arcade-profile-banner-v1", $("#profile-banner-choice").value);
+    $("#profile-name").textContent = name;
+    renderProfilePreview();
+    message.textContent = "Profile updated!";
+  } catch (error) {
+    message.textContent = error.message || "Couldn't save your profile.";
+  } finally { button.disabled = false; button.textContent = "Save profile"; }
+}
 function showSignedIn(user) {
   currentUser = user;
   $("#account-signed-out").hidden = true;
   $("#account-signed-in").hidden = false;
   $("#profile-name").textContent = user.name || "Arcade player";
-  $("#profile-avatar").textContent = (()=>{try{return localStorage.getItem("arcade-avatar-v1")||"🎮"}catch{return "🎮"}})();
+  renderProfileEditor(user);
   $("#profile-email").textContent = user.email || "";\n  renderAccountLevel();
   saveStatus("Signed in — private cloud saves are ready to test.");
 }
@@ -185,5 +239,8 @@ if (testButton) {
     }
   });
 }
+$("#profile-avatar-choice").addEventListener("change", renderProfilePreview);
+$("#profile-banner-choice").addEventListener("change", renderProfilePreview);
+$("#save-profile").addEventListener("click", saveProfileCustomization);
 setMode("login");
 checkSession();
