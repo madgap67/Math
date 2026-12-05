@@ -4,7 +4,7 @@
       "id": "retro-bowl",
       "title": "Retro Bowl",
       "description": "A retro-style football game.",
-      "category": "Sports",
+      "category": "Retro",
       "icon": "🏈",
       "url": "https://retrobowlfree.io/retro-bowl.embed",
       "art": "https://trendgames.io/data/image/RetroBowl.png"
@@ -135,7 +135,7 @@
       "id": "flappy-bird",
       "title": "Flappy Bird",
       "description": "Guide the bird through the pipes and see how far you can fly.",
-      "category": "Arcade",
+      "category": "Retro",
       "icon": "🐤",
       "url": "https://nite.games/embed/flappy-bird"
     },
