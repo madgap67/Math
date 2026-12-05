@@ -250,6 +250,14 @@
       "category": "Racing",
       "icon": "🏍️",
       "url": "https://nite.games/embed/moto-x3m-2"
+    },
+    {
+      "id": "basketball-frvr",
+      "title": "Basketball FRVR",
+      "description": "Shoot hoops, line up your shots, and rack up points in this basketball arcade game.",
+      "category": "Sports",
+      "icon": "🏀",
+      "url": "https://nite.games/embed/basketball-frvr"
     }
   ]
 }
