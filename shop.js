@@ -11,7 +11,7 @@ const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));re
 const plays=()=>read("arcade-plays-v1",{});
 const owned=()=>read("arcade-shop-owned-v1",[]);
 const spent=()=>owned().reduce((sum,id)=>sum+(CATALOG.find(item=>item.id===id)?.price||0),0);
-const balance=()=>Math.max(0,Object.values(plays()).reduce((sum,n)=>sum+(Number(n)||0),0)*10-spent());
+const balance=()=>Math.max(0,Math.floor(read("arcade-playtime-seconds-v1",0)/60)-spent());
 const balanceEl=document.getElementById("coin-balance"),itemsEl=document.getElementById("shop-items"),ownedEl=document.getElementById("owned-themes"),statusEl=document.getElementById("shop-status");
 function apply(theme){document.documentElement.dataset.theme=theme;try{localStorage.setItem("arcade-theme-v1",theme)}catch{}}
 function card(item){const isOwned=owned().includes(item.id),el=document.createElement("article");el.className="shop-item";
