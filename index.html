@@ -22,14 +22,9 @@
       <p class="intro">Choose a game, jump in, and make every play count.</p>
       <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search by game, genre, or description…" autocomplete="off"></label>
       <div class="quick-actions"><button id="random-game" class="primary-button" type="button">↗ Pick a random game</button><a class="text-link" href="#library">Browse all games ↓</a></div>
-
     </section>
 
-
-    <section id="recent-section" class="content-section">
-      <div class="section-heading"><div><p class="eyebrow">JUMP BACK IN</p><h2>Recently played</h2></div><span id="recent-count" class="section-note">No games yet</span></div>
-      <div id="recent-grid" class="game-grid compact-grid"></div><p id="recent-empty" class="section-empty">Games you play will show up here.</p>
-    </section><section id="library" class="library">
+    <section id="library" class="library">
       <div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>All games</h2></div><div id="game-count" class="game-count">Loading games…</div></div>
       <nav id="category-filters" class="filters" aria-label="Filter by category"></nav>
       <div id="game-grid" class="game-grid" aria-live="polite"></div>
@@ -37,6 +32,10 @@
       <p id="load-error" class="error" hidden>Couldn't load games.json. Please refresh the page or check the site deployment.</p>
     </section>
 
+    <section id="recent-section" class="content-section">
+      <div class="section-heading"><div><p class="eyebrow">JUMP BACK IN</p><h2>Recently played</h2></div><span id="recent-count" class="section-note">No games yet</span></div>
+      <div id="recent-grid" class="game-grid compact-grid"></div><p id="recent-empty" class="section-empty">Games you play will show up here.</p>
+    </section>
   </main>
   <section id="player" class="player" hidden aria-label="Game player">
     <div class="player-header"><div><p class="eyebrow">NOW PLAYING</p><h2 id="player-title">Game</h2></div><button id="close-player" class="small-button" type="button">Close ✕</button></div>
