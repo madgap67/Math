@@ -178,6 +178,14 @@
       "category": "Arcade",
       "icon": "🔫",
       "url": "https://nite.games/embed/gunspin"
+    },
+    {
+      "id": "uno",
+      "title": "UNO",
+      "description": "Play the classic color- and number-matching card game.",
+      "category": "Card",
+      "icon": "🃏",
+      "url": "https://nite.games/embed/uno"
     }
   ]
 }
