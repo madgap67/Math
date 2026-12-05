@@ -434,6 +434,14 @@
       "category": "Racing",
       "icon": "🚴",
       "url": "https://nite.games/embed/stickman-bike"
+    },
+    {
+      "id": "rooftop-snipers-2",
+      "title": "Rooftop Snipers 2",
+      "description": "Challenge a friend in a fast-paced rooftop duel.",
+      "category": "Action",
+      "icon": "🎯",
+      "url": "https://nite.games/embed/rooftop-snipers-2"
     }
   ]
 }
