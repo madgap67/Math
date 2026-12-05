@@ -52,6 +52,14 @@
       "category": "Racing",
       "icon": "🏎️",
       "url": "https://smapskajendfjshwbekf-prog.github.io/newcargame/"
+    },
+    {
+      "id": "basket-random",
+      "title": "Basket Random",
+      "description": "A silly two-player basketball game with unpredictable physics.",
+      "category": "Sports",
+      "icon": "🏀",
+      "url": "https://files.twoplayergames.org/files/games/other/Basket_Random/index.html"
     }
   ]
 }
