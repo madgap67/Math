@@ -370,6 +370,14 @@
       "category": "Puzzle",
       "icon": "🍬",
       "url": "https://nite.games/embed/cut-the-rope"
+    },
+    {
+      "id": "roller",
+      "title": "Roller",
+      "description": "Guide the rolling ball through challenging tracks and obstacles.",
+      "category": "Arcade",
+      "icon": "🔵",
+      "url": "https://nite.games/embed/roller"
     }
   ]
 }
