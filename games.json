@@ -84,6 +84,14 @@
       "category": "Sports",
       "icon": "🏐",
       "url": "https://files.twoplayergames.org/files/games/o1/Volley_random/index.html"
+    },
+    {
+      "id": "minecraft-classic",
+      "title": "Minecraft Classic",
+      "description": "A creative block-building game inspired by the classic Minecraft experience.",
+      "category": "Sandbox",
+      "icon": "⛏️",
+      "url": "https://gameforge.com/en-US/littlegames/minecraft-classic/"
     }
   ]
 }
