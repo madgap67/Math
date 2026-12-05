@@ -4,32 +4,138 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d0f14">
-<title>YouTube Search — Arcade</title>
+<title>YouTube Player — Arcade</title>
 <link rel="stylesheet" href="styles.css">
 <style>
-.youtube-search-card{max-width:760px;margin:24px auto;background:rgba(15,18,28,.88);border:1px solid var(--border,#303545);border-radius:18px;padding:24px}
-.youtube-search-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.youtube-search-form input{flex:1;min-width:220px}
-.youtube-note{font-size:13px;color:var(--muted,#9aa3b5);line-height:1.6;margin-top:14px}
-@media(max-width:600px){.youtube-search-card{padding:16px}.youtube-search-form button{width:100%}}
+.youtube-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:22px;align-items:start;margin:24px auto;max-width:1120px}
+.youtube-panel{background:rgba(15,18,28,.88);border:1px solid var(--border,#303545);border-radius:18px;padding:20px;min-width:0}
+.youtube-search-form{display:flex;gap:10px;margin:16px 0}
+.youtube-search-form input{flex:1;min-width:0}
+.youtube-player-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#050609;border-radius:12px;overflow:hidden}
+.youtube-player-wrap iframe{width:100%;height:100%;border:0}
+.youtube-placeholder{display:grid;place-items:center;height:100%;color:var(--muted,#9aa3b5);text-align:center;padding:20px}
+.youtube-results{display:grid;gap:10px;max-height:620px;overflow:auto}
+.youtube-result{display:grid;grid-template-columns:136px minmax(0,1fr);gap:12px;text-align:left;padding:9px;border:1px solid var(--border,#303545);border-radius:12px;background:rgba(255,255,255,.025);color:inherit;cursor:pointer}
+.youtube-result:hover,.youtube-result:focus-visible{border-color:var(--accent,#8b5cf6);outline:none}
+.youtube-result img{width:136px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#090b10}
+.youtube-result strong{display:block;font-size:14px;line-height:1.35}
+.youtube-result small{display:block;color:var(--muted,#9aa3b5);margin-top:6px}
+.youtube-status,.youtube-note{font-size:13px;color:var(--muted,#9aa3b5);line-height:1.55}
+.youtube-status.error{color:#ff9292}
+@media(max-width:820px){.youtube-layout{grid-template-columns:1fr}.youtube-results{max-height:none}}
+@media(max-width:480px){.youtube-panel{padding:14px}.youtube-result{grid-template-columns:112px minmax(0,1fr)}.youtube-result img{width:112px}.youtube-search-form{flex-wrap:wrap}.youtube-search-form button{width:100%}}
 </style>
 </head>
 <body>
 <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">A</span> ARCADE</a><nav class="top-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="favorites.html">Favorites</a><a href="youtube.html" aria-current="page">YouTube</a><a href="cheats.html">Cheats</a><a href="shop.html">Shop</a><a href="achievements.html">Achievements</a><a href="survey.html">Game Survey</a><a href="messages.html">Messages</a><a href="admin.html">Admin</a><a href="account.html">Account</a></nav></header>
 <main class="page">
-<section class="content-section" style="padding-top:34px">
-<div class="youtube-search-card">
+<section class="content-section" style="padding-top:30px">
 <p class="eyebrow">ARCADE MEDIA</p>
-<h1 style="margin:6px 0 8px;font-size:30px">YouTube Search</h1>
-<p class="intro">Search for videos without opening a separate tab.</p>
-<form class="youtube-search-form" action="https://www.youtube.com/results" method="get" target="_self">
-<input type="search" name="search_query" placeholder="Search YouTube videos…" aria-label="Search YouTube videos" required>
-<button class="primary-button" type="submit">Search YouTube ↗</button>
+<h1 style="margin:6px 0 8px;font-size:30px">YouTube Player</h1>
+<p class="intro">Search for videos, choose one, and watch it right here in Arcade.</p>
+<div class="youtube-layout">
+<section class="youtube-panel" aria-label="Video player">
+<div class="youtube-player-wrap" id="player-wrap"><div class="youtube-placeholder" id="player-placeholder">Search for a video, then select a result to play it here.</div></div>
+<h2 id="now-playing" style="font-size:18px;margin:14px 0 4px">Nothing playing</h2>
+<p class="youtube-note">Videos play using YouTube's embedded player. Some videos may not allow embedding.</p>
+</section>
+<section class="youtube-panel" aria-label="Video search">
+<h2 style="font-size:20px;margin:0">Find videos</h2>
+<form class="youtube-search-form" id="youtube-search-form">
+<input id="youtube-query" type="search" placeholder="Search YouTube videos…" aria-label="Search YouTube videos" required>
+<button class="primary-button" type="submit">Search</button>
 </form>
-<p class="youtube-note">Search opens YouTube in this same tab. Use your browser Back button to return to Arcade. This version doesn't need an API key or a payment method.</p>
+<p class="youtube-status" id="youtube-status" role="status">Search is provided by a community-run service. It may occasionally be unavailable.</p>
+<div class="youtube-results" id="youtube-results"></div>
+</section>
 </div>
 </section>
 </main>
 <footer class="footer">ARCADE <span>•</span> Built for your game collection</footer>
+<script>
+(() => {
+  const instances = [
+    "https://inv.nadeko.net",
+    "https://invidious.nerdvpn.de",
+    "https://yt.chocolatemoo53.com",
+    "https://invidious.tiekoetter.com"
+  ];
+  const form = document.getElementById("youtube-search-form");
+  const input = document.getElementById("youtube-query");
+  const results = document.getElementById("youtube-results");
+  const status = document.getElementById("youtube-status");
+  const playerWrap = document.getElementById("player-wrap");
+  const placeholder = document.getElementById("player-placeholder");
+  const nowPlaying = document.getElementById("now-playing");
+
+  function showStatus(message, isError=false) {
+    status.textContent = message;
+    status.classList.toggle("error", isError);
+  }
+
+  function playVideo(video) {
+    const frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(video.videoId) + "?autoplay=1&rel=0";
+    frame.title = video.title || "YouTube video";
+    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    playerWrap.replaceChildren(frame);
+    nowPlaying.textContent = video.title || "Now playing";
+  }
+
+  function makeResult(video) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "youtube-result";
+    const image = document.createElement("img");
+    const thumbs = Array.isArray(video.videoThumbnails) ? video.videoThumbnails : [];
+    image.src = (thumbs.find(t => t.quality === "medium") || thumbs[0] || {}).url || ("https://i.ytimg.com/vi/" + encodeURIComponent(video.videoId) + "/mqdefault.jpg");
+    image.alt = "";
+    image.loading = "lazy";
+    const info = document.createElement("span");
+    const title = document.createElement("strong");
+    title.textContent = video.title || "Untitled video";
+    const author = document.createElement("small");
+    author.textContent = video.author || "YouTube";
+    info.append(title, author);
+    button.append(image, info);
+    button.addEventListener("click", () => playVideo(video));
+    return button;
+  }
+
+  async function search(query) {
+    results.replaceChildren();
+    showStatus("Searching…");
+    let lastError = null;
+    for (const instance of instances) {
+      try {
+        const endpoint = instance + "/api/v1/search?q=" + encodeURIComponent(query) + "&type=video&region=US";
+        const response = await fetch(endpoint, {headers: {"Accept":"application/json"}});
+        if (!response.ok) throw new Error("Search service returned " + response.status);
+        const data = await response.json();
+        const videos = Array.isArray(data) ? data.filter(v => v && v.type === "video" && v.videoId) : [];
+        if (!videos.length) {
+          showStatus("No videos found. Try a different search.");
+          return;
+        }
+        videos.slice(0, 20).forEach(video => results.append(makeResult(video)));
+        showStatus("Found " + videos.length + " videos. Select one to play it above.");
+        return;
+      } catch (error) {
+        lastError = error;
+      }
+    }
+    console.error("YouTube search failed:", lastError);
+    showStatus("Video search is temporarily unavailable. The community search services may be offline or blocked. Try again later.", true);
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const query = input.value.trim();
+    if (query) search(query);
+  });
+})();
+</script>
 </body>
 </html>
