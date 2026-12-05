@@ -1,25 +1,23 @@
-# Arcade game website
+# Social website
 
-A static game library built with HTML, CSS, JavaScript, and JSON. No AI features and no build tools.
+A static social website built with HTML, CSS, and JavaScript.
 
-## Add a game
-Add an object to the `games` array in `games.json`:
+## Features
 
-```json
-{
-  "id": "unique-game-id",
-  "title": "Game title",
-  "description": "Short description",
-  "category": "Arcade",
-  "icon": "🎮",
-  "url": "https://game-host.example/play"
-}
-```
-
-Use a direct HTTPS page URL that permits iframe embedding. Some sites block iframe use; those games may only work through the Open in new tab link.
+- Appwrite accounts and profile customization
+- Friends, direct messages, and group conversations
+- YouTube search and embedded video playback
+- Video chat page prepared for secure call-service integration
+- Group-chat moderation page for authorized moderators
 
 ## Run locally
+
 From this folder run `python3 -m http.server 8000`, then open http://localhost:8000.
 
 ## Publish
-This is a static site. Netlify can deploy the repository directly from its root folder.
+
+This is a static site. GitHub Pages or Netlify can deploy the repository directly from its root folder.
+
+## Notes
+
+YouTube search currently depends on community-run public services, which may be unavailable on some networks. Video calls require a separate secure signaling service before calls can connect.
