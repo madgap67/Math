@@ -9,7 +9,7 @@
   const next = document.getElementById("music-next");
   const shuffleButton = document.getElementById("music-shuffle");
   const repeatButton = document.getElementById("music-repeat");
-  if (!audio || !list || !searchInput) return;
+  if (!audio || !list || !searchInput || !searchButton || !status || !current) return;
 
   let tracks = [];
   let index = -1;
@@ -34,23 +34,29 @@
     if (!tracks.length) {
       const empty = document.createElement("p");
       empty.className = "music-empty";
-      empty.textContent = "Search the online catalog to find music.";
+      empty.textContent = "No tracks to show yet. Search for an artist, song, or genre.";
       list.append(empty);
     }
-    previous.disabled = tracks.length < 2;
-    next.disabled = tracks.length < 2;
+    if (previous) previous.disabled = tracks.length < 2;
+    if (next) next.disabled = tracks.length < 2;
   }
 
   function play(i) {
     if (i < 0 || i >= tracks.length) return;
     index = i;
     audio.src = tracks[i].url;
+    audio.load();
     current.textContent = tracks[i].title;
-    status.textContent = "Streaming from Internet Archive. Track rights and details are shown with the result.";
+    status.textContent = "Loading track from Internet Archive…";
     render();
-    audio.play().catch(() => {
-      status.textContent = "Press Play to start streaming. Some archive tracks may be temporarily unavailable.";
-    });
+    const attempt = audio.play();
+    if (attempt && typeof attempt.catch === "function") {
+      attempt.then(() => {
+        status.textContent = "Playing · " + (tracks[i].creator || "Internet Archive");
+      }).catch(() => {
+        status.textContent = "Couldn't start automatically. Press Play on the audio controls.";
+      });
+    }
   }
 
   function advance() {
@@ -59,69 +65,100 @@
       let choice = index;
       while (choice === index) choice = Math.floor(Math.random() * tracks.length);
       play(choice);
-    } else if (index < tracks.length - 1) play(index + 1);
-    else if (repeat) play(0);
-    else {
+    } else if (index < tracks.length - 1) {
+      play(index + 1);
+    } else if (repeat) {
+      play(0);
+    } else {
       current.textContent = "Nothing playing";
       status.textContent = "Playlist finished.";
     }
   }
 
+  function licenseText(value) {
+    return (Array.isArray(value) ? value.join(" ") : String(value || "")).toLowerCase();
+  }
+
   function allowedLicense(value) {
-    const license = String(value || "").toLowerCase();
+    const license = licenseText(value);
     return license.includes("publicdomain") ||
+      license.includes("creativecommons.org/publicdomain/zero/") ||
       license.includes("creativecommons.org/licenses/by/") ||
       license.includes("creativecommons.org/licenses/by-sa/");
+  }
+
+  function playableFile(file) {
+    const name = String(file.name || "");
+    const format = String(file.format || "").toLowerCase();
+    return /\.(mp3|ogg|oga|m4a|mp4)$/i.test(name) ||
+      format.includes("mp3") || format.includes("ogg vorbis") ||
+      format.includes("aac") || format.includes("m4a");
+  }
+
+  function fileUrl(identifier, filename) {
+    return "https://archive.org/download/" + encodeURIComponent(identifier) + "/" +
+      String(filename).split("/").map(encodeURIComponent).join("/");
   }
 
   async function search() {
     const run = ++searchNumber;
     const term = searchInput.value.trim();
-    status.textContent = "Searching the online music catalog…";
+    status.textContent = "Searching the open music catalog…";
     searchButton.disabled = true;
     list.replaceChildren();
     const loading = document.createElement("p");
     loading.className = "music-empty";
-    loading.textContent = "Finding tracks…";
+    loading.textContent = "Finding playable, openly licensed tracks…";
     list.append(loading);
+
     try {
       const params = new URLSearchParams();
-      let query = "mediatype:audio AND licenseurl:http*";
+      let query = "mediatype:audio";
       if (term) {
-        const safe = term.replace(/[+!(){}\[\]^"~*?:\\/]/g, " ").trim().split(/\s+/).filter(Boolean).slice(0, 5);
-        if (safe.length) query += " AND (" + safe.map(word => 'title:(' + word + ') OR creator:(' + word + ')').join(" AND ") + ")";
+        const clean = term.replace(/[+!(){}\[\]^"~*?:\\/]/g, " ").trim().replace(/\s+/g, " ").slice(0, 80);
+        if (clean) query += ' AND (title:"' + clean + '" OR creator:"' + clean + '")';
       }
       params.set("q", query);
-      params.append("fl[]", "identifier");
-      params.append("fl[]", "title");
-      params.append("fl[]", "creator");
-      params.append("fl[]", "licenseurl");
+      ["identifier", "title", "creator", "licenseurl"].forEach(field => params.append("fl[]", field));
       params.set("sort[]", "downloads desc");
-      params.set("rows", "40");
+      params.set("rows", "100");
       params.set("page", "1");
       params.set("output", "json");
+
       const response = await fetch("https://archive.org/advancedsearch.php?" + params.toString());
-      if (!response.ok) throw new Error("Catalog search failed");
+      if (!response.ok) throw new Error("The catalog returned HTTP " + response.status);
       const data = await response.json();
       const docs = (data.response?.docs || []).filter(item => allowedLicense(item.licenseurl));
-      const found = await Promise.all(docs.slice(0, 18).map(async item => {
+      const candidates = docs.slice(0, 35);
+
+      const found = await Promise.all(candidates.map(async item => {
         try {
           const metaResponse = await fetch("https://archive.org/metadata/" + encodeURIComponent(item.identifier));
           if (!metaResponse.ok) return null;
           const metadata = await metaResponse.json();
-          const file = (metadata.files || []).find(f =>
-            /\.mp3$/i.test(f.name || "") && !f.name.startsWith("__") &&
-            !f.name.endsWith("_spectrogram.png") && Number(f.size || 0) > 1000
+          const files = (metadata.files || []).filter(file =>
+            playableFile(file) && !String(file.name || "").startsWith("__") &&
+            Number(file.size || 0) > 1000
           );
-          if (!file) return null;
+          if (!files.length) return null;
+          files.sort((a, b) => {
+            const rank = file => /\.mp3$/i.test(file.name || "") ? 0 :
+              /\.(m4a|mp4)$/i.test(file.name || "") ? 1 : 2;
+            return rank(a) - rank(b);
+          });
+          const file = files[0];
           return {
             title: item.title || metadata.metadata?.title || item.identifier,
-            creator: Array.isArray(item.creator) ? item.creator[0] : (item.creator || ""),
-            license: item.licenseurl,
-            url: "https://archive.org/download/" + encodeURIComponent(item.identifier) + "/" + encodeURIComponent(file.name)
+            creator: Array.isArray(item.creator) ? item.creator.join(", ") : (item.creator || ""),
+            license: licenseText(item.licenseurl),
+            url: fileUrl(item.identifier, file.name),
+            page: "https://archive.org/details/" + encodeURIComponent(item.identifier)
           };
-        } catch (_) { return null; }
+        } catch (_) {
+          return null;
+        }
       }));
+
       if (run !== searchNumber) return;
       tracks = found.filter(Boolean);
       index = -1;
@@ -130,13 +167,15 @@
       audio.load();
       current.textContent = "Choose a track";
       status.textContent = tracks.length
-        ? tracks.length + " online tracks found. Select one to stream."
-        : "No playable tracks found. Try a different search.";
+        ? tracks.length + " playable open-license tracks found. Select one to play."
+        : "No playable open-license tracks found. Try a broader search, such as jazz, piano, or classical.";
       render();
-    } catch (_) {
+    } catch (error) {
       if (run === searchNumber) {
-        status.textContent = "Couldn't reach the online catalog. Check your connection and try again.";
+        console.error("Arcade music search failed:", error);
+        status.textContent = "The music catalog couldn't be reached. Check your connection and try again.";
         list.replaceChildren();
+        render();
       }
     } finally {
       if (run === searchNumber) searchButton.disabled = false;
@@ -144,22 +183,32 @@
   }
 
   searchButton.addEventListener("click", search);
-  searchInput.addEventListener("keydown", event => { if (event.key === "Enter") search(); });
-  previous.addEventListener("click", () => tracks.length && play(index <= 0 ? tracks.length - 1 : index - 1));
-  next.addEventListener("click", advance);
+  searchInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") search();
+  });
+  if (previous) previous.addEventListener("click", () => {
+    if (tracks.length) play(index <= 0 ? tracks.length - 1 : index - 1);
+  });
+  if (next) next.addEventListener("click", advance);
   audio.addEventListener("ended", advance);
-  shuffleButton.addEventListener("click", () => {
+  audio.addEventListener("error", () => {
+    if (index >= 0 && tracks[index]) {
+      status.textContent = "This audio file is unavailable. Try another track.";
+    }
+  });
+  if (shuffleButton) shuffleButton.addEventListener("click", () => {
     shuffle = !shuffle;
     shuffleButton.classList.toggle("active", shuffle);
     shuffleButton.setAttribute("aria-pressed", String(shuffle));
     status.textContent = shuffle ? "Shuffle is on." : "Shuffle is off.";
   });
-  repeatButton.addEventListener("click", () => {
+  if (repeatButton) repeatButton.addEventListener("click", () => {
     repeat = !repeat;
     repeatButton.classList.toggle("active", repeat);
     repeatButton.setAttribute("aria-pressed", String(repeat));
     status.textContent = repeat ? "Repeat playlist is on." : "Repeat playlist is off.";
   });
+
   render();
   search();
 })();
