@@ -146,7 +146,7 @@
       params.set("q", query);
       ["identifier", "title", "licenseurl", "downloads"].forEach(field => params.append("fl[]", field));
       params.set("sort[]", "downloads desc");
-      params.set("rows", "60");
+      params.set("rows", "150");
       params.set("page", "1");
       params.set("output", "json");
 
@@ -156,13 +156,13 @@
       const docs = (data.response?.docs || []).filter(item => allowedLicense(item.licenseurl));
       const results = [];
       // Keep requests in small batches so mobile connections are less likely to time out.
-      for (let start = 0; start < Math.min(docs.length, 36); start += 6) {
-        const batch = await Promise.all(docs.slice(start, start + 6).map(item =>
+      for (let start = 0; start < Math.min(docs.length, 150); start += 8) {
+        const batch = await Promise.all(docs.slice(start, start + 8).map(item =>
           fetchItem(item).catch(() => null)
         ));
         results.push(...batch.filter(Boolean));
         if (run !== searchNumber) return;
-        if (results.length >= 18) break;
+        if (results.length >= 60) break;
       }
 
       if (run !== searchNumber) return;
