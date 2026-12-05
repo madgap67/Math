@@ -11,6 +11,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#"><span class="brand-mark">A</span> ARCADE</a>
+    <nav class="top-nav" aria-label="Quick links"><a href="#youtube">YouTube</a><a href="#browser">Browser</a><a href="#achievements">Achievements</a><a href="#game-survey">Game Survey</a></nav>
     <div class="topbar-right"><label class="theme-control">Theme <select id="theme-select" aria-label="Choose theme"><option value="minimal">Minimal</option><option value="midnight">Midnight blue</option><option value="forest">Forest</option><option value="light">Light</option></select></label><span class="topbar-note">YOUR GAME HUB</span></div>
   </header>
   <main class="page">
@@ -79,11 +80,11 @@
       </div>
     </section>
     <section class="content-section extras-grid">
-      <div class="panel">
+      <div class="panel" id="achievements">
         <p class="eyebrow">YOUR PROGRESS</p><h2>Achievements</h2><p class="panel-intro">Little milestones from your time in the arcade.</p>
         <div id="achievements-list" class="achievements-list"></div>
       </div>
-      <div class="panel request-panel">
+      <div class="panel request-panel" id="game-survey">
         <p class="eyebrow">GOT A GAME IN MIND?</p><h2>Request a game</h2><p class="panel-intro">Suggest a game to add to the collection.</p>
         <form id="request-form"><label for="request-name">Game name</label><input id="request-name" name="game" maxlength="70" required placeholder="e.g. Geometry Dash"><label for="request-note">Link or details (optional)</label><textarea id="request-note" name="details" maxlength="250" rows="3" placeholder="Paste a game link or add a note"></textarea><button class="primary-button" type="submit">Save request</button></form>
         <p id="request-status" class="request-status" aria-live="polite"></p>
