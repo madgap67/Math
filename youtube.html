@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0d0f14">
-<title>YouTube Player — Arcade</title><link rel="stylesheet" href="styles.css">
+<title>Video Player — Arcade</title><link rel="stylesheet" href="styles.css">
 <style>
 .media-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:20px;align-items:start}
 .media-card{background:rgba(15,18,28,.88);border:1px solid var(--border,#303545);border-radius:18px;padding:16px;min-width:0}
@@ -28,20 +28,22 @@
 <body>
 <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">A</span> ARCADE</a><nav class="top-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="favorites.html">Favorites</a><a href="youtube.html" aria-current="page">YouTube</a><a href="cheats.html">Cheats</a><a href="shop.html">Shop</a><a href="achievements.html">Achievements</a><a href="survey.html">Game Survey</a><a href="messages.html">Messages</a><a href="admin.html">Admin</a><a href="account.html">Account</a></nav></header>
 <main class="page"><section class="content-section" style="padding-top:34px">
-<div class="section-heading"><div><p class="eyebrow">ARCADE MEDIA</p><h1 style="margin:5px 0 0;font-size:30px">YouTube Player</h1><p class="media-muted">Play videos and keep your own playlist in Arcade.</p></div></div>
+<div class="section-heading"><div><p class="eyebrow">ARCADE MEDIA</p><h1 style="margin:5px 0 0;font-size:30px">YouTube Player</h1><p class="media-muted">Search public videos and keep your own playlist in Arcade.</p></div></div>
 <div class="media-layout">
 <section class="media-card" aria-label="Video player">
 <div class="player-screen"><iframe id="yt-frame" title="YouTube media player" src="about:blank" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
 <h2 class="player-title" id="yt-now">Choose a video to start</h2><p class="player-subtitle" id="yt-detail">Your selected video will play here.</p>
 <div class="player-actions"><button class="small-button" id="yt-prev" type="button">← Previous</button><button class="primary-button" id="yt-next" type="button">Next →</button><button class="small-button" id="yt-stop" type="button">Stop player</button></div>
 <div style="height:1px;background:var(--border,#303545);margin:18px 0"></div>
-<h3 style="margin:0 0 10px">Add a video</h3>
-<div class="media-input-row"><input id="yt-title" type="text" maxlength="90" placeholder="Video title (optional)" aria-label="Video title"><input id="yt-url" type="url" placeholder="Paste a YouTube video link" aria-label="YouTube video URL"><button id="yt-add" class="primary-button" type="button">Add to playlist</button></div>
-<p class="media-status" id="yt-status" role="status">Videos play in this page when YouTube allows embedding.</p>
+<h3 style="margin:0 0 8px">Find videos</h3>
+<p class="media-muted">Search public PeerTube videos without an API key. This searches PeerTube, not YouTube.</p>
+<div class="media-input-row"><input id="yt-query" type="search" placeholder="Search videos…" aria-label="Search videos"><button id="yt-do-search" class="primary-button" type="button">Search</button></div>
+<div class="search-results" id="yt-results"><div class="media-empty">Search for a topic or creator to find videos.</div></div>
+<p class="media-status" id="yt-status" role="status">Choose a result to play it here, or save it to your playlist.</p>
 </section>
 <aside class="media-card" aria-label="Playlist"><div class="section-heading"><div><h2 style="margin:0;font-size:20px">Your playlist</h2><p class="media-muted" id="yt-count">0 videos saved on this device</p></div></div>
 <input id="yt-search" type="search" placeholder="Search your playlist…" aria-label="Search playlist" style="width:100%;margin-top:10px">
-<div class="media-list" id="yt-list"><div class="media-empty">Your playlist is empty. Add a YouTube link to get started.</div></div>
+<div class="media-list" id="yt-list"><div class="media-empty">Your playlist is empty. Search and save videos to get started.</div></div>
 </aside>
 </div>
 </section></main>
