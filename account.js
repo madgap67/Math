@@ -113,7 +113,8 @@ function showSignedIn(user) {
   $("#account-signed-in").hidden = false;
   $("#profile-name").textContent = user.name || "Arcade player";
   renderProfileEditor(user);
-  $("#profile-email").textContent = user.email || "";\n  renderAccountLevel();
+  $("#profile-email").textContent = user.email || "";
+  renderAccountLevel();
   saveStatus("Signed in — private cloud saves are ready to test.");
 }
 function showSignedOut() {
