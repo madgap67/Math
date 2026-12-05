@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0f14"><title>YouTube — Arcade</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">A</span> ARCADE</a>
+<nav class="top-nav" aria-label="Main navigation">
+<a href="index.html">Home</a><a href="favorites.html">Favorites</a><a href="youtube.html">YouTube</a><a href="cheats.html">Cheats</a><a href="music.html">Music</a><a href="shop.html">Shop</a><a href="achievements.html">Achievements</a><a href="survey.html">Game Survey</a><a href="messages.html">Messages</a><a href="admin.html">Admin</a><a href="account.html">Account</a>
+</nav><div class="topbar-right"><label class="theme-control">Theme <select id="theme-select" aria-label="Choose theme"><option value="minimal">Minimal</option><option value="midnight">Midnight blue</option><option value="forest">Forest</option><option value="light">Light</option></select></label><span class="topbar-note">YOUR GAME HUB</span></div></header>
+<main class="page">
+<section class="content-section youtube-section" style="padding-top:42px">
+<div class="section-heading"><div><p class="eyebrow">WATCH SOMETHING</p><h1 style="margin:5px 0 0;font-size:30px">YouTube</h1></div><span class="section-note">Search, browse, and watch</span></div>
+<div class="youtube-panel"><form id="youtube-search-form" class="youtube-search-form"><label for="youtube-search">Search YouTube</label><div class="youtube-search-row"><input id="youtube-search" type="search" placeholder="What do you want to watch?" required><button class="primary-button" type="submit">Search</button></div></form>
+<p class="youtube-status">Search opens YouTube results in a new tab. You can also paste a video link below to watch it here when embedding is allowed.</p>
+<form id="youtube-play-form" class="youtube-play-form"><label for="youtube-url">Paste a YouTube video link</label><div class="youtube-search-row"><input id="youtube-url" type="url" placeholder="https://www.youtube.com/watch?v=…"><button class="primary-button" type="submit">Play link</button></div></form>
+<div id="youtube-player-wrap" class="youtube-player-wrap" hidden><div class="youtube-player-heading"><strong>YouTube video</strong><button id="youtube-close" class="small-button" type="button">Close ✕</button></div><div class="youtube-frame"><iframe id="youtube-frame" title="YouTube video player" src="about:blank" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div></div>
+</div></section>
+<section class="content-section" style="padding-top:8px"><div class="section-heading"><div><p class="eyebrow">SHORT-FORM VIDEOS</p><h2 style="margin:5px 0 0;font-size:26px">YouTube Shorts</h2></div></div><div class="youtube-panel"><p class="youtube-status">Browse Shorts on YouTube.</p><a class="primary-button" href="https://www.youtube.com/shorts/" target="_blank" rel="noopener noreferrer">Open YouTube Shorts</a></div></section>
+</main><footer class="footer">ARCADE <span>•</span> Built for your game collection</footer>
+<script>
+document.getElementById("youtube-search-form").addEventListener("submit",e=>{e.preventDefault();const q=document.getElementById("youtube-search").value.trim();if(q)window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(q),"_blank","noopener,noreferrer")});
+function getId(raw){try{const u=new URL(raw),h=u.hostname.replace(/^www\\./,"").toLowerCase();if(h==="youtu.be")return u.pathname.split("/").filter(Boolean)[0];if(["youtube.com","m.youtube.com","music.youtube.com","youtube-nocookie.com"].includes(h)){if(u.pathname==="/watch")return u.searchParams.get("v");const p=u.pathname.split("/").filter(Boolean);if(["embed","shorts","live"].includes(p[0]))return p[1]}return null}catch{return null}}
+document.getElementById("youtube-play-form").addEventListener("submit",e=>{e.preventDefault();const id=getId(document.getElementById("youtube-url").value.trim());if(!id||!/^[a-zA-Z0-9_-]{11}$/.test(id)){alert("Please paste a valid YouTube video link.");return}document.getElementById("youtube-frame").src="https://www.youtube-nocookie.com/embed/"+id;document.getElementById("youtube-player-wrap").hidden=false});
+document.getElementById("youtube-close").addEventListener("click",()=>{document.getElementById("youtube-frame").src="about:blank";document.getElementById("youtube-player-wrap").hidden=true});
+(()=>{const key="arcade-theme-v1",s=document.getElementById("theme-select");let t="minimal";try{t=localStorage.getItem(key)||"minimal"}catch{}document.documentElement.dataset.theme=t;s.value=t;s.addEventListener("change",()=>{document.documentElement.dataset.theme=s.value;try{localStorage.setItem(key,s.value)}catch{}})})();
+</script></body></html>
