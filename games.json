@@ -426,6 +426,14 @@
       "category": "Sports",
       "icon": "⛳",
       "url": "https://nite.games/embed/golfinity"
+    },
+    {
+      "id": "stickman-bike",
+      "title": "Stickman Bike",
+      "description": "Ride through obstacle courses and balance your stickman bike to the finish.",
+      "category": "Racing",
+      "icon": "🚴",
+      "url": "https://nite.games/embed/stickman-bike"
     }
   ]
 }
