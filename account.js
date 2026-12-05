@@ -1,4 +1,4 @@
-// Arcade account connection and private cloud saves
+// Social account and profile connection
 const APPWRITE_ENDPOINT = "https://nyc.cloud.appwrite.io/v1";
 const APPWRITE_PROJECT_ID = "6b1361750013d48b2ff9";
 const DATABASE_ID = "6b1368a9003d55423434";
@@ -20,12 +20,6 @@ function status(message, isError = false) {
   target.textContent = message;
   target.classList.toggle("is-error", isError);
 }
-function saveStatus(message, isError = false) {
-  const target = $("#save-status-text");
-  if (!target) return;
-  target.textContent = message;
-  target.style.color = isError ? "#e58b8b" : "";
-}
 function setMode(nextMode) {
   mode = nextMode;
   const signup = mode === "signup";
@@ -36,7 +30,7 @@ function setMode(nextMode) {
   $("#account-username").required = signup;
   $("#account-password").autocomplete = signup ? "new-password" : "current-password";
   $("#account-submit").textContent = signup ? "Create account" : "Log in";
-  status(signup ? "Create your Arcade player account." : "Welcome back.");
+  status(signup ? "Create your Social account." : "Welcome back.");
 }
 async function syncProfileDirectory(user, displayName) {
   const rows = await tablesDB.listRows({
@@ -80,12 +74,12 @@ async function syncProfileDirectory(user, displayName) {
 function networkHelp(error) {
   const message = String(error && (error.message || error));
   if (/NetworkError|Failed to fetch|Load failed/i.test(message)) {
-    return "Arcade couldn't reach Appwrite. In Appwrite Console, add madgap67.github.io under Project → Settings → Platforms → Add platform → Web. Also add stuff.g-maddox407.workers.dev if you still use that address, then reload this page.";
+    return "Social couldn't reach Appwrite. In Appwrite Console, add madgap67.github.io under Project → Settings → Platforms → Add platform → Web. Also add stuff.g-maddox407.workers.dev if you still use that address, then reload this page.";
   }
   return message || "Something went wrong. Please try again.";
 }
 const PROFILE_AVATARS = [
-  {id:"controller",emoji:"🎮",name:"Game Controller"},{id:"crown",emoji:"👑",name:"Champion Crown"},
+  {id:"chat",emoji:"💬",name:"Chat Bubble"},{id:"crown",emoji:"👑",name:"Champion Crown"},
   {id:"alien",emoji:"👾",name:"Pixel Alien"},{id:"robot",emoji:"🤖",name:"Neon Robot"},
   {id:"dragon",emoji:"🐉",name:"Dragon"},{id:"ghost",emoji:"👻",name:"Ghost"},
   {id:"astronaut",emoji:"🧑‍🚀",name:"Astronaut"},{id:"diamond",emoji:"💎",name:"Diamond VIP"},
@@ -100,7 +94,7 @@ function renderProfileEditor(user) {
   if (!nameInput || !choice || !bannerChoice) return;
   nameInput.value = user.name || "Social member";
   const currentEmoji = (()=>{try{return localStorage.getItem("social-avatar-v1")||"🙂"}catch{return "🙂"}})();
-  const seasonalAvatars = [{id:"winter-santa",emoji:"🎅",name:"Santa Gamer"},{id:"winter-snowman",emoji:"☃️",name:"Snowman"},{id:"winter-tree",emoji:"🎄",name:"Holiday Tree"},{id:"spring-bunny",emoji:"🐰",name:"Spring Bunny"},{id:"spring-flower",emoji:"🌷",name:"Bloom Badge"},{id:"summer-sun",emoji:"🌞",name:"Sunburst"},{id:"summer-shark",emoji:"🦈",name:"Beach Shark"},{id:"halloween-pumpkin",emoji:"🎃",name:"Pumpkin Head"},{id:"halloween-bat",emoji:"🦇",name:"Midnight Bat"},{id:"halloween-ghost",emoji:"👻",name:"Friendly Phantom"},{id:"fall-fox",emoji:"🦊",name:"Autumn Fox"},{id:"newyear-fireworks",emoji:"🎆",name:"Fireworks"}];
+  const seasonalAvatars = [{id:"winter-santa",emoji:"🎅",name:"Santa"},{id:"winter-snowman",emoji:"☃️",name:"Snowman"},{id:"winter-tree",emoji:"🎄",name:"Holiday Tree"},{id:"spring-bunny",emoji:"🐰",name:"Spring Bunny"},{id:"spring-flower",emoji:"🌷",name:"Bloom Badge"},{id:"summer-sun",emoji:"🌞",name:"Sunburst"},{id:"summer-shark",emoji:"🦈",name:"Beach Shark"},{id:"halloween-pumpkin",emoji:"🎃",name:"Pumpkin Head"},{id:"halloween-bat",emoji:"🦇",name:"Midnight Bat"},{id:"halloween-ghost",emoji:"👻",name:"Friendly Phantom"},{id:"fall-fox",emoji:"🦊",name:"Autumn Fox"},{id:"newyear-fireworks",emoji:"🎆",name:"Fireworks"}];
   const available = [{id:"default",emoji:"🙂",name:"Default"},...PROFILE_AVATARS,...seasonalAvatars];
   choice.replaceChildren();
   available.forEach(item => {
@@ -111,7 +105,7 @@ function renderProfileEditor(user) {
   });
   choice.value = available.some(item=>item.emoji===currentEmoji) ? currentEmoji : "🙂";
   let banner = "violet";
-  try { banner = localStorage.getItem("arcade-profile-banner-v1") || "violet"; } catch {}
+  try { banner = localStorage.getItem("social-profile-banner-v1") || "violet"; } catch {}
   bannerChoice.value = BANNER_COLORS[banner] ? banner : "violet";
   renderProfilePreview();
 }
@@ -132,12 +126,12 @@ async function saveProfileCustomization() {
     await account.updateName({name});
     // Keep the friends directory profile present and synchronized.
     try { await syncProfileDirectory(currentUser, name); }
-    catch (syncError) { console.warn("Could not sync Arcade friends profile:", syncError); }
+    catch (syncError) { console.warn("Could not sync Social friends profile:", syncError); }
     localStorage.setItem("social-avatar-v1", $("#profile-avatar-choice").value || "🙂");
     localStorage.setItem("arcade-profile-banner-v1", $("#profile-banner-choice").value);
     $("#profile-name").textContent = name;
     renderProfilePreview();
-    message.textContent = "Profile updated! Your display name is saved to your Arcade account.";
+    message.textContent = "Profile updated! Your display name is saved to your Social account.";
   } catch (error) {
     message.textContent = error.message || "Couldn't save your profile.";
   } finally { button.disabled = false; button.textContent = "Save profile"; }
@@ -146,7 +140,7 @@ function showSignedIn(user) {
   currentUser = user;
   $("#account-signed-out").hidden = true;
   $("#account-signed-in").hidden = false;
-  $("#profile-name").textContent = user.name || "Arcade player";
+  $("#profile-name").textContent = user.name || "Social member";
   renderProfileEditor(user);
   $("#profile-email").textContent = user.email || "";
 
@@ -206,25 +200,6 @@ $("#account-logout").addEventListener("click", async () => {
   }
 });
 
-const testButton = $("#test-cloud-save");
-if (testButton) {
-  testButton.addEventListener("click", async () => {
-    testButton.disabled = true;
-    testButton.textContent = "Testing…";
-    try {
-      const sample = { test: true, message: "Arcade cloud saves are connected.", checkedAt: new Date().toISOString() };
-      await saveGameData("__arcade_connection_test__", sample);
-      const loaded = await loadGameData("__arcade_connection_test__");
-      if (!loaded || loaded.message !== sample.message) throw new Error("The save was written but could not be verified.");
-      saveStatus("Connected! Test save created and loaded successfully.");
-    } catch (error) {
-      saveStatus(error.message || "Cloud save test failed.", true);
-    } finally {
-      testButton.disabled = false;
-      testButton.textContent = "Test cloud saves";
-    }
-  });
-}
 $("#profile-avatar-choice").addEventListener("change", renderProfilePreview);
 $("#profile-banner-choice").addEventListener("change", renderProfilePreview);
 $("#save-profile").addEventListener("click", saveProfileCustomization);
