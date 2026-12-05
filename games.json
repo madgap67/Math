@@ -346,6 +346,14 @@
       "category": "Action",
       "icon": "🎯",
       "url": "https://nite.games/embed/recoil"
+    },
+    {
+      "id": "block-blast",
+      "title": "Block Blast",
+      "description": "Fit colorful blocks into the grid and clear rows to score points.",
+      "category": "Puzzle",
+      "icon": "🧩",
+      "url": "https://nite.games/embed/block-blast"
     }
   ]
 }
