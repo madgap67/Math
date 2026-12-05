@@ -54,7 +54,7 @@
 <footer class="footer">ARCADE <span>•</span> Built for your game collection</footer>
 <script>
 (() => {
-  const instances = [
+  const fallbackInstances = [
     "https://inv.nadeko.net",
     "https://invidious.nerdvpn.de",
     "https://yt.chocolatemoo53.com",
@@ -65,21 +65,50 @@
   const results = document.getElementById("youtube-results");
   const status = document.getElementById("youtube-status");
   const playerWrap = document.getElementById("player-wrap");
-  const placeholder = document.getElementById("player-placeholder");
   const nowPlaying = document.getElementById("now-playing");
+  let searchRun = 0;
 
   function showStatus(message, isError=false) {
     status.textContent = message;
     status.classList.toggle("error", isError);
   }
 
+  async function fetchJson(url, timeoutMs=7000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const response = await fetch(url, {
+        signal: controller.signal,
+        headers: {"Accept":"application/json"},
+        cache: "no-store"
+      });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return await response.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function getInstances() {
+    try {
+      const directory = await fetchJson("https://api.invidious.io/instances.json?sort_by=health", 5000);
+      const discovered = Array.isArray(directory)
+        ? directory.filter(item => Array.isArray(item) && item[0] && item[1] && item[1].api && item[1].type === "https")
+            .map(item => "https://" + String(item[0]).replace(/^https?:\\/\\//, "").replace(/\\/$/, ""))
+        : [];
+      return [...new Set([...discovered, ...fallbackInstances])].slice(0, 12);
+    } catch (error) {
+      console.warn("Could not refresh the public instance list; using known instances.", error);
+      return fallbackInstances;
+    }
+  }
+
   function playVideo(video) {
     const frame = document.createElement("iframe");
-    frame.src = "https://www.youtube.com/embed/" + encodeURIComponent(video.videoId) + "?autoplay=1&playsinline=1&rel=0&origin=" + encodeURIComponent(location.origin);
+    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(video.videoId) + "?autoplay=1&playsinline=1&rel=0";
     frame.title = video.title || "YouTube video";
     frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     frame.allowFullscreen = true;
-    frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation");
     frame.referrerPolicy = "strict-origin-when-cross-origin";
     frame.loading = "eager";
     playerWrap.replaceChildren(frame);
@@ -107,29 +136,45 @@
   }
 
   async function search(query) {
+    const thisRun = ++searchRun;
     results.replaceChildren();
-    showStatus("Searching…");
-    let lastError = null;
-    for (const instance of instances) {
-      try {
-        const endpoint = instance + "/api/v1/search?q=" + encodeURIComponent(query) + "&type=video&region=US";
-        const response = await fetch(endpoint, {headers: {"Accept":"application/json"}});
-        if (!response.ok) throw new Error("Search service returned " + response.status);
-        const data = await response.json();
-        const videos = Array.isArray(data) ? data.filter(v => v && v.type === "video" && v.videoId) : [];
-        if (!videos.length) {
-          showStatus("No videos found. Try a different search.");
-          return;
+    showStatus("Checking available video search services…");
+    const instances = await getInstances();
+    if (thisRun !== searchRun) return;
+    showStatus("Searching " + instances.length + " available services…");
+
+    const attempts = instances.map(async instance => {
+      const endpoint = instance + "/api/v1/search?q=" + encodeURIComponent(query) + "&type=video&region=US";
+      const data = await fetchJson(endpoint, 9000);
+      if (!Array.isArray(data)) throw new Error("Unexpected search response");
+      return data.filter(video => video && video.type === "video" && video.videoId);
+    });
+
+    const settled = await Promise.allSettled(attempts);
+    if (thisRun !== searchRun) return;
+    const videos = [];
+    const seen = new Set();
+    for (const result of settled) {
+      if (result.status !== "fulfilled") continue;
+      for (const video of result.value) {
+        if (!seen.has(video.videoId)) {
+          seen.add(video.videoId);
+          videos.push(video);
         }
-        videos.slice(0, 20).forEach(video => results.append(makeResult(video)));
-        showStatus("Found " + videos.length + " videos. Select one to play it above.");
-        return;
-      } catch (error) {
-        lastError = error;
       }
     }
-    console.error("YouTube search failed:", lastError);
-    showStatus("Video search is temporarily unavailable. The community search services may be offline or blocked. Try again later.", true);
+    if (videos.length) {
+      videos.slice(0, 30).forEach(video => results.append(makeResult(video)));
+      showStatus("Found " + videos.length + " videos. Select one to play it above.");
+      return;
+    }
+    const failed = settled.filter(result => result.status === "rejected").length;
+    showStatus(
+      failed === instances.length
+        ? "All public search services were unreachable. This can happen if the network blocks them or the services are temporarily offline. Try again later or ask your network administrator whether these services are allowed."
+        : "The search services responded, but no videos were returned. Try a different search.",
+      true
+    );
   }
 
   form.addEventListener("submit", event => {
