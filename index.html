@@ -11,7 +11,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#"><span class="brand-mark">A</span> ARCADE</a>
-    <nav class="top-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="#favorites-section">Favorites</a><a href="youtube.html">YouTube</a><a href="cheats.html">Cheats</a><a href="music.html">Music</a><a href="shop.html">Shop</a><a href="achievements.html">Achievements</a><a href="survey.html">Game Survey</a><a href="messages.html">Messages</a><a href="admin.html">Admin</a><a href="account.html">Account</a></nav>
+    <nav class="top-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="favorites.html">Favorites</a><a href="youtube.html">YouTube</a><a href="cheats.html">Cheats</a><a href="music.html">Music</a><a href="shop.html">Shop</a><a href="achievements.html">Achievements</a><a href="survey.html">Game Survey</a><a href="messages.html">Messages</a><a href="admin.html">Admin</a><a href="account.html">Account</a></nav>
     <div class="topbar-right"><label class="theme-control">Theme <select id="theme-select" aria-label="Choose theme"><option value="minimal">Minimal</option><option value="midnight">Midnight blue</option><option value="forest">Forest</option><option value="light">Light</option><option value="neon">Neon Nights</option><option value="ocean">Deep Ocean</option><option value="sunset">Afterglow</option><option value="crimson">Crimson Core</option><option value="matrix">Matrix Mode</option><option value="arctic">Arctic Frost</option><option value="lava">Lava Flow</option><option value="gold">Gold Rush</option><option value="cotton">Cotton Candy</option><option value="ghost">Ghost Protocol</option><option value="toxic">Toxic Waste</option><option value="galaxy">Galaxy Core</option><option value="sakura">Sakura Bloom</option><option value="emerald">Emerald City</option><option value="retrowave">Retro Wave</option><option value="monochrome">Monochrome</option></select></label><span class="topbar-note">YOUR GAME HUB</span></div>
   </header>
   <main class="page">
@@ -23,12 +23,7 @@
       <div class="quick-actions"><button id="random-game" class="primary-button" type="button">↗ Pick a random game</button><a class="text-link" href="#library">Browse all games ↓</a></div>
       <section class="level-card" aria-label="Player level progress"><div class="level-top"><div><p class="eyebrow">PLAYER PROGRESSION</p><h2>Level <span id="player-level">1</span></h2></div><strong id="player-xp">0 XP</strong></div><div class="level-track"><span id="level-progress"></span></div><p id="next-level-xp" class="level-caption">100 XP to Level 2</p></section>
     </section>
-    <section id="favorites-section" class="content-section">
-      <div class="section-heading"><div><p class="eyebrow">SAVED BY YOU</p><h2>Favorites</h2></div><span id="favorites-count" class="section-note">0 saved</span></div>
-      <div id="favorites-grid" class="game-grid compact-grid"></div><p id="favorites-empty" class="section-empty">Tap the ☆ on any game to save it here.</p>
-    </section>
-
-    <section id="featured-section" class="featured-section">
+<section id="featured-section" class="featured-section">
       <div class="section-heading"><div><p class="eyebrow">DAILY PICK</p><h2>Featured game</h2></div><span class="section-note">A new pick each day</span></div>
       <article id="featured-card" class="featured-card"><div class="featured-copy"><p class="eyebrow">TODAY'S FEATURE</p><h3 id="featured-title">Loading…</h3><p id="featured-description"></p><button id="featured-play" class="primary-button" type="button">Play featured game</button></div><div id="featured-art" class="featured-art" aria-hidden="true">🎮</div></article>
     </section>
