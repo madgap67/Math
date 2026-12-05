@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d0f14">
-  <title>Messages — Arcade</title>
+  <title>Messages — Social</title>
   <link rel="stylesheet" href="styles.css">
   <script src="https://sdk.appwrite.io/web/29.5.0/sdk.min.js"></script>
   <script src="messages.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="index.html"><span class="brand-mark">A</span> ARCADE</a>
+    <a class="brand" href="index.html"><span class="brand-mark">S</span> SOCIAL</a>
     <nav class="top-nav" aria-label="Main navigation">
       <a href="index.html">Home</a><a href="youtube.html">YouTube</a><a href="messages.html" aria-current="page">Messages</a><a href="video-chat.html">Video Chat</a><a href="account.html">Account</a>
     </nav>
@@ -19,8 +19,8 @@
   </header>
   <main class="page messages-page">
     <section class="content-section" style="padding-top:36px">
-      <div class="section-heading"><div><p class="eyebrow">ARCADE SOCIAL</p><h1 style="margin:5px 0 0;font-size:30px">Messages</h1></div><span class="section-note">Friends-only chats</span></div>
-      <div id="messages-login" class="panel" hidden><h2>Log in to use Messages</h2><p class="panel-intro">You need an Arcade account to add friends and chat.</p><a class="primary-button" href="account.html">Go to Account</a></div>
+      <div class="section-heading"><div><p class="eyebrow">SOCIAL COMMUNITY</p><h1 style="margin:5px 0 0;font-size:30px">Messages</h1></div><span class="section-note">Friends-only chats</span></div>
+      <div id="messages-login" class="panel" hidden><h2>Log in to use Messages</h2><p class="panel-intro">You need an Social account to add friends and chat.</p><a class="primary-button" href="account.html">Go to Account</a></div>
       <div id="messages-app" class="messages-layout" hidden>
         <aside class="messages-sidebar">
           <section class="panel social-panel">
@@ -37,7 +37,7 @@
           </section>
           <section class="panel social-panel">
             <p class="eyebrow">GROUP CHAT</p><h2>Start a group</h2>
-            <form id="group-form" class="social-form"><label for="group-name">Group name</label><input id="group-name" maxlength="60" placeholder="Game night crew" required><div id="group-friend-options" class="group-options"><p class="muted-small">Add friends first.</p></div><button class="primary-button" type="submit">Create group</button></form>
+            <form id="group-form" class="social-form"><label for="group-name">Group name</label><input id="group-name" maxlength="60" placeholder="Friends group" required><div id="group-friend-options" class="group-options"><p class="muted-small">Add friends first.</p></div><button class="primary-button" type="submit">Create group</button></form>
             <p id="group-status" class="social-status" role="status"></p>
           </section>
         </aside>
@@ -50,7 +50,7 @@
               <div id="chat-active" class="chat-active" hidden>
                 <div id="message-list" class="message-list" aria-live="polite"></div>
                 <form id="send-message-form" class="send-message-form"><input id="message-input" maxlength="2000" autocomplete="off" placeholder="Write a message…" required><button class="primary-button" type="submit">Send</button></form>
-                <p class="chat-footnote">Only chat members and the Arcade Admins team can read group chat messages for moderation. Don't share private information.</p>
+                <p class="chat-footnote">Only chat members and the Social moderators can read group chat messages for moderation. Don't share private information.</p>
               </div>
             </div>
           </div>
@@ -59,6 +59,6 @@
       <p id="messages-status" class="social-status" role="status" aria-live="polite"></p>
     </section>
   </main>
-  <footer class="footer">ARCADE <span>•</span> Play together, safely</footer>
+  <footer class="footer">SOCIAL <span>•</span> Stay connected, safely</footer>
 </body>
 </html>
