@@ -1,7 +1,7 @@
 // Arcade account connection
 // These are public project settings, not secret keys. Fill them in after adding your Web platform in Appwrite.
-const APPWRITE_ENDPOINT = "https://YOUR-REGION.cloud.appwrite.io/v1";
-const APPWRITE_PROJECT_ID = "YOUR_APPWRITE_PROJECT_ID";
+const APPWRITE_ENDPOINT = "https://nyc.cloud.appwrite.io/v1";
+const APPWRITE_PROJECT_ID = "6b1361750013d48b2ff9";
 
 const { Client, Account, ID } = window.Appwrite;
 const client = new Client();
