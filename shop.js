@@ -5,6 +5,19 @@ const CATALOG=[
 {id:"ocean",name:"Deep Ocean",price:150,description:"Cool blue highlights with a midnight feel.",swatch:["#38bdf8","#2563eb"],theme:"ocean"},
 {id:"sunset",name:"Afterglow",price:200,description:"Warm orange and rose colors.",swatch:["#fb923c","#f43f5e"],theme:"sunset"},
 {id:"crimson",name:"Crimson Core",price:250,description:"Bold red accents on a dark interface.",swatch:["#fb7185","#be123c"],theme:"crimson"}
+,
+{id:"matrix",name:"Matrix Mode",price:300,description:"Digital green terminal vibes.",swatch:["#4ade80","#15803d"],theme:"matrix"},
+{id:"arctic",name:"Arctic Frost",price:350,description:"Icy cyan and cool blue.",swatch:["#67e8f9","#2563eb"],theme:"arctic"},
+{id:"lava",name:"Lava Flow",price:400,description:"Molten orange with deep red.",swatch:["#fb923c","#b91c1c"],theme:"lava"},
+{id:"gold",name:"Gold Rush",price:450,description:"Golden highlights fit for a champion.",swatch:["#facc15","#a16207"],theme:"gold"},
+{id:"cotton",name:"Cotton Candy",price:500,description:"Soft pink and bright sky blue.",swatch:["#f9a8d4","#7dd3fc"],theme:"cotton"},
+{id:"ghost",name:"Ghost Protocol",price:550,description:"A mysterious silver monochrome look.",swatch:["#e5e7eb","#6b7280"],theme:"ghost"},
+{id:"toxic",name:"Toxic Waste",price:600,description:"Electric lime with radioactive green.",swatch:["#bef264","#4d7c0f"],theme:"toxic"},
+{id:"galaxy",name:"Galaxy Core",price:650,description:"Cosmic purple and deep space blue.",swatch:["#c084fc","#4338ca"],theme:"galaxy"},
+{id:"sakura",name:"Sakura Bloom",price:700,description:"Cherry blossom pink and rose.",swatch:["#f9a8d4","#db2777"],theme:"sakura"},
+{id:"emerald",name:"Emerald City",price:750,description:"Rich emerald and mint accents.",swatch:["#34d399","#047857"],theme:"emerald"},
+{id:"retrowave",name:"Retro Wave",price:850,description:"Classic neon synthwave colors.",swatch:["#f472b6","#7c3aed"],theme:"retrowave"},
+{id:"monochrome",name:"Monochrome",price:1000,description:"Clean grayscale with a sharp accent.",swatch:["#f3f4f6","#374151"],theme:"monochrome"}
 ];
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
