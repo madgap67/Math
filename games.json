@@ -202,6 +202,14 @@
       "category": "Arcade",
       "icon": "👾",
       "url": "https://nite.games/embed/gobble"
+    },
+    {
+      "id": "moto-x3m-pool-party",
+      "title": "Moto X3M Pool Party",
+      "description": "Race your bike through sunny poolside obstacle courses and stunts.",
+      "category": "Racing",
+      "icon": "🏍️",
+      "url": "https://nite.games/embed/moto-x3m-pool-party"
     }
   ]
 }
