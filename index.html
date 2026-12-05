@@ -40,6 +40,24 @@
       <p id="empty-state" class="empty-state" hidden>No games match that search. Try another name or category.</p>
       <p id="load-error" class="error" hidden>Couldn't load games.json. Please refresh the page or check the site deployment.</p>
     </section>
+    <section id="youtube" class="content-section youtube-section">
+      <div class="section-heading"><div><p class="eyebrow">WATCH SOMETHING</p><h2>YouTube</h2></div><span class="section-note">Search videos or paste a link</span></div>
+      <div class="youtube-panel">
+        <form id="youtube-search-form" class="youtube-search-form">
+          <label for="youtube-search">Search YouTube</label>
+          <div class="youtube-search-row"><input id="youtube-search" type="search" placeholder="Search videos, creators, or topics…" required><button class="primary-button" type="submit">Search YouTube ↗</button></div>
+        </form>
+        <form id="youtube-play-form" class="youtube-play-form">
+          <label for="youtube-url">Or paste a YouTube video link to watch here</label>
+          <div class="youtube-search-row"><input id="youtube-url" type="url" placeholder="https://www.youtube.com/watch?v=…" required><button class="primary-button" type="submit">Watch here</button></div>
+          <p id="youtube-status" class="youtube-status" aria-live="polite">Some videos may not allow playback on other websites.</p>
+        </form>
+        <div id="youtube-player-wrap" class="youtube-player-wrap" hidden>
+          <div class="youtube-player-heading"><strong id="youtube-video-title">YouTube video</strong><button id="youtube-close" class="small-button" type="button">Close ✕</button></div>
+          <div class="youtube-frame"><iframe id="youtube-frame" title="YouTube video player" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+        </div>
+      </div>
+    </section>
     <section class="content-section extras-grid">
       <div class="panel">
         <p class="eyebrow">YOUR PROGRESS</p><h2>Achievements</h2><p class="panel-intro">Little milestones from your time in the arcade.</p>
