@@ -78,4 +78,5 @@ $("#youtube-search-form").addEventListener("submit",async event=>{
 });
 $("#youtube-play-form").addEventListener("submit",event=>{event.preventDefault();const raw=$("#youtube-url").value.trim(),id=youtubeVideoId(raw),status=$("#youtube-status");if(!id||! /^[a-zA-Z0-9_-]{11}$/.test(id)){status.textContent="Please paste a valid YouTube video, Shorts, or youtu.be link.";return}showYoutubeVideo(id,"YouTube video");status.textContent="If the video owner has disabled embedding, it may not play here."});
 $("#youtube-close").addEventListener("click",()=>{$("#youtube-frame").src="about:blank";$("#youtube-player-wrap").hidden=true});
-\napplyTheme((()=>{try{return localStorage.getItem(STORE.theme)||"minimal"}catch{return"minimal"}})());loadGames();
+
+applyTheme((()=>{try{return localStorage.getItem(STORE.theme)||"minimal"}catch{return"minimal"}})());loadGames();
