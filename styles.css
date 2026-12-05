@@ -12,26 +12,6 @@
 .player{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;gap:12px;padding:14px 18px 16px;background:#080a10;overflow:hidden}.player-header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex:0 0 auto}.small-button{padding:8px 12px;border:1px solid var(--line);border-radius:8px;color:var(--text);background:var(--surface);cursor:pointer;font-size:12px}.frame-wrap{overflow:hidden;flex:1 1 auto;width:100%;min-height:0;border:1px solid var(--line);border-radius:12px;background:#05060a}.frame-wrap iframe{display:block;width:100%;height:100%;border:0}.player-tip{flex:0 0 auto;margin:0;color:#9299a8;font-size:11px}.footer{padding:22px 20px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:10px;letter-spacing:.12em}.footer span{color:var(--accent);padding:0 6px}[hidden]{display:none!important}
 @media(max-width:650px){.page{width:min(100% - 28px,1000px)}.topbar{padding:0 15px}.topbar-note{display:none}.hero{padding:48px 0 36px}.featured-card{grid-template-columns:1fr}.featured-art{grid-row:1;min-height:130px;max-height:160px}.featured-copy{padding:18px}.featured-copy h3{font-size:23px}.extras-grid{grid-template-columns:1fr}.game-grid,.compact-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.game-card{padding:9px;gap:8px}.game-card h3{font-size:13px}.game-card p{font-size:11px}.player{padding:10px;gap:9px}.player-header{align-items:center}.section-heading h2{font-size:21px}.topbar-right{gap:8px}}@media(max-width:380px){.game-grid,.compact-grid{grid-template-columns:1fr}.quick-actions{gap:10px;flex-wrap:wrap}}
 
-.youtube-panel{padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-.youtube-search-form,.youtube-play-form{display:grid;gap:9px}
-.youtube-search-form label,.youtube-play-form label{color:var(--muted);font-size:12px;font-weight:700}
-.youtube-search-row{display:flex;gap:9px}
-.youtube-search-row input{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-size:13px}
-.youtube-search-row input:focus{outline:1px solid var(--accent)}
-.youtube-play-form{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
-.youtube-status{margin:0;color:var(--muted);font-size:11px;line-height:1.5}
-.youtube-player-wrap{margin-top:20px}
-.youtube-player-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;font-size:13px}
-.youtube-frame{width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#05060a}
-.youtube-frame iframe{width:100%;height:100%;border:0}
-@media(max-width:520px){.youtube-search-row{flex-direction:column}.youtube-search-row .primary-button{align-self:flex-start}}
-
-.youtube-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:14px}
-.youtube-result{display:flex;flex-direction:column;gap:8px;min-width:0;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);text-align:left;cursor:pointer}
-.youtube-result:hover,.youtube-result:focus-visible{border-color:var(--accent);outline:none}
-.youtube-result img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px;background:var(--surface-hover)}
-.youtube-result strong{font-size:12px;line-height:1.4}
-.youtube-result small{color:var(--muted);font-size:10px}
 
 .browser-panel{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .browser-toolbar{display:flex;align-items:center;gap:7px}
@@ -138,7 +118,7 @@ body{line-height:1.5;background:radial-gradient(ellipse at 50% -18%,color-mix(in
 .search-wrap{box-shadow:0 8px 28px #00000012}
 .section-heading{margin-bottom:18px;padding-bottom:12px}
 .section-heading h2,.panel h2,.player-header h2{font-size:21px}
-.featured-card,.game-card,.panel,.youtube-panel,.music-panel,.browser-panel,.account-panel,.save-panel,.social-panel,.chat-panel{border-radius:var(--radius-card)}
+.featured-card,.game-card,.panel,.music-panel,.browser-panel,.account-panel,.save-panel,.social-panel,.chat-panel{border-radius:var(--radius-card)}
 .featured-card{box-shadow:0 12px 34px #00000012}
 .game-grid{gap:14px}
 .game-card{padding:13px;box-shadow:0 5px 18px #0000000b}
@@ -226,7 +206,7 @@ body{min-height:100vh;background:
 .filters{gap:7px;margin-bottom:22px}
 .filter{padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--surface) 70%,transparent)}
 .filter.active{background:color-mix(in srgb,var(--accent) 16%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 20%,transparent)}
-.panel,.youtube-panel,.music-panel,.browser-panel,.account-panel,.save-panel,.social-panel,.chat-panel{box-shadow:0 8px 26px #0002}
+.panel,.music-panel,.browser-panel,.account-panel,.save-panel,.social-panel,.chat-panel{box-shadow:0 8px 26px #0002}
 .footer{margin-top:8px;padding:28px 20px}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:900px){
@@ -296,7 +276,7 @@ body{background:
 .filter:hover{transform:translateY(-1px)}
 .level-card{border-color:color-mix(in srgb,var(--accent) 25%,var(--line));background:linear-gradient(120deg,var(--surface),color-mix(in srgb,var(--accent) 8%,var(--surface)));box-shadow:0 12px 32px #0003}
 .level-track span{box-shadow:0 0 14px var(--arcade-glow)}
-.panel,.youtube-panel,.music-panel,.browser-panel,.account-panel,.save-panel,.social-panel,.chat-panel{border-color:color-mix(in srgb,var(--line) 88%,var(--accent));box-shadow:0 12px 32px #0002}
+.panel,.music-panel,.browser-panel,.account-panel,.save-panel,.social-panel,.chat-panel{border-color:color-mix(in srgb,var(--line) 88%,var(--accent));box-shadow:0 12px 32px #0002}
 button,a,select{-webkit-tap-highlight-color:transparent}
 @media(max-width:900px){.topbar{backdrop-filter:blur(14px)}.top-nav{padding-inline:2px}}
 @media(max-width:650px){.page{width:calc(100% - 24px)}.hero{padding-top:42px}.game-grid,.compact-grid{gap:9px}.game-card{box-shadow:0 6px 18px #0003}.top-nav>a{padding:8px 11px}}
