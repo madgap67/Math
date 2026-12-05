@@ -36,22 +36,27 @@
       <div id="recent-grid" class="game-grid compact-grid"></div><p id="recent-empty" class="section-empty">Games you play will show up here.</p>
     </section>
     <section id="music-player" class="content-section">
-      <div class="section-heading"><div><p class="eyebrow">YOUR SOUNDTRACK</p><h2>Arcade Music</h2></div><span class="section-note">Online music catalog</span></div>
+      <div class="section-heading"><div><p class="eyebrow">LISTEN WHILE YOU PLAY</p><h2>Music</h2></div><span class="section-note">Online catalog</span></div>
       <div class="music-panel">
-        <div class="music-topline"><div class="music-disc" aria-hidden="true">♫</div><div class="music-now"><p class="eyebrow">NOW PLAYING</p><strong id="music-current">Nothing playing</strong><p id="music-status" class="music-status">Loading online music…</p></div></div>
         <div class="music-search-row">
-          <input id="music-search" type="search" maxlength="80" placeholder="Search artists, songs, or genres…" aria-label="Search online music">
+          <input id="music-search" type="search" maxlength="80" placeholder="Search songs, artists, or genres" aria-label="Search online music">
           <button id="music-search-button" class="primary-button" type="button">Search</button>
+        </div>
+        <div class="music-player-card">
+          <div class="music-disc" aria-hidden="true">♫</div>
+          <div class="music-now"><p class="eyebrow">NOW PLAYING</p><strong id="music-current">Nothing playing</strong><p id="music-status" class="music-status">Loading music catalog…</p></div>
         </div>
         <audio id="music-audio" controls preload="none"></audio>
         <div class="music-actions">
           <button id="music-previous" class="small-button" type="button" disabled>Previous</button>
           <button id="music-next" class="small-button" type="button" disabled>Next</button>
+          <span class="music-action-spacer"></span>
           <button id="music-shuffle" class="small-button" type="button" aria-pressed="false">Shuffle</button>
           <button id="music-repeat" class="small-button" type="button" aria-pressed="false">Repeat</button>
         </div>
+        <div class="music-results-heading"><strong>Browse tracks</strong><span>Choose a song to play</span></div>
         <div id="music-playlist" class="music-playlist" aria-label="Online music results"></div>
-        <p class="music-footnote">Streams tracks hosted by Internet Archive. Results are filtered for public-domain or Creative Commons Attribution / Attribution-ShareAlike licenses. Availability and playback depend on the source. Track details and rights belong to their uploaders.</p>
+        <p class="music-footnote">Music is streamed from Internet Archive. Catalog results are filtered for public-domain or qualifying Creative Commons licenses. Availability depends on the source.</p>
       </div>
     </section>
     <section id="library" class="library">
