@@ -386,6 +386,14 @@
       "category": "Racing",
       "icon": "🚙",
       "url": "https://nite.games/embed/monster-tracks"
+    },
+    {
+      "id": "going-balls",
+      "title": "Going Balls",
+      "description": "Roll a ball through twisting tracks, ramps, and tricky obstacles.",
+      "category": "Arcade",
+      "icon": "⚽",
+      "url": "https://nite.games/embed/going-balls"
     }
   ]
 }
