@@ -146,7 +146,7 @@
       params.set("q", query);
       ["identifier", "title", "licenseurl", "downloads"].forEach(field => params.append("fl[]", field));
       params.set("sort[]", "downloads desc");
-      params.set("rows", "500");
+      params.set("rows", "750");
       params.set("page", "1");
       params.set("output", "json");
 
@@ -156,13 +156,13 @@
       const docs = (data.response?.docs || []).filter(item => allowedLicense(item.licenseurl));
       const results = [];
       // Keep requests in small batches so mobile connections are less likely to time out.
-      for (let start = 0; start < Math.min(docs.length, 500); start += 10) {
+      for (let start = 0; start < Math.min(docs.length, 750); start += 10) {
         const batch = await Promise.all(docs.slice(start, start + 10).map(item =>
           fetchItem(item).catch(() => null)
         ));
         results.push(...batch.filter(Boolean));
         if (run !== searchNumber) return;
-        if (results.length >= 120) break;
+        if (results.length >= 180) break;
       }
 
       if (run !== searchNumber) return;
@@ -188,6 +188,12 @@
     }
   }
 
+  document.querySelectorAll(".music-genre").forEach(button => {
+    button.addEventListener("click", () => {
+      searchInput.value = button.dataset.query || "";
+      search();
+    });
+  });
   searchButton.addEventListener("click", search);
   searchInput.addEventListener("keydown", event => {
     if (event.key === "Enter") search();
