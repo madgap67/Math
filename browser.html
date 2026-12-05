@@ -1,42 +1,103 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0d0f14"><title>Browser — Arcade</title><link rel="stylesheet" href="styles.css"></head><body>
-<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">A</span> ARCADE</a><nav class="top-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="youtube.html">YouTube</a><a href="browser.html">Browser</a><a href="achievements.html">Achievements</a><a href="survey.html">Game Survey</a><a href="messages.html">Messages</a><a href="account.html">Account</a></nav><div class="topbar-right"><label class="theme-control">Theme <select id="theme-select" aria-label="Choose theme"><option value="minimal">Minimal</option><option value="midnight">Midnight blue</option><option value="forest">Forest</option><option value="light">Light</option></select></label><span class="topbar-note">YOUR GAME HUB</span></div></header><main class="page">
-<section class="content-section browser-section" style="padding-top:42px"><div class="section-heading"><div><p class="eyebrow">EXPLORE THE WEB</p><h1 style="margin:5px 0 0;font-size:30px">Browser</h1></div><span class="section-note">Browse sites inside your game hub</span></div><div class="browser-panel"><form id="browser-form" class="browser-toolbar"><button id="browser-back" class="small-button" type="button" aria-label="Back" disabled>←</button><button id="browser-forward" class="small-button" type="button" aria-label="Forward" disabled>→</button><button id="browser-reload" class="small-button" type="button" aria-label="Reload">↻</button><input id="browser-address" type="text" inputmode="url" autocomplete="url" placeholder="Search or enter a website address…" aria-label="Search or enter a website address"><button class="primary-button" type="submit">Go</button><button id="browser-open-tab" class="small-button" type="button" disabled>Open tab ↗</button></form><div class="browser-shortcuts"><button class="browser-shortcut" type="button" data-url="https://www.google.com">Google</button><button class="browser-shortcut" type="button" data-url="https://www.wikipedia.org">Wikipedia</button><button class="browser-shortcut" type="button" data-url="https://www.youtube.com">YouTube</button></div><div class="browser-view"><iframe id="browser-frame" title="Built-in web browser" src="about:blank" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; autoplay; encrypted-media; picture-in-picture"></iframe></div><p id="browser-status" class="browser-note" role="status">Enter a website or search above. Some sites block embedded browsing; use Open tab when that happens.</p></div></section>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0f14">
+<title>Browser — Arcade</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">A</span> ARCADE</a>
+  <nav class="top-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a><a href="youtube.html">YouTube</a><a href="browser.html">Browser</a><a href="achievements.html">Achievements</a><a href="survey.html">Game Survey</a><a href="messages.html">Messages</a><a href="account.html">Account</a>
+  </nav>
+  <div class="topbar-right">
+    <label class="theme-control">Theme <select id="theme-select" aria-label="Choose theme"><option value="minimal">Minimal</option><option value="midnight">Midnight blue</option><option value="forest">Forest</option><option value="light">Light</option></select></label>
+    <span class="topbar-note">YOUR GAME HUB</span>
+  </div>
+</header>
+<main class="page">
+<section class="content-section browser-section" style="padding-top:42px">
+  <div class="section-heading"><div><p class="eyebrow">EXPLORE THE WEB</p><h1 style="margin:5px 0 0;font-size:30px">Browser</h1></div><span class="section-note">Search or open any website</span></div>
+  <div class="browser-panel">
+    <form id="browser-form" class="browser-toolbar">
+      <input id="browser-address" type="text" inputmode="url" autocomplete="url" placeholder="Search Google or enter a website…" aria-label="Search or enter a website address" required>
+      <button class="primary-button" type="submit">Open</button>
+    </form>
+    <div class="browser-shortcuts" aria-label="Quick links">
+      <button class="browser-shortcut" type="button" data-url="https://www.google.com">Google</button>
+      <button class="browser-shortcut" type="button" data-url="https://www.wikipedia.org">Wikipedia</button>
+      <button class="browser-shortcut" type="button" data-url="https://www.youtube.com">YouTube</button>
+      <button class="browser-shortcut" type="button" data-url="https://www.bing.com">Bing</button>
+    </div>
+    <div class="browser-view browser-start">
+      <div class="browser-start-content">
+        <div class="browser-start-icon">⌕</div>
+        <h2>Where do you want to go?</h2>
+        <p>Enter a website address or type something to search. It will open in a new tab.</p>
+      </div>
+    </div>
+    <p id="browser-status" class="browser-note" role="status">Ready. Enter a search or website above.</p>
+  </div>
+</section>
+</main>
+<footer class="footer">ARCADE <span>•</span> Built for your game collection</footer>
 <script>
-const frame=document.getElementById("browser-frame");
-const address=document.getElementById("browser-address");
-const back=document.getElementById("browser-back");
-const forward=document.getElementById("browser-forward");
-const openTab=document.getElementById("browser-open-tab");
-const status=document.getElementById("browser-status");
-let historyList=[],index=-1;
-function update(){back.disabled=index<=0;forward.disabled=index<0||index>=historyList.length-1;openTab.disabled=index<0}
-function normalize(raw){
- const value=String(raw||"").trim();
- if(!value)return null;
- if(/^https?:\/\//i.test(value))return new URL(value);
- if(/^(localhost|[\w-]+\.[a-z]{2,})(:\d+)?(\/.*)?$/i.test(value))return new URL("https://"+value);
- return new URL("https://www.google.com/search?q="+encodeURIComponent(value));
+const address = document.getElementById("browser-address");
+const status = document.getElementById("browser-status");
+function destination(raw) {
+  const value = String(raw || "").trim();
+  if (!value) return null;
+  if (/^https?:\/\//i.test(value)) {
+    const url = new URL(value);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+    return url.href;
+  }
+  if (/^[\w-]+\.[a-z]{2,}(:\d+)?(\/.*)?$/i.test(value)) {
+    return "https://" + value;
+  }
+  return "https://www.google.com/search?q=" + encodeURIComponent(value);
 }
-function go(raw,save=true){
- let dest;
- try{dest=normalize(raw)}catch{status.textContent="That address doesn't look valid. Try a website name or a search.";return}
- if(!dest)return;
- if(!["http:","https:"].includes(dest.protocol)){status.textContent="Only regular web addresses are supported.";return}
- const url=dest.href;
- if(save){historyList=historyList.slice(0,index+1);historyList.push(url);index=historyList.length-1}
- address.value=url;
- status.textContent="Trying to load "+dest.hostname+". If it stays blank, that site may block embedded pages—choose Open tab.";
- frame.src=url;
- update();
+function openDestination(raw) {
+  let url;
+  try { url = destination(raw); } catch { url = null; }
+  if (!url) {
+    status.textContent = "That address is not valid. Try a website name or search phrase.";
+    return;
+  }
+  const opened = window.open(url, "_blank", "noopener,noreferrer");
+  status.textContent = opened === null
+    ? "Your browser blocked the new tab. Allow pop-ups for this Arcade website, then try again."
+    : "Opening " + new URL(url).hostname + " in a new tab.";
 }
-document.getElementById("browser-form").addEventListener("submit",event=>{event.preventDefault();go(address.value)});
-back.addEventListener("click",()=>{if(index>0){index--;go(historyList[index],false)}});
-forward.addEventListener("click",()=>{if(index<historyList.length-1){index++;go(historyList[index],false)}});
-document.getElementById("browser-reload").addEventListener("click",()=>{if(index>=0){status.textContent="Reloading…";frame.src=historyList[index]}});
-openTab.addEventListener("click",()=>{if(index>=0)window.open(historyList[index],"_blank","noopener,noreferrer")});
-document.querySelectorAll(".browser-shortcut").forEach(button=>button.addEventListener("click",()=>go(button.dataset.url)));
-frame.addEventListener("load",()=>{if(index>=0)status.textContent="Page request finished. If the area is blank or blocked, use Open tab to visit the site directly."});
-</script></main><footer class="footer">ARCADE <span>•</span> Built for your game collection</footer><script>
-(()=>{const key="arcade-theme-v1",select=document.getElementById("theme-select");let theme="minimal";try{theme=localStorage.getItem(key)||"minimal"}catch{}document.documentElement.dataset.theme=theme;select.value=theme;select.addEventListener("change",()=>{document.documentElement.dataset.theme=select.value;try{localStorage.setItem(key,select.value)}catch{}})})();
-</script></body></html>
+document.getElementById("browser-form").addEventListener("submit", event => {
+  event.preventDefault();
+  openDestination(address.value);
+});
+document.querySelectorAll(".browser-shortcut").forEach(button => {
+  button.addEventListener("click", () => openDestination(button.dataset.url));
+});
+(() => {
+  const key = "arcade-theme-v1";
+  const select = document.getElementById("theme-select");
+  let theme = "minimal";
+  try { theme = localStorage.getItem(key) || "minimal"; } catch {}
+  document.documentElement.dataset.theme = theme;
+  select.value = theme;
+  select.addEventListener("change", () => {
+    document.documentElement.dataset.theme = select.value;
+    try { localStorage.setItem(key, select.value); } catch {}
+  });
+})();
+</script>
+<style>
+.browser-start{display:grid;place-items:center;min-height:340px;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--bg) 70%)}
+.browser-start-content{max-width:420px;padding:30px;text-align:center}
+.browser-start-icon{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 16px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--accent);font-size:38px}
+.browser-start-content h2{margin:0 0 8px;font-size:20px}
+.browser-start-content p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+</style>
+</body>
+</html>
