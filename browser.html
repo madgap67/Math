@@ -35,9 +35,9 @@
       <button class="browser-shortcut" type="button" data-url="https://www.youtube.com">YouTube</button>
       <button class="browser-shortcut" type="button" data-url="https://www.bing.com">Bing</button>
     </div>
-    <div class="browser-view" style="height:min(72vh,760px);min-height:420px;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:12px">
-      <iframe id="browser-frame" title="Arcade web browser" src="about:blank" sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-presentation" referrerpolicy="no-referrer" style="display:block;width:100%;height:100%;border:0;background:white"></iframe>
-      <div id="browser-welcome" class="browser-start" style="height:100%">
+    <div class="browser-view" style="position:relative;height:min(72vh,760px);min-height:420px;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:12px">
+      <iframe id="browser-frame" hidden title="Arcade web browser" src="about:blank" sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-presentation" referrerpolicy="no-referrer" style="display:block;width:100%;height:100%;border:0;background:white"></iframe>
+      <div id="browser-welcome" class="browser-start" style="position:absolute;inset:0">
         <div class="browser-start-content">
           <div class="browser-start-icon">⌕</div>
           <h2>Where do you want to go?</h2>
