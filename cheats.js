@@ -18,16 +18,3 @@ const tips=[
 const grid=document.querySelector("#cheat-grid"),search=document.querySelector("#cheat-search"),count=document.querySelector("#cheat-count"),empty=document.querySelector("#cheat-empty");let active="All";
 function render(){const q=search.value.trim().toLowerCase();const list=tips.filter(t=>(active==="All"||t.type===active)&&[t.game,t.title,t.body,t.type].some(v=>v.toLowerCase().includes(q)));grid.replaceChildren();list.forEach(t=>{const card=document.createElement("article");card.className="cheat-card";const top=document.createElement("div");top.className="cheat-card-top";const icon=document.createElement("span");icon.className="cheat-icon";icon.textContent=t.icon;const game=document.createElement("span");game.className="cheat-game";game.textContent=t.game;const type=document.createElement("span");type.className="cheat-type";type.textContent=t.type;top.append(icon,game,type);const title=document.createElement("h3");title.textContent=t.title;const body=document.createElement("p");body.textContent=t.body;const tag=document.createElement("small");tag.textContent=t.tag;card.append(top,title,body,tag);grid.append(card)});count.textContent=list.length+" "+(list.length===1?"tip":"tips");empty.hidden=list.length!==0}
 search.addEventListener("input",render);document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{active=button.dataset.filter;document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b===button));render()}));render();
-const creditAmount=document.querySelector("#credit-amount");
-const creditGenerate=document.querySelector("#credit-generate");
-const creditResult=document.querySelector("#credit-result");
-if(creditGenerate&&creditAmount&&creditResult){
- creditGenerate.addEventListener("click",()=>{
-  const amount=Number(creditAmount.value);
-  if(!Number.isSafeInteger(amount)||amount<1||amount>999999){
-   creditResult.textContent="Enter a whole number from 1 to 999,999.";
-   return;
-  }
-  creditResult.textContent="Requested amount: "+amount.toLocaleString()+" coaching credits. No redeemable code can be generated because Retro Bowl has no custom credit-code system. Your in-game balance is unchanged.";
- });
-}
