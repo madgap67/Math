@@ -82,14 +82,14 @@ async function saveGameData(gameId, saveData) {
       databaseId: DATABASE_ID,
       tableId: TABLE_ID,
       rowId: matches.rows[0].$id,
-      data: { userId: currentUser.$id, gameId, saveData: serialized }
+      data: { userId: currentUser.$id, gameId, savedata: serialized }
     });
   }
   return tablesDB.createRow({
     databaseId: DATABASE_ID,
     tableId: TABLE_ID,
     rowId: ID.unique(),
-    data: { userId: currentUser.$id, gameId, saveData: serialized },
+    data: { userId: currentUser.$id, gameId, savedata: serialized },
     permissions: [
       Permission.read(Role.user(currentUser.$id)),
       Permission.update(Role.user(currentUser.$id)),
@@ -109,7 +109,7 @@ async function loadGameData(gameId) {
     limit: 1
   });
   if (!matches.rows.length) return null;
-  return JSON.parse(matches.rows[0].saveData);
+  return JSON.parse(matches.rows[0].savedata);
 }
 window.ArcadeSaves = { saveGameData, loadGameData };
 
