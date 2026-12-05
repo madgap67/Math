@@ -4,6 +4,51 @@
 <section class="content-section youtube-section" style="padding-top:42px"><div class="section-heading"><div><p class="eyebrow">WATCH SOMETHING</p><h1 style="margin:5px 0 0;font-size:30px">YouTube</h1></div><span class="section-note">Search and watch without leaving</span></div>
 <div class="youtube-panel"><form id="youtube-search-form" class="youtube-search-form"><label for="youtube-search">Search YouTube videos</label><div class="youtube-search-row"><input id="youtube-search" type="search" placeholder="What do you want to watch?" autocomplete="off" required><button class="primary-button" type="submit">Search</button></div></form><p id="youtube-status" class="youtube-status" aria-live="polite">Search for a video to see results here. Choose one to play it below.</p><div id="youtube-results" class="youtube-results" aria-live="polite"></div>
 <form id="youtube-play-form" class="youtube-play-form"><label for="youtube-url">Or paste a YouTube link</label><div class="youtube-search-row"><input id="youtube-url" type="url" placeholder="https://www.youtube.com/watch?v=…"><button class="primary-button" type="submit">Play link</button></div></form><div id="youtube-player-wrap" class="youtube-player-wrap" hidden><div class="youtube-player-heading"><strong id="youtube-video-title">YouTube video</strong><button id="youtube-close" class="small-button" type="button">Close ✕</button></div><div class="youtube-frame"><iframe id="youtube-frame" title="YouTube video player" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div></div></div></section>
+<section class="content-section" style="padding-top:8px">
+  <div class="section-heading"><div><p class="eyebrow">VERTICAL VIDEO FEED</p><h2 style="margin:5px 0 0;font-size:26px">YouTube Shorts</h2></div><span class="section-note">Swipe or scroll to the next Short</span></div>
+  <div class="youtube-panel">
+    <form id="shorts-search-form" class="youtube-search-form">
+      <label for="shorts-search">Find Shorts by topic</label>
+      <div class="youtube-search-row"><input id="shorts-search" type="search" placeholder="Try gaming, basketball, funny clips…" autocomplete="off" required><button class="primary-button" type="submit">Find Shorts</button></div>
+    </form>
+    <p id="shorts-status" class="youtube-status" aria-live="polite">Search for a topic to load a vertical Shorts-style feed.</p>
+    <div id="shorts-feed" aria-label="YouTube Shorts feed" style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 18px;align-items:flex-start"></div>
+  </div>
+</section>
+<style>
+#shorts-feed .short-card{flex:0 0 min(78vw,300px);scroll-snap-align:center;display:flex;flex-direction:column;gap:8px}
+#shorts-feed .short-frame{width:100%;aspect-ratio:9/16;background:#050608;border:1px solid rgba(255,255,255,.14);border-radius:18px;overflow:hidden}
+#shorts-feed iframe{width:100%;height:100%;border:0}
+#shorts-feed .short-title{font-weight:700;line-height:1.35}
+#shorts-feed .short-channel{font-size:12px;opacity:.7}
+#shorts-feed .short-open{align-self:flex-start}
+@media(min-width:800px){#shorts-feed .short-card{flex-basis:260px}}
+</style>
+<script>
+(()=>{
+ const instances=["https://inv.nadeko.net","https://invidious.nerdvpn.de","https://yt.chocolatemoo53.com","https://invidious.tiekoetter.com"];
+ const form=document.getElementById("shorts-search-form"),input=document.getElementById("shorts-search"),feed=document.getElementById("shorts-feed"),status=document.getElementById("shorts-status");
+ form.addEventListener("submit",async e=>{
+  e.preventDefault();const q=input.value.trim();if(!q)return;
+  feed.replaceChildren();status.textContent="Finding videos…";
+  let videos=null;
+  for(const base of instances){try{const response=await fetch(base+"/api/v1/search?"+new URLSearchParams({q:q+" #shorts",type:"video"}));if(!response.ok)continue;const data=await response.json();if(Array.isArray(data)){videos=data.filter(v=>v&&v.type==="video"&&v.videoId&&v.title).slice(0,20);break}}catch(err){console.warn(err)}}
+  if(!videos){status.textContent="Shorts search is temporarily unavailable. Try again in a little while.";return}
+  videos.forEach((video,index)=>{
+   const card=document.createElement("article");card.className="short-card";
+   const frame=document.createElement("div");frame.className="short-frame";
+   const iframe=document.createElement("iframe");iframe.title=video.title;iframe.loading=index<2?"eager":"lazy";iframe.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(video.videoId);iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";iframe.allowFullscreen=true;
+   frame.append(iframe);
+   const title=document.createElement("div");title.className="short-title";title.textContent=video.title;
+   const channel=document.createElement("div");channel.className="short-channel";channel.textContent=video.author||"YouTube";
+   const open=document.createElement("a");open.className="small-button short-open";open.href="https://www.youtube.com/shorts/"+encodeURIComponent(video.videoId);open.target="_blank";open.rel="noopener noreferrer";open.textContent="Open on YouTube";
+   card.append(frame,title,channel,open);feed.append(card);
+  });
+  status.textContent=videos.length?videos.length+" videos found. Scroll sideways to browse the Shorts feed.":"No results found. Try another topic.";
+ });
+})();
+</script>
+<section class="content-section" style="padding-top:8px">
 <script>
 function youtubeVideoId(raw){try{const url=new URL(raw),host=url.hostname.replace(/^www\./,"").toLowerCase();if(host==="youtu.be")return url.pathname.split("/").filter(Boolean)[0]||null;if(!["youtube.com","m.youtube.com","music.youtube.com","youtube-nocookie.com"].includes(host))return null;if(url.pathname==="/watch")return url.searchParams.get("v");const p=url.pathname.split("/").filter(Boolean);return ["embed","shorts","live"].includes(p[0])?p[1]||null:null}catch{return null}}
 function showYoutubeVideo(id,title){document.getElementById("youtube-video-title").textContent=title||"YouTube video";document.getElementById("youtube-frame").src="https://www.youtube-nocookie.com/embed/"+id;document.getElementById("youtube-player-wrap").hidden=false}
