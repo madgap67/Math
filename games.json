@@ -362,6 +362,14 @@
       "category": "Simulation",
       "icon": "🐵",
       "url": "https://nite.games/embed/monkey-mart"
+    },
+    {
+      "id": "cut-the-rope",
+      "title": "Cut the Rope",
+      "description": "Cut the ropes, collect stars, and help Om Nom get his candy.",
+      "category": "Puzzle",
+      "icon": "🍬",
+      "url": "https://nite.games/embed/cut-the-rope"
     }
   ]
 }
