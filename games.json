@@ -418,6 +418,14 @@
       "category": "Casual",
       "icon": "🔪",
       "url": "https://nite.games/embed/perfect-slices"
+    },
+    {
+      "id": "golfinity",
+      "title": "Golfinity",
+      "description": "Play a fun mini-golf challenge and aim for the hole across tricky courses.",
+      "category": "Sports",
+      "icon": "⛳",
+      "url": "https://nite.games/embed/golfinity"
     }
   ]
 }
