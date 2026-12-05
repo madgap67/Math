@@ -79,4 +79,27 @@ $("#youtube-search-form").addEventListener("submit",async event=>{
 $("#youtube-play-form").addEventListener("submit",event=>{event.preventDefault();const raw=$("#youtube-url").value.trim(),id=youtubeVideoId(raw),status=$("#youtube-status");if(!id||! /^[a-zA-Z0-9_-]{11}$/.test(id)){status.textContent="Please paste a valid YouTube video, Shorts, or youtu.be link.";return}showYoutubeVideo(id,"YouTube video");status.textContent="If the video owner has disabled embedding, it may not play here."});
 $("#youtube-close").addEventListener("click",()=>{$("#youtube-frame").src="about:blank";$("#youtube-player-wrap").hidden=true});
 
+
+const browserFrame=$("#browser-frame"),browserAddress=$("#browser-address"),browserBack=$("#browser-back"),browserForward=$("#browser-forward");
+let browserHistory=[],browserIndex=-1;
+function updateBrowserButtons(){browserBack.disabled=browserIndex<=0;browserForward.disabled=browserIndex<0||browserIndex>=browserHistory.length-1}
+function navigateBrowser(raw,addHistory=true){
+  const value=String(raw||"").trim();if(!value)return;
+  let destination;
+  try{
+    if(/^https?:\/\//i.test(value))destination=new URL(value);
+    else if(/^(localhost|[\w-]+\.[a-z]{2,})(:\d+)?(\/.*)?$/i.test(value))destination=new URL("https://"+value);
+    else destination=new URL("https://www.google.com/search?q="+encodeURIComponent(value));
+  }catch{destination=new URL("https://www.google.com/search?q="+encodeURIComponent(value))}
+  if(!["http:","https:"].includes(destination.protocol))return;
+  const url=destination.href;
+  if(addHistory){browserHistory=browserHistory.slice(0,browserIndex+1);browserHistory.push(url);browserIndex=browserHistory.length-1}
+  browserAddress.value=url;browserFrame.src=url;updateBrowserButtons();
+}
+$("#browser-form").addEventListener("submit",event=>{event.preventDefault();navigateBrowser(browserAddress.value)});
+browserBack.addEventListener("click",()=>{if(browserIndex>0){browserIndex--;navigateBrowser(browserHistory[browserIndex],false)}});
+browserForward.addEventListener("click",()=>{if(browserIndex<browserHistory.length-1){browserIndex++;navigateBrowser(browserHistory[browserIndex],false)}});
+$("#browser-reload").addEventListener("click",()=>{try{browserFrame.contentWindow.location.reload()}catch{browserFrame.src=browserHistory[browserIndex]||"about:blank"}});
+document.querySelectorAll(".browser-shortcut").forEach(button=>button.addEventListener("click",()=>navigateBrowser(button.dataset.url)));
+
 applyTheme((()=>{try{return localStorage.getItem(STORE.theme)||"minimal"}catch{return"minimal"}})());loadGames();
