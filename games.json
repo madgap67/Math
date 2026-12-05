@@ -60,6 +60,14 @@
       "category": "Sports",
       "icon": "🏀",
       "url": "https://files.twoplayergames.org/files/games/other/Basket_Random/index.html"
+    },
+    {
+      "id": "soccer-random",
+      "title": "Soccer Random",
+      "description": "A chaotic two-player soccer game with funny physics and quick matches.",
+      "category": "Sports",
+      "icon": "⚽",
+      "url": "https://files.twoplayergames.org/files/games/other/Soccer_Random/index.html"
     }
   ]
 }
