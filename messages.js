@@ -211,6 +211,7 @@ async function renderMessages() {
   try{
     const rows=await list(CONFIG.tables.messages,[Query.equal("conversationId",activeChat.conversation.$id),Query.orderAsc("$createdAt")],100);
     for(const row of rows){
+      if(row.message && row.message.startsWith("[[SOCIAL_CALL]]")) continue;
       const item=document.createElement("div");item.className="chat-message"+(row.senderId===me.$id?" mine":"");
       const sender=await profileFor(row.senderId);
       const who=document.createElement("small");who.textContent=row.senderId===me.$id?"You":safeName(sender);
