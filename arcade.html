@@ -9,23 +9,7 @@
   <style>
     .arcade-head{padding:38px 0 18px}
     .arcade-head h1{font-size:clamp(34px,5vw,48px);margin:8px 0}
-    .arcade-tools{display:flex;gap:12px;align-items:center;margin:18px 0 8px}
-    .arcade-tools input{flex:1;min-width:0;padding:13px 15px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--text);font:inherit}
-    .game-count{color:var(--muted);font-size:12px;margin:10px 0 16px}
-    .game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px;padding:8px 0 48px}
-    .game-card{display:flex;flex-direction:column;overflow:hidden;min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);text-decoration:none;cursor:pointer;text-align:left;padding:0;transition:border-color .15s,transform .15s}
-    .game-card:hover{border-color:var(--accent);transform:translateY(-2px)}
-    .game-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--surface-hover)}
-    .game-card h2{font-size:14px;line-height:1.35;margin:0;padding:11px 12px 13px}
-    .local-game{border-color:var(--accent)}
-    .game-modal{position:fixed;inset:0;z-index:9999;display:none;background:rgba(0,0,0,.92);padding:12px}
-    .game-modal.open{display:flex;flex-direction:column}
-    .game-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 2px 12px;color:#fff}
-    .game-modal-head strong{font-size:15px}
-    .game-modal-head button{border:1px solid #555;background:#222;color:#fff;border-radius:9px;padding:10px 14px;font:inherit;cursor:pointer}
-    .game-modal iframe{width:100%;height:100%;min-height:0;border:0;border-radius:10px;background:#000}
-    .load-error{padding:20px;border:1px solid var(--line);border-radius:12px;color:var(--muted)}
-    @media(max-width:520px){.arcade-tools{flex-direction:column;align-items:stretch}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+    .empty-games{margin:24px 0 48px;padding:34px 20px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted)}
   </style>
 </head>
 <body>
@@ -39,129 +23,13 @@
   <section class="arcade-head">
     <p class="eyebrow">TAKE A BREAK</p>
     <h1>Arcade</h1>
-    <p class="muted">Find a game, search the catalog, and jump straight into playing.</p>
-    <div class="arcade-tools"><input id="gameSearch" type="search" placeholder="Search all games..." aria-label="Search games"></div>
-    <p class="game-count" id="gameCount" aria-live="polite">Loading games…</p>
+    <p class="muted">Your game hub.</p>
   </section>
-  <section class="game-grid" id="gameGrid" aria-label="Games">
-    <button class="game-card local-game" type="button" data-title="Geometry Dash" data-url="games/geometry-dash.html"><h2>Geometry Dash</h2></button>
-    <button class="game-card local-game" type="button" data-title="Dadish" data-url="games/dadish.html"><h2>Dadish</h2></button>
+  <section class="empty-games" aria-live="polite">
+    <h2>No games available</h2>
+    <p>All games have been removed.</p>
   </section>
-  <div id="loadError" class="load-error" hidden>Couldn't load the online game list right now. The two games saved on this site are still available above. Try refreshing later.</div>
 </main>
-<div class="game-modal" id="gameModal" role="dialog" aria-modal="true" aria-label="Game player">
-  <div class="game-modal-head"><strong id="playingTitle">Game</strong><button type="button" id="closeGame">Close game ✕</button></div>
-  <iframe id="gamePlayer" title="Game player" allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write" allowfullscreen></iframe>
-</div>
 <footer class="footer">GAME HUB <span>•</span> Play something fun</footer>
-<script>
-(() => {
-  const CATALOG_URLS = [
-    "https://cdn.jsdelivr.net/gh/gn-math/assets@main/zones.json",
-    "https://cdn.jsdelivr.net/gh/freebuisness/assets@latest/zones.json"
-  ];
-  const HTML_BASES = [
-    "https://raw.githack.com/gn-math/html/main/",
-    "https://raw.githack.com/freebuisness/html/main/"
-  ];
-  const COVER_BASES = [
-    "https://cdn.jsdelivr.net/gh/gn-math/covers@main/",
-    "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/"
-  ];
-  const grid = document.getElementById("gameGrid");
-  const search = document.getElementById("gameSearch");
-  const count = document.getElementById("gameCount");
-  const error = document.getElementById("loadError");
-  const modal = document.getElementById("gameModal");
-  const player = document.getElementById("gamePlayer");
-  const playingTitle = document.getElementById("playingTitle");
-  let allGames = [];
-  let activeBase = 0;
-
-  function openGame(title, url) {
-    playingTitle.textContent = title;
-    player.src = url;
-    modal.classList.add("open");
-    document.body.style.overflow = "hidden";
-    document.getElementById("closeGame").focus();
-  }
-  function closeGame() {
-    modal.classList.remove("open");
-    player.src = "about:blank";
-    document.body.style.overflow = "";
-  }
-  document.getElementById("closeGame").addEventListener("click", closeGame);
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("open")) closeGame(); });
-
-  function addCard(game, isLocal) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "game-card" + (isLocal ? " local-game" : "");
-    button.dataset.title = game.name.toLowerCase();
-    const img = document.createElement("img");
-    img.loading = "lazy";
-    img.alt = "";
-    img.src = game.cover || "";
-    img.onerror = () => { img.remove(); };
-    const heading = document.createElement("h2");
-    heading.textContent = game.name;
-    button.append(img, heading);
-    button.addEventListener("click", () => openGame(game.name, game.url));
-    return button;
-  }
-
-  function render() {
-    const term = search.value.trim().toLowerCase();
-    grid.replaceChildren();
-    const local = [
-      {name:"Geometry Dash",url:"games/geometry-dash.html"},
-      {name:"Dadish",url:"games/dadish.html"}
-    ].filter(g => g.name.toLowerCase().includes(term));
-    const filtered = allGames.filter(g => g.name.toLowerCase().includes(term));
-    local.forEach(g => grid.append(addCard(g, true)));
-    filtered.forEach(g => grid.append(addCard(g, false)));
-    count.textContent = term
-      ? (local.length + filtered.length).toLocaleString() + " games found"
-      : (local.length + filtered.length).toLocaleString() + " games available";
-  }
-  search.addEventListener("input", render);
-
-  async function loadCatalog() {
-    let data = null;
-    for (let i = 0; i < CATALOG_URLS.length; i++) {
-      try {
-        const response = await fetch(CATALOG_URLS[i], {cache:"no-cache"});
-        if (!response.ok) continue;
-        const parsed = await response.json();
-        if (Array.isArray(parsed) && parsed.length) {
-          data = parsed;
-          activeBase = i;
-          break;
-        }
-      } catch (_) {}
-    }
-    if (!data) throw new Error("Catalog unavailable");
-    allGames = data
-      .filter(g => Number(g.id) >= 0 && typeof g.name === "string" && typeof g.url === "string")
-      .filter(g => !/\b(casino|poker|roulette|blackjack|slot machine|sports betting|betting|gun|rifle|pistol|sniper|knife|weapons?|shooter|shooting)\b/i.test(g.name))
-      .filter(g => !/^(dadish|geometry dash)$/i.test(g.name))
-      .map(g => ({
-        name: g.name,
-        url: g.url.replaceAll("{HTML_URL}", HTML_BASES[activeBase]),
-        cover: (g.cover || "").replaceAll("{COVER_URL}", COVER_BASES[activeBase])
-      }))
-      .filter(g => /^https:\/\/(raw\.githack\.com|cdn\.jsdelivr\.net)\//.test(g.url));
-    render();
-  }
-
-  loadCatalog().catch(() => {
-    error.hidden = false;
-    count.textContent = "Saved games available; online catalog could not be loaded.";
-  });
-  grid.querySelectorAll("button[data-url]").forEach(button => {
-    button.addEventListener("click", () => openGame(button.dataset.title, button.dataset.url));
-  });
-})();
-</script>
 </body>
 </html>
