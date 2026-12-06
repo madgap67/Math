@@ -57,7 +57,7 @@
 <footer class="footer">GAME HUB <span>•</span> Play something fun</footer>
 <script>
 (() => {
-  const CATALOG_URL = "games.json";
+  const CATALOG_URL = "./games.json";
   const HTML_BASE = "https://cdn.jsdelivr.net/gh/gn-math/html@main/";
   const COVER_BASE = "https://cdn.jsdelivr.net/gh/gn-math/covers@main/";
   const BLOCKED_TITLE = /\b(casino|poker|roulette|blackjack|slots?|slot machine|sports betting|betting|wager|gambling|gun|guns|rifle|pistol|sniper|knife|knives|sword|bowmasters|weapon|weapons|shooter|shooting|firearm|ammo|bomb|explosive|grenade|1v1\.lol|counter[\s-]?strike|fortnite|call of duty|battlefield|valorant|drug|cocaine|meth|marijuana|cannabis|weed|alcohol|beer|wine|vodka|adult|porn|sex)\b/i;
@@ -75,7 +75,6 @@
     player.src = url;
     modal.classList.add("open");
     document.body.style.overflow = "hidden";
-    document.getElementById("closeGame").focus();
   }
   function closeGame() {
     modal.classList.remove("open");
@@ -83,8 +82,8 @@
     document.body.style.overflow = "";
   }
   document.getElementById("closeGame").addEventListener("click", closeGame);
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && modal.classList.contains("open")) closeGame();
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && modal.classList.contains("open")) closeGame();
   });
 
   function addCard(game) {
@@ -113,37 +112,40 @@
       ? shown.length.toLocaleString() + " games found"
       : shown.length.toLocaleString() + " games available";
   }
+
   search.addEventListener("input", render);
 
-  async function loadCatalog() {
-    let data = null;
-    let lastError = null;
-    for (const catalogUrl of CATALOG_URLS) {
-      try {
-        const response = await fetch(catalogUrl + "?t=" + Date.now(), {cache:"no-store"});
-        if (!response.ok) th  async function loadCatalog() {
-    const response = await fetch(CATALOG_URL + "?v=1", {cache:"no-cache"});
-    if (!response.ok) throw new Error("Local game list returned HTTP " + response.status);
+  async function loadGames() {
+    const response = await fetch(CATALOG_URL + "?v=4", {cache: "no-store"});
+    if (!response.ok) throw new Error("games.json returned HTTP " + response.status);
     const data = await response.json();
-    if (!Array.isArray(data) || !data.length) throw new Error("Local game list is empty");
+    if (!Array.isArray(data)) throw new Error("games.json is not a game list");
     allGames = data
-      .filter(game => Number(game.id) >= 0 && typeof game.name === "string" &&
-        typeof game.url === "string" && game.url.includes("{HTML_URL}") &&
+      .filter(game => Number(game.id) >= 0 &&
+        typeof game.name === "string" &&
+        typeof game.url === "string" &&
+        game.url.startsWith("{HTML_URL}/") &&
         !BLOCKED_TITLE.test(game.name))
       .map(game => ({
         name: game.name,
-        url: game.url.replace("{HTML_URL}", HTML_BASE.replace(/\/$/, "")),
+        url: game.url.replace("{HTML_URL}/", HTML_BASE),
         cover: typeof game.cover === "string"
-          ? game.cover.replace("{COVER_URL}", COVER_BASE.replace(/\/$/, ""))
+          ? game.cover.replace("{COVER_URL}/", COVER_BASE)
           : ""
       }));
+    if (!allGames.length) throw new Error("No games passed the title and URL checks");
+    error.hidden = true;
     render();
-    if (!allGames.length) throw new Error("No playable games found in the local list");
   }
 
-  loadCatalog().catch(err => {
+  loadGames().catch(err => {
+    grid.replaceChildren();
+    count.textContent = "Games couldn't be loaded";
     error.hidden = false;
-    error.textContent = "The game list could not be read. Please refresh the page. " +
-      (err && err.message ? "(" + err.message + ")" : "");
-    count.textContent = "0 games loaded";
+    error.textContent = "Couldn't read the local games.json file: " +
+      (err && err.message ? err.message : "unknown error");
   });
+})();
+</script>
+</body>
+</html>
