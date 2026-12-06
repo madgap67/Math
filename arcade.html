@@ -61,7 +61,7 @@
     "https://cdn.jsdelivr.net/gh/freebuisness/assets@latest/zones.json"
   ];
   const HTML_BASES = [
-    "https://cdn.jsdelivr.net/gh/gn-math/html@main/",
+    "https://raw.githack.com/gn-math/html/main/",
     "https://cdn.jsdelivr.net/gh/freebuisness/html@main/"
   ];
   const COVER_BASES = [
@@ -149,7 +149,7 @@
         url: g.url.replaceAll("{HTML_URL}", HTML_BASES[activeBase]),
         cover: (g.cover || "").replaceAll("{COVER_URL}", COVER_BASES[activeBase])
       }))
-      .filter(g => g.url.startsWith("https://cdn.jsdelivr.net/"));
+      .filter(g => g.url.startsWith("https://raw.githack.com/"));
     render();
   }
 
