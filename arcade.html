@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f14">
+  <title>Arcade — Social</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .arcade-head{padding:42px 0 20px}
+    .arcade-head h1{font-size:clamp(34px,5vw,48px);margin:8px 0}
+    .game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:12px 0 48px}
+    .game-card{display:block;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);text-decoration:none}
+    .game-card:hover{border-color:var(--accent)}
+    .game-card h2{margin:0 0 7px;font-size:20px}
+    .game-card p{margin:0;color:var(--muted);font-size:13px}
+    @media(max-width:650px){.game-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">A</span> SOCIAL</a>
+  <nav class="top-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a><a href="arcade.html" aria-current="page">Arcade</a><a href="youtube.html">YouTube</a><a href="messages.html">Messages</a><a href="video-chat.html">Video Chat</a><a href="account.html">Account</a>
+  </nav>
+</header>
+<main class="page">
+  <section class="arcade-head"><p class="eyebrow">TAKE A BREAK</p><h1>Arcade</h1><p class="muted">Choose a game to play.</p></section>
+  <section class="game-grid" aria-label="Games">
+    <a class="game-card" href="games/geometry-dash.html"><h2>Geometry Dash</h2><p>Jump, dodge obstacles, and reach the finish.</p></a>
+    <a class="game-card" href="games/dadish.html"><h2>Dadish</h2><p>Play as a radish dad on a platforming adventure.</p></a>
+  </section>
+</main>
+<footer class="footer">ARCADE <span>•</span> Have fun</footer>
+</body>
+</html>
