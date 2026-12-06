@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d0f14">
-  <title>Arcade — Social</title>
+  <title>Arcade — Game Hub</title>
   <link rel="stylesheet" href="styles.css">
   <style>
     .arcade-head{padding:38px 0 18px}
@@ -30,16 +30,16 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html"><span class="brand-mark">A</span> SOCIAL</a>
+  <a class="brand" href="index.html"><span class="brand-mark">A</span> ARCADE</a>
   <nav class="top-nav" aria-label="Main navigation">
-    <a href="index.html">Home</a><a href="arcade.html" aria-current="page">Arcade</a><a href="youtube.html">YouTube</a><a href="messages.html">Messages</a><a href="video-chat.html">Video Chat</a><a href="account.html">Account</a>
+    <a href="index.html">Home</a><a href="arcade.html" aria-current="page">Arcade</a>
   </nav>
 </header>
 <main class="page">
   <section class="arcade-head">
     <p class="eyebrow">TAKE A BREAK</p>
     <h1>Arcade</h1>
-    <p class="muted">Browse the GN-Math game catalog and the games saved here.</p>
+    <p class="muted">Find a game, search the catalog, and jump straight into playing.</p>
     <div class="arcade-tools"><input id="gameSearch" type="search" placeholder="Search all games..." aria-label="Search games"></div>
     <p class="game-count" id="gameCount" aria-live="polite">Loading games…</p>
   </section>
@@ -53,7 +53,7 @@
   <div class="game-modal-head"><strong id="playingTitle">Game</strong><button type="button" id="closeGame">Close game ✕</button></div>
   <iframe id="gamePlayer" title="Game player" allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write" allowfullscreen></iframe>
 </div>
-<footer class="footer">ARCADE <span>•</span> Have fun</footer>
+<footer class="footer">GAME HUB <span>•</span> Play something fun</footer>
 <script>
 (() => {
   const CATALOG_URLS = [
@@ -143,7 +143,8 @@
     if (!data) throw new Error("Catalog unavailable");
     allGames = data
       .filter(g => Number(g.id) >= 0 && typeof g.name === "string" && typeof g.url === "string")
-      .filter(g => !/\b(casino|poker|roulette|blackjack|slot machine|sports betting|betting|gun|rifle|pistol|sniper|knife|weapons?|shooter|shooting)\b/i.test(g.name))\n      .filter(g => !/^(dadish|geometry dash)$/i.test(g.name))
+      .filter(g => !/\b(casino|poker|roulette|blackjack|slot machine|sports betting|betting|gun|rifle|pistol|sniper|knife|weapons?|shooter|shooting)\b/i.test(g.name))
+      .filter(g => !/^(dadish|geometry dash)$/i.test(g.name))
       .map(g => ({
         name: g.name,
         url: g.url.replaceAll("{HTML_URL}", HTML_BASES[activeBase]),
