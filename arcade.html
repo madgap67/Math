@@ -143,7 +143,7 @@
     if (!data) throw new Error("Catalog unavailable");
     allGames = data
       .filter(g => Number(g.id) >= 0 && typeof g.name === "string" && typeof g.url === "string")
-      .filter(g => !/\b(casino|poker|roulette|blackjack|slot machine|sports betting|betting)\b/i.test(g.name))
+      .filter(g => !/\b(casino|poker|roulette|blackjack|slot machine|sports betting|betting|gun|rifle|pistol|sniper|knife|weapons?|shooter|shooting)\b/i.test(g.name))
       .map(g => ({
         name: g.name,
         url: g.url.replaceAll("{HTML_URL}", HTML_BASES[activeBase]),
