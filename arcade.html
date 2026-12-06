@@ -57,7 +57,12 @@
 <footer class="footer">GAME HUB <span>•</span> Play something fun</footer>
 <script>
 (() => {
-  const CATALOG_URL = "https://cdn.jsdelivr.net/gh/gn-math/assets@main/zones.json";
+  const CATALOG_URLS = [
+    "https://cdn.jsdelivr.net/gh/gn-math/assets@main/zones.json",
+    "https://cdn.jsdelivr.net/gh/gn-math/assets@latest/zones.json",
+    "https://cdn.jsdelivr.net/gh/gn-math/assets@master/zones.json",
+    "https://cdn.jsdelivr.net/gh/gn-math/assets/zones.json"
+  ];
   const HTML_BASE = "https://cdn.jsdelivr.net/gh/gn-math/html@main/";
   const COVER_BASE = "https://cdn.jsdelivr.net/gh/gn-math/covers@main/";
   const BLOCKED_TITLE = /\b(casino|poker|roulette|blackjack|slots?|slot machine|sports betting|betting|wager|gambling|gun|guns|rifle|pistol|sniper|knife|knives|sword|bowmasters|weapon|weapons|shooter|shooting|firearm|ammo|bomb|explosive|grenade|1v1\.lol|counter[\s-]?strike|fortnite|call of duty|battlefield|valorant|drug|cocaine|meth|marijuana|cannabis|weed|alcohol|beer|wine|vodka|adult|porn|sex)\b/i;
@@ -116,26 +121,39 @@
   search.addEventListener("input", render);
 
   async function loadCatalog() {
-    const response = await fetch(CATALOG_URL, {cache:"no-cache"});
-    if (!response.ok) throw new Error("Catalog request failed");
-    const data = await response.json();
+    let data = null;
+    let lastError = null;
+    for (const catalogUrl of CATALOG_URLS) {
+      try {
+        const response = await fetch(catalogUrl + "?t=" + Date.now(), {cache:"no-store"});
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const candidate = await response.json();
+        if (!Array.isArray(candidate) || !candidate.length) throw new Error("Invalid catalog");
+        data = candidate;
+        break;
+      } catch (err) { lastError = err; }
+    }
+    if (!data) throw (lastError || new Error("No catalog source worked"));
     allGames = data
       .filter(game => Number(game.id) >= 0 && typeof game.name === "string" &&
-        typeof game.url === "string" && game.url.startsWith("{HTML_URL}/"))
+        typeof game.url === "string" && game.url.includes("{HTML_URL}"))
       .filter(game => !BLOCKED_TITLE.test(game.name))
       .map(game => ({
         name: game.name,
-        url: game.url.replace("{HTML_URL}/", HTML_BASE),
+        url: game.url.replace("{HTML_URL}", HTML_BASE.replace(/\/$/, "")),
         cover: typeof game.cover === "string"
-          ? game.cover.replace("{COVER_URL}/", COVER_BASE)
+          ? game.cover.replace("{COVER_URL}", COVER_BASE.replace(/\/$/, ""))
           : ""
       }));
     render();
+    if (!allGames.length) throw new Error("No playable games matched the catalog");
   }
 
-  loadCatalog().catch(() => {
+  loadCatalog().catch(err => {
     error.hidden = false;
-    count.textContent = "The online game catalog couldn't be loaded.";
+    error.textContent = "Could not load the games. The catalog service may be temporarily unavailable. " +
+      (err && err.message ? "(" + err.message + ")" : "");
+    count.textContent = "0 games loaded";
   });
 })();
 </script>
