@@ -7,29 +7,137 @@
   <title>Arcade — Game Hub</title>
   <link rel="stylesheet" href="styles.css">
   <style>
-    .arcade-head{padding:38px 0 18px}
+    .arcade-head{padding:34px 0 14px}
     .arcade-head h1{font-size:clamp(34px,5vw,48px);margin:8px 0}
-    .empty-games{margin:24px 0 48px;padding:34px 20px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted)}
+    .arcade-tools{display:flex;gap:12px;align-items:center;margin:18px 0 8px}
+    .arcade-tools input{flex:1;min-width:0;padding:13px 15px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--text);font:inherit}
+    .game-count{color:var(--muted);font-size:12px;margin:10px 0 16px}
+    .game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px;padding:8px 0 48px}
+    .game-card{display:flex;flex-direction:column;overflow:hidden;min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);text-decoration:none;cursor:pointer;text-align:left;padding:0;transition:border-color .15s,transform .15s}
+    .game-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+    .game-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--surface-hover)}
+    .game-card h2{font-size:14px;line-height:1.35;margin:0;padding:11px 12px 13px}
+    .game-modal{position:fixed;inset:0;z-index:9999;display:none;background:rgba(0,0,0,.94);padding:12px}
+    .game-modal.open{display:flex;flex-direction:column}
+    .game-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 2px 12px;color:#fff}
+    .game-modal-head strong{font-size:15px}
+    .game-modal-head button{border:1px solid #555;background:#222;color:#fff;border-radius:9px;padding:10px 14px;font:inherit;cursor:pointer}
+    .game-modal iframe{width:100%;height:100%;min-height:0;border:0;border-radius:10px;background:#000}
+    .load-error{padding:20px;border:1px solid var(--line);border-radius:12px;color:var(--muted)}
+    @media(max-width:520px){.arcade-tools{flex-direction:column;align-items:stretch}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
   </style>
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="index.html"><span class="brand-mark">A</span> ARCADE</a>
   <nav class="top-nav" aria-label="Main navigation">
-    <a href="index.html">Home</a><a href="arcade.html" aria-current="page">Arcade</a>
+    <a href="index.html">Home</a>
+    <a href="arcade.html" aria-current="page">Games</a>
+    <a href="youtube.html">YouTube</a>
+    <a href="messages.html">Messages</a>
+    <a href="video-chat.html">Video Chat</a>
+    <a href="account.html">Account</a>
   </nav>
 </header>
 <main class="page">
   <section class="arcade-head">
     <p class="eyebrow">TAKE A BREAK</p>
     <h1>Arcade</h1>
-    <p class="muted">Your game hub.</p>
+    <p class="muted">Browse the GN-Math game collection. Search for a title and open it here.</p>
+    <div class="arcade-tools"><input id="gameSearch" type="search" placeholder="Search games..." aria-label="Search games"></div>
+    <p class="game-count" id="gameCount" aria-live="polite">Loading games…</p>
   </section>
-  <section class="empty-games" aria-live="polite">
-    <h2>No games available</h2>
-    <p>All games have been removed.</p>
-  </section>
+  <section class="game-grid" id="gameGrid" aria-label="Games"></section>
+  <div id="loadError" class="load-error" hidden>Couldn't load the game catalog. Refresh the page to try again.</div>
 </main>
+<div class="game-modal" id="gameModal" role="dialog" aria-modal="true" aria-label="Game player">
+  <div class="game-modal-head"><strong id="playingTitle">Game</strong><button type="button" id="closeGame">Close game ✕</button></div>
+  <iframe id="gamePlayer" title="Game player" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
+</div>
 <footer class="footer">GAME HUB <span>•</span> Play something fun</footer>
+<script>
+(() => {
+  const CATALOG_URL = "https://cdn.jsdelivr.net/gh/gn-math/assets@main/zones.json";
+  const HTML_BASE = "https://cdn.jsdelivr.net/gh/gn-math/html@main/";
+  const COVER_BASE = "https://cdn.jsdelivr.net/gh/gn-math/covers@main/";
+  const BLOCKED_TITLE = /\\b(casino|poker|roulette|blackjack|slots?|slot machine|sports betting|betting|wager|gambling|gun|guns|rifle|pistol|sniper|knife|knives|sword|bowmasters|weapon|weapons|shooter|shooting|firearm|ammo|bomb|explosive|grenade|1v1\\.lol|counter[\\s-]?strike|fortnite|call of duty|battlefield|valorant|drug|cocaine|meth|marijuana|cannabis|weed|alcohol|beer|wine|vodka|adult|porn|sex)\\b/i;
+  const grid = document.getElementById("gameGrid");
+  const search = document.getElementById("gameSearch");
+  const count = document.getElementById("gameCount");
+  const error = document.getElementById("loadError");
+  const modal = document.getElementById("gameModal");
+  const player = document.getElementById("gamePlayer");
+  const playingTitle = document.getElementById("playingTitle");
+  let allGames = [];
+
+  function openGame(title, url) {
+    playingTitle.textContent = title;
+    player.src = url;
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("closeGame").focus();
+  }
+  function closeGame() {
+    modal.classList.remove("open");
+    player.src = "about:blank";
+    document.body.style.overflow = "";
+  }
+  document.getElementById("closeGame").addEventListener("click", closeGame);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && modal.classList.contains("open")) closeGame();
+  });
+
+  function addCard(game) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "game-card";
+    button.setAttribute("aria-label", "Play " + game.name);
+    const img = document.createElement("img");
+    img.loading = "lazy";
+    img.alt = "";
+    img.src = game.cover;
+    img.onerror = () => img.remove();
+    const heading = document.createElement("h2");
+    heading.textContent = game.name;
+    button.append(img, heading);
+    button.addEventListener("click", () => openGame(game.name, game.url));
+    return button;
+  }
+
+  function render() {
+    const term = search.value.trim().toLowerCase();
+    const shown = allGames.filter(game => game.name.toLowerCase().includes(term));
+    grid.replaceChildren();
+    shown.forEach(game => grid.append(addCard(game)));
+    count.textContent = term
+      ? shown.length.toLocaleString() + " games found"
+      : shown.length.toLocaleString() + " games available";
+  }
+  search.addEventListener("input", render);
+
+  async function loadCatalog() {
+    const response = await fetch(CATALOG_URL, {cache:"no-cache"});
+    if (!response.ok) throw new Error("Catalog request failed");
+    const data = await response.json();
+    allGames = data
+      .filter(game => Number(game.id) >= 0 && typeof game.name === "string" &&
+        typeof game.url === "string" && game.url.startsWith("{HTML_URL}/"))
+      .filter(game => !BLOCKED_TITLE.test(game.name))
+      .map(game => ({
+        name: game.name,
+        url: game.url.replace("{HTML_URL}/", HTML_BASE),
+        cover: typeof game.cover === "string"
+          ? game.cover.replace("{COVER_URL}/", COVER_BASE)
+          : ""
+      }));
+    render();
+  }
+
+  loadCatalog().catch(() => {
+    error.hidden = false;
+    count.textContent = "The online game catalog couldn't be loaded.";
+  });
+})();
+</script>
 </body>
 </html>
