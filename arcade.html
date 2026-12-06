@@ -95,7 +95,18 @@
     img.loading = "lazy";
     img.alt = "";
     img.src = game.cover;
-    img.onerror = () => img.remove();
+    img.onerror = () => {
+      // If jsDelivr is unavailable, try GitHub's raw image host once.
+      if (!img.dataset.fallbackTried && game.cover) {
+        img.dataset.fallbackTried = "true";
+        img.src = game.cover.replace(
+          "https://cdn.jsdelivr.net/gh/gn-math/covers@main/",
+          "https://raw.githubusercontent.com/gn-math/covers/main/"
+        );
+      } else {
+        img.remove();
+      }
+    };
     const heading = document.createElement("h2");
     heading.textContent = game.name;
     button.append(img, heading);
