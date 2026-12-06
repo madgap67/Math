@@ -55,134 +55,70 @@
 <footer class="footer">SOCIAL <span>•</span> Watch together</footer>
 <script>
 (() => {
-  const fallbackInstances = [
-    "https://inv.nadeko.net",
-    "https://invidious.nerdvpn.de",
-    "https://yt.chocolatemoo53.com",
-    "https://invidious.tiekoetter.com"
-  ];
   const form = document.getElementById("youtube-search-form");
   const input = document.getElementById("youtube-query");
   const results = document.getElementById("youtube-results");
   const status = document.getElementById("youtube-status");
   const playerWrap = document.getElementById("player-wrap");
   const nowPlaying = document.getElementById("now-playing");
-  let searchRun = 0;
 
   function showStatus(message, isError=false) {
     status.textContent = message;
     status.classList.toggle("error", isError);
   }
 
-  async function fetchJson(url, timeoutMs=7000) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
+  function extractVideoId(value) {
+    const text = value.trim();
+    if (/^[A-Za-z0-9_-]{11}$/.test(text)) return text;
     try {
-      const response = await fetch(url, {
-        signal: controller.signal,
-        headers: {"Accept":"application/json"},
-        cache: "no-store"
-      });
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      return await response.json();
-    } finally {
-      clearTimeout(timer);
-    }
+      const url = new URL(text);
+      if (url.hostname === "youtu.be" || url.hostname.endsWith(".youtu.be")) {
+        return url.pathname.split("/").filter(Boolean)[0] || null;
+      }
+      if (url.hostname.includes("youtube.com") || url.hostname.includes("youtube-nocookie.com")) {
+        if (url.pathname === "/watch") return url.searchParams.get("v");
+        const parts = url.pathname.split("/").filter(Boolean);
+        if (["embed","shorts","live"].includes(parts[0])) return parts[1] || null;
+      }
+    } catch (_) {}
+    return null;
   }
 
-  async function getInstances() {
-    try {
-      const directory = await fetchJson("https://api.invidious.io/instances.json?sort_by=health", 5000);
-      const discovered = Array.isArray(directory)
-        ? directory.filter(item => Array.isArray(item) && item[0] && item[1] && item[1].api && item[1].type === "https")
-            .map(item => "https://" + String(item[0]).replace("https://", "").replace("http://", "").replaceAll("/", ""))
-        : [];
-      return [...new Set([...discovered, ...fallbackInstances])].slice(0, 12);
-    } catch (error) {
-      console.warn("Could not refresh the public instance list; using known instances.", error);
-      return fallbackInstances;
+  function playVideo(id, title="YouTube video") {
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id || "")) {
+      showStatus("That doesn't look like a valid YouTube video link or ID.", true);
+      return;
     }
-  }
-
-  function playVideo(video) {
     const frame = document.createElement("iframe");
-    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(video.videoId) + "?autoplay=1&playsinline=1&rel=0";
-    frame.title = video.title || "YouTube video";
+    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?playsinline=1&rel=0";
+    frame.title = title;
     frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     frame.allowFullscreen = true;
     frame.referrerPolicy = "strict-origin-when-cross-origin";
     frame.loading = "eager";
     playerWrap.replaceChildren(frame);
-    nowPlaying.textContent = video.title || "Now playing";
-  }
-
-  function makeResult(video) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "youtube-result";
-    const image = document.createElement("img");
-    const thumbs = Array.isArray(video.videoThumbnails) ? video.videoThumbnails : [];
-    image.src = (thumbs.find(t => t.quality === "medium") || thumbs[0] || {}).url || ("https://i.ytimg.com/vi/" + encodeURIComponent(video.videoId) + "/mqdefault.jpg");
-    image.alt = "";
-    image.loading = "lazy";
-    const info = document.createElement("span");
-    const title = document.createElement("strong");
-    title.textContent = video.title || "Untitled video";
-    const author = document.createElement("small");
-    author.textContent = video.author || "YouTube";
-    info.append(title, author);
-    button.append(image, info);
-    button.addEventListener("click", () => playVideo(video));
-    return button;
-  }
-
-  async function search(query) {
-    const thisRun = ++searchRun;
-    results.replaceChildren();
-    showStatus("Checking available video search services…");
-    const instances = await getInstances();
-    if (thisRun !== searchRun) return;
-    showStatus("Searching " + instances.length + " available services…");
-
-    const attempts = instances.map(async instance => {
-      const endpoint = instance + "/api/v1/search?q=" + encodeURIComponent(query) + "&type=video&region=US";
-      const data = await fetchJson(endpoint, 9000);
-      if (!Array.isArray(data)) throw new Error("Unexpected search response");
-      return data.filter(video => video && video.type === "video" && video.videoId);
-    });
-
-    const settled = await Promise.allSettled(attempts);
-    if (thisRun !== searchRun) return;
-    const videos = [];
-    const seen = new Set();
-    for (const result of settled) {
-      if (result.status !== "fulfilled") continue;
-      for (const video of result.value) {
-        if (!seen.has(video.videoId)) {
-          seen.add(video.videoId);
-          videos.push(video);
-        }
-      }
-    }
-    if (videos.length) {
-      videos.slice(0, 30).forEach(video => results.append(makeResult(video)));
-      showStatus("Found " + videos.length + " videos. Select one to play it above.");
-      return;
-    }
-    const failed = settled.filter(result => result.status === "rejected").length;
-    showStatus(
-      failed === instances.length
-        ? "All public search services were unreachable. This can happen if the network blocks them or the services are temporarily offline. Try again later or ask your network administrator whether these services are allowed."
-        : "The search services responded, but no videos were returned. Try a different search.",
-      true
-    );
+    nowPlaying.textContent = title;
+    showStatus("If the player doesn't load on your school iPad, YouTube embeds may be restricted by the school network or device settings.");
   }
 
   form.addEventListener("submit", event => {
     event.preventDefault();
     const query = input.value.trim();
-    if (query) search(query);
+    if (!query) return;
+    const id = extractVideoId(query);
+    if (id) {
+      playVideo(id);
+      return;
+    }
+    const target = "https://www.youtube.com/results?search_query=" + encodeURIComponent(query);
+    showStatus("Opening YouTube search. If the page is blocked, your school network or device settings may restrict YouTube.", false);
+    window.location.assign(target);
   });
+
+  const help = document.createElement("p");
+  help.className = "youtube-note";
+  help.textContent = "Tip: paste a YouTube video link here to play it in the page, or type a search to open YouTube's official search.";
+  document.querySelector(".youtube-search-form").after(help);
 })();
 </script>
 </body>
