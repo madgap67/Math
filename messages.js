@@ -251,7 +251,18 @@ $("#refresh-chats").addEventListener("click",async()=>{await renderFriends();awa
 async function start() {
   try{me=await account.get()}catch{$("#messages-login").hidden=false;return}
   $("#messages-app").hidden=false;
-  try{await ensureMyProfile();await renderFriends();await loadChats();setStatus("Signed in as @"+myProfile.username+".");}
-  catch(e){setStatus("Setup error: "+(e.message||"Check your Appwrite table permissions and columns."),true)}
+  let stage="checking your Social profile";
+  try{
+    await ensureMyProfile();
+    stage="loading your friends";
+    await renderFriends();
+    stage="loading your conversations";
+    await loadChats();
+    setStatus("Signed in as @"+myProfile.username+".");
+  } catch(e) {
+    console.error("Social Messages setup failed during: "+stage,e);
+    const detail=[e.message||"Unknown Appwrite error",e.code?" (code "+e.code+")":"",e.type?" ["+e.type+"]":""].join("");
+    setStatus("Setup error while "+stage+": "+detail,true);
+  }
 }
 start();
