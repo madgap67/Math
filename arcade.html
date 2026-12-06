@@ -150,7 +150,7 @@
         url: g.url.replaceAll("{HTML_URL}", HTML_BASES[activeBase]),
         cover: (g.cover || "").replaceAll("{COVER_URL}", COVER_BASES[activeBase])
       }))
-      .filter(g => g.url.startsWith("https://raw.githack.com/"));
+      .filter(g => /^https:\/\/(raw\.githack\.com|cdn\.jsdelivr\.net)\//.test(g.url));
     render();
   }
 
