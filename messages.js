@@ -49,7 +49,17 @@ async function profileFor(userId) {
 }
 async function ensureMyProfile() {
   const rows = await list(CONFIG.tables.profiles,[Query.equal("userId",me.$id)],1);
-  if (rows.length) { myProfile = rows[0]; return; }
+  if (rows.length) {
+    myProfile = rows[0];
+    // Usernames/display names form a public member directory so other users can find friends.
+    await db.updateRow({
+      databaseId:CONFIG.database,tableId:CONFIG.tables.profiles,rowId:myProfile.$id,
+      data:{},
+      permissions:[Permission.read(Role.any()),Permission.update(Role.user(me.$id)),Permission.delete(Role.user(me.$id))]
+    });
+    profileCache.set(me.$id,myProfile);
+    return;
+  }
   let base = String(me.name || "player").toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,18);
   if (base.length < 3) base = "player";
   let username = base;
@@ -58,7 +68,7 @@ async function ensureMyProfile() {
   const created = await db.createRow({
     databaseId:CONFIG.database,tableId:CONFIG.tables.profiles,rowId:ID.unique(),
     data:{userId:me.$id,username,displayName:me.name || username},
-    permissions:[Permission.read(Role.user(me.$id)),Permission.update(Role.user(me.$id)),Permission.delete(Role.user(me.$id))]
+    permissions:[Permission.read(Role.any()),Permission.update(Role.user(me.$id)),Permission.delete(Role.user(me.$id))]
   });
   myProfile = created;
   profileCache.set(me.$id,created);
