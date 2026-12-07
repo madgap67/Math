@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f14">
+  <title>TV Shows — Arcade</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .tv-head{padding:38px 0 20px}
+    .tv-head h1{font-size:clamp(36px,6vw,54px);margin:9px 0}
+    .tv-player{width:100%;height:min(72vh,760px);min-height:360px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000}
+    .tv-player iframe{display:block;width:100%;height:100%;border:0}
+    .tv-note{margin:13px 0 38px;color:var(--muted);font-size:12px;line-height:1.6}
+    @media(max-width:600px){.tv-head{padding-top:26px}.tv-player{height:65vh;min-height:300px}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">A</span> ARCADE</a>
+  <nav class="top-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="arcade.html">Games</a>
+    <a href="movies.html">Movies</a>
+    <a href="tv-shows.html" aria-current="page">TV Shows</a>
+    <a href="youtube.html">YouTube</a>
+    <a href="messages.html">Messages</a>
+    <a href="video-chat.html">Video Chat</a>
+    <a href="account.html">Account</a>
+  </nav>
+</header>
+<main class="page">
+  <section class="tv-head">
+    <p class="eyebrow">WATCH A SERIES</p>
+    <h1>TV Shows</h1>
+    <p class="muted">Browse episodes in the built-in TV player.</p>
+  </section>
+  <section class="tv-player" aria-label="TV show player">
+    <iframe src="https://www.vidy.st/tv/1396/1/1?color=DC2626&amp;nextEpisode=true&amp;episodeSelector=true" title="TV show player" allowfullscreen allow="encrypted-media; autoplay *; fullscreen *"></iframe>
+  </section>
+  <p class="tv-note">If the player does not load, the streaming site may block embedded playback or require its own supported browser. Choose shows that are appropriate for your age.</p>
+</main>
+<footer class="footer">ARCADE <span>•</span> TV Shows</footer>
+</body>
+</html>
