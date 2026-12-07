@@ -44,7 +44,12 @@ async function syncProfileDirectory(user, displayName) {
       databaseId: DATABASE_ID,
       tableId: PROFILE_TABLE_ID,
       rowId: rows.rows[0].$id,
-      data: { displayName }
+      data: { displayName },
+      permissions: [
+        Permission.read(Role.any()),
+        Permission.update(Role.user(user.$id)),
+        Permission.delete(Role.user(user.$id))
+      ]
     });
     return rows.rows[0];
   }
@@ -65,7 +70,7 @@ async function syncProfileDirectory(user, displayName) {
     rowId: ID.unique(),
     data: { userId: user.$id, username, displayName: displayName || username },
     permissions: [
-      Permission.read(Role.user(user.$id)),
+      Permission.read(Role.any()),
       Permission.update(Role.user(user.$id)),
       Permission.delete(Role.user(user.$id))
     ]
