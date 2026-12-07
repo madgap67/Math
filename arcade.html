@@ -70,11 +70,38 @@
   const playingTitle = document.getElementById("playingTitle");
   let allGames = [];
 
-  function openGame(title, url) {
+  async function openGame(title, url) {
     playingTitle.textContent = title;
-    player.src = url;
     modal.classList.add("open");
     document.body.style.overflow = "hidden";
+    player.removeAttribute("srcdoc");
+    player.src = "about:blank";
+    player.setAttribute("sandbox", "allow-scripts allow-forms allow-pointer-lock allow-popups allow-popups-to-escape-sandbox");
+    playingTitle.textContent = title + " — Loading…";
+
+    try {
+      const response = await fetch(url, { cache: "no-store" });
+      if (!response.ok) throw new Error("Game file returned HTTP " + response.status);
+      let html = await response.text();
+
+      // Give the downloaded game a base URL so its relative images/scripts still load.
+      const base = '<base href="' + HTML_BASE + '">';
+      if (/<head[^>]*>/i.test(html)) {
+        html = html.replace(/<head([^>]*)>/i, "<head$1>" + base);
+      } else {
+        html = base + html;
+      }
+
+      player.removeAttribute("src");
+      player.srcdoc = html;
+      playingTitle.textContent = title;
+    } catch (err) {
+      player.removeAttribute("srcdoc");
+      player.srcdoc = '<!doctype html><html><body style="margin:0;padding:24px;background:#111;color:white;font:16px Arial"><h2>Could not load this game</h2><p>' +
+        String(err && err.message ? err.message : "Unknown error").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])) +
+        '</p><p>Try another game, or refresh the Arcade page.</p></body></html>';
+      playingTitle.textContent = title + " — Couldn't load";
+    }
   }
   function closeGame() {
     modal.classList.remove("open");
