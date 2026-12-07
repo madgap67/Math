@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f14">
+  <title>Movies — Arcade</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .movies-head{padding:38px 0 20px}
+    .movies-head h1{font-size:clamp(36px,6vw,54px);margin:9px 0}
+    .movie-player{width:100%;height:min(72vh,760px);min-height:360px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000}
+    .movie-player iframe{display:block;width:100%;height:100%;border:0}
+    .movie-note{margin:13px 0 38px;color:var(--muted);font-size:12px;line-height:1.6}
+    @media(max-width:600px){.movies-head{padding-top:26px}.movie-player{height:65vh;min-height:300px}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">A</span> ARCADE</a>
+  <nav class="top-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="arcade.html">Games</a>
+    <a href="movies.html" aria-current="page">Movies</a>
+    <a href="youtube.html">YouTube</a>
+    <a href="messages.html">Messages</a>
+    <a href="video-chat.html">Video Chat</a>
+    <a href="account.html">Account</a>
+  </nav>
+</header>
+<main class="page">
+  <section class="movies-head">
+    <p class="eyebrow">WATCH SOMETHING</p>
+    <h1>Movies</h1>
+    <p class="muted">Watch in the built-in movie player.</p>
+  </section>
+  <section class="movie-player" aria-label="Movie player">
+    <iframe src="https://www.vidy.st/movie/315162?color=DC2626" title="Movie player" allowfullscreen allow="encrypted-media; autoplay *; fullscreen *"></iframe>
+  </section>
+  <p class="movie-note">If the player does not load, the streaming site may block embedded playback or require its own supported browser.</p>
+</main>
+<footer class="footer">ARCADE <span>•</span> Movies</footer>
+</body>
+</html>
