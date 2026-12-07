@@ -88,14 +88,14 @@
       // block that CDN, so rewrite versioned GitHub CDN URLs to GitHub's raw host.
       // Keep the game's own <base> tag: it points to the correct asset repository.
       html = html.replace(
-        /https?:\/\/cdn\.jsdelivr\.net\/gh\/([^\/\s"'<>]+)\/([^\/@\s"'<>]+)@([^\/\s"'<>]+)(\/[^\s"'<>]*)?/gi,
+        /https?:\/\/cdn\.jsdelivr\.net\/gh\/([^\/\s"'<>]+)\/([^\/@\s"'<>]+)(?:@([^\/\s"'<>]+))?(\/[^\s"'<>]*)?/gi,
         (match, owner, repo, version, path = "") =>
-          "https://raw.githubusercontent.com/" + owner + "/" + repo + "/" + version + path
+          "https://raw.githubusercontent.com/" + owner + "/" + repo + "/" + (version || "main") + path
       );
       html = html.replace(
-        /(^|[("' \t])\/\/cdn\.jsdelivr\.net\/gh\/([^\/\s"'<>]+)\/([^\/@\s"'<>]+)@([^\/\s"'<>]+)(\/[^\s"'<>]*)?/gi,
+        /(^|[("' \t])\/\/cdn\.jsdelivr\.net\/gh\/([^\/\s"'<>]+)\/([^\/@\s"'<>]+)(?:@([^\/\s"'<>]+))?(\/[^\s"'<>]*)?/gi,
         (match, prefix, owner, repo, version, path = "") =>
-          prefix + "https://raw.githubusercontent.com/" + owner + "/" + repo + "/" + version + path
+          prefix + "https://raw.githubusercontent.com/" + owner + "/" + repo + "/" + (version || "main") + path
       );
 
       if (!/<base\b/i.test(html)) {
