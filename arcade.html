@@ -85,17 +85,19 @@
       if (!response.ok) throw new Error("Game file returned HTTP " + response.status);
       let html = await response.text();
 
-      // GN-Math game pages use jsDelivr URLs for their assets. Route those through
-      // raw.githack.com, which serves repository files with browser-appropriate MIME types.
+      // GN-Math pages commonly use jsDelivr GitHub URLs. Use the CDN endpoint
+      // for pinned versions and the development endpoint for moving branches.
+      function rewriteJsdelivr(match, prefix, owner, repo, version, path = "") {
+        const host = version ? "rawcdn.githack.com" : "raw.githack.com";
+        return prefix + "https://" + host + "/" + owner + "/" + repo + "/" + (version || "main") + path;
+      }
       html = html.replace(
-        /https?:\/\/cdn\.jsdelivr\.net\/gh\/([^\/\s"'<>]+)\/([^\/@\s"'<>]+)(?:@([^\/\s"'<>]+))?(\/[^\s"'<>]*)?/gi,
-        (match, owner, repo, version, path = "") =>
-          "https://raw.githack.com/" + owner + "/" + repo + "/" + (version || "main") + path
+        /https?:\/\/(?:cdn|fastly|gcore)\.jsdelivr\.net\/gh\/([^\/\s"'<>]+)\/([^\/@\s"'<>]+)(?:@([^\/\s"'<>]+))?(\/[^\s"'<>]*)?/gi,
+        (match, owner, repo, version, path = "") => rewriteJsdelivr(match, "", owner, repo, version, path)
       );
       html = html.replace(
-        /(^|[("' \t])\/\/cdn\.jsdelivr\.net\/gh\/([^\/\s"'<>]+)\/([^\/@\s"'<>]+)(?:@([^\/\s"'<>]+))?(\/[^\s"'<>]*)?/gi,
-        (match, prefix, owner, repo, version, path = "") =>
-          prefix + "https://raw.githack.com/" + owner + "/" + repo + "/" + (version || "main") + path
+        /(^|[("' \t])\/\/(?:cdn|fastly|gcore)\.jsdelivr\.net\/gh\/([^\/\s"'<>]+)\/([^\/@\s"'<>]+)(?:@([^\/\s"'<>]+))?(\/[^\s"'<>]*)?/gi,
+        (match, prefix, owner, repo, version, path = "") => rewriteJsdelivr(match, prefix, owner, repo, version, path)
       );
 
       // Remove anonymous CORS mode from legacy game resources. Ordinary public
