@@ -85,18 +85,17 @@
       if (!response.ok) throw new Error("Game file returned HTTP " + response.status);
       let html = await response.text();
 
-      // GN-Math game pages often use jsDelivr for their assets. Some networks
-      // block that CDN, so rewrite versioned GitHub CDN URLs to GitHub's raw host.
-      // Keep the game's own <base> tag: it points to the correct asset repository.
+      // GN-Math game pages use jsDelivr URLs for their assets. Route those through
+      // raw.githack.com, which serves repository files with browser-appropriate MIME types.
       html = html.replace(
         /https?:\/\/cdn\.jsdelivr\.net\/gh\/([^\/\s"'<>]+)\/([^\/@\s"'<>]+)(?:@([^\/\s"'<>]+))?(\/[^\s"'<>]*)?/gi,
         (match, owner, repo, version, path = "") =>
-          "https://raw.githubusercontent.com/" + owner + "/" + repo + "/" + (version || "main") + path
+          "https://raw.githack.com/" + owner + "/" + repo + "/" + (version || "main") + path
       );
       html = html.replace(
         /(^|[("' \t])\/\/cdn\.jsdelivr\.net\/gh\/([^\/\s"'<>]+)\/([^\/@\s"'<>]+)(?:@([^\/\s"'<>]+))?(\/[^\s"'<>]*)?/gi,
         (match, prefix, owner, repo, version, path = "") =>
-          prefix + "https://raw.githubusercontent.com/" + owner + "/" + repo + "/" + (version || "main") + path
+          prefix + "https://raw.githack.com/" + owner + "/" + repo + "/" + (version || "main") + path
       );
 
       // Remove anonymous CORS mode from legacy game resources. Ordinary public
