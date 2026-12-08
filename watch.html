@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f14">
+  <title>Watch — Arcade</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .watch-head{padding:42px 0 20px}
+    .watch-head h1{margin:8px 0;font-size:clamp(36px,6vw,54px);letter-spacing:-.05em}
+    .watch-head p:last-child{color:var(--muted);font-size:13px}
+    .watch-panel{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 12px 32px #0002}
+    .watch-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
+    .watch-field{display:grid;gap:6px}
+    .watch-field label{color:var(--muted);font-size:11px;font-weight:700}
+    .watch-field input,.watch-field select{width:100%;min-width:0;height:42px;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font-size:13px}
+    .watch-field input:focus,.watch-field select:focus{outline:2px solid var(--accent);outline-offset:1px}
+    .watch-options{display:flex;flex-wrap:wrap;gap:14px;margin:15px 0;color:var(--muted);font-size:11px}
+    .watch-options label{display:flex;align-items:center;gap:6px}
+    .watch-options input{accent-color:var(--accent)}
+    .watch-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+    .watch-player-section{margin:22px 0 40px}
+    .watch-player-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+    .watch-player-top h2{margin:0;font-size:18px}
+    .watch-frame{width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#05060a;box-shadow:0 14px 36px #0004}
+    .watch-frame iframe{display:block;width:100%;height:100%;border:0}
+    .watch-placeholder{display:grid;place-items:center;width:100%;height:100%;min-height:180px;padding:20px;color:var(--muted);text-align:center;font-size:13px}
+    .watch-note{margin:10px 2px;color:var(--muted);font-size:11px;line-height:1.6}
+    @media(max-width:760px){.watch-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:480px){.watch-panel{padding:14px}.watch-form{grid-template-columns:1fr 1fr}.watch-head{padding-top:30px}.watch-frame{border-radius:9px}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">A</span> ARCADE</a>
+  <nav class="top-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="arcade.html">Games</a>
+    <a href="media.html">Media</a>
+    <a href="watch.html" aria-current="page">Watch</a>
+    <a href="youtube.html">YouTube</a>
+    <a href="messages.html">Messages</a>
+    <a href="video-chat.html">Video Chat</a>
+    <a href="account.html">Account</a>
+  </nav>
+</header>
+
+<main class="page">
+  <section class="watch-head">
+    <p class="eyebrow">VIDY PLAYER</p>
+    <h1>Watch <span style="color:var(--accent)">anything.</span></h1>
+    <p>Choose a type, enter its ID, and load it in the player below.</p>
+  </section>
+
+  <section class="watch-panel" aria-label="Player settings">
+    <div class="watch-form">
+      <div class="watch-field">
+        <label for="mediaType">Type</label>
+        <select id="mediaType">
+          <option value="movie">Movie</option>
+          <option value="tv">TV episode</option>
+          <option value="anime">Anime episode</option>
+        </select>
+      </div>
+      <div class="watch-field">
+        <label for="mediaId" id="idLabel">TMDB movie ID</label>
+        <input id="mediaId" type="text" inputmode="numeric" placeholder="Example: 315162" autocomplete="off">
+      </div>
+      <div class="watch-field episode-field" hidden>
+        <label for="season">Season</label>
+        <input id="season" type="number" min="1" step="1" value="1">
+      </div>
+      <div class="watch-field episode-field" hidden>
+        <label for="episode">Episode</label>
+        <input id="episode" type="number" min="1" step="1" value="1">
+      </div>
+    </div>
+
+    <div class="watch-options">
+      <label><input id="autoplay" type="checkbox"> Autoplay</label>
+      <label class="series-option" hidden><input id="nextEpisode" type="checkbox"> Next episode</label>
+      <label class="series-option" hidden><input id="episodeSelector" type="checkbox"> Episode selector</label>
+      <label class="series-option" hidden><input id="autoplayNextEpisode" type="checkbox"> Autoplay next episode</label>
+    </div>
+
+    <div class="watch-actions">
+      <button class="primary-button" id="loadPlayer" type="button">Load player</button>
+      <button class="small-button" id="clearPlayer" type="button">Clear</button>
+    </div>
+    <p class="watch-note">Enter the title's TMDB ID for movies and TV, or its AniList ID for anime. The video provider controls which titles are available.</p>
+    <p class="watch-note" id="watchStatus" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="watch-player-section" aria-label="Video player">
+    <div class="watch-player-top">
+      <h2>Player</h2>
+      <span class="section-note" id="playerType">Nothing loaded yet</span>
+    </div>
+    <div class="watch-frame" id="playerFrame">
+      <div class="watch-placeholder" id="playerPlaceholder">Your video will appear here after you load a title.</div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">ARCADE <span>•</span> Watch</footer>
+
+<script>
+(() => {
+  const type = document.getElementById("mediaType");
+  const idInput = document.getElementById("mediaId");
+  const idLabel = document.getElementById("idLabel");
+  const episodeFields = document.querySelectorAll(".episode-field");
+  const seriesOptions = document.querySelectorAll(".series-option");
+  const frame = document.getElementById("playerFrame");
+  const status = document.getElementById("watchStatus");
+  const playerType = document.getElementById("playerType");
+
+  function updateFields() {
+    const isMovie = type.value === "movie";
+    episodeFields.forEach(el => el.hidden = isMovie);
+    seriesOptions.forEach(el => el.hidden = isMovie);
+    idLabel.textContent = type.value === "anime" ? "AniList anime ID" : (isMovie ? "TMDB movie ID" : "TMDB show ID");
+    idInput.placeholder = type.value === "anime" ? "AniList ID" : "TMDB ID";
+  }
+
+  function loadPlayer() {
+    const kind = type.value;
+    const id = idInput.value.trim();
+    if (!/^\d+$/.test(id) || Number(id) < 1) {
+      status.textContent = "Enter a valid numeric ID first.";
+      idInput.focus();
+      return;
+    }
+
+    let path = "";
+    if (kind === "movie") {
+      path = "/movie/" + id;
+    } else {
+      const season = document.getElementById("season").value;
+      const episode = document.getElementById("episode").value;
+      if (!/^\d+$/.test(season) || Number(season) < 1 || !/^\d+$/.test(episode) || Number(episode) < 1) {
+        status.textContent = "Enter a valid season and episode number.";
+        return;
+      }
+      path = kind === "tv"
+        ? "/tv/" + id + "/" + season + "/" + episode
+        : "/anime/" + id + "/" + episode;
+    }
+
+    const params = new URLSearchParams();
+    params.set("color", "DC2626");
+    if (document.getElementById("autoplay").checked) params.set("autoplay", "true");
+    if (kind !== "movie") {
+      if (document.getElementById("nextEpisode").checked) params.set("nextEpisode", "true");
+      if (document.getElementById("episodeSelector").checked) params.set("episodeSelector", "true");
+      if (document.getElementById("autoplayNextEpisode").checked) params.set("autoplayNextEpisode", "true");
+    }
+
+    const src = "https://vidy.st" + path + "?" + params.toString();
+    const iframe = document.createElement("iframe");
+    iframe.src = src;
+    iframe.width = "100%";
+    iframe.height = "100%";
+    iframe.setAttribute("frameborder", "0");
+    iframe.setAttribute("allowfullscreen", "");
+    iframe.setAttribute("allow", "encrypted-media; autoplay *; fullscreen *");
+    iframe.title = "Vidy video player";
+    frame.replaceChildren(iframe);
+    playerType.textContent = kind === "movie" ? "Movie" : (kind === "tv" ? "TV episode" : "Anime episode");
+    status.textContent = "Player loaded. If it stays blank, that title may not be available from the provider.";
+  }
+
+  document.getElementById("loadPlayer").addEventListener("click", loadPlayer);
+  document.getElementById("clearPlayer").addEventListener("click", () => {
+    frame.innerHTML = '<div class="watch-placeholder" id="playerPlaceholder">Your video will appear here after you load a title.</div>';
+    playerType.textContent = "Nothing loaded yet";
+    status.textContent = "";
+  });
+  type.addEventListener("change", updateFields);
+  idInput.addEventListener("keydown", event => { if (event.key === "Enter") loadPlayer(); });
+  updateFields();
+})();
+</script>
+</body>
+</html>
